@@ -21,8 +21,10 @@ const prices = [
 ];
 const sourceMarker = '# BEGIN NEVERSINK (personal visual policy and optional sounds; conditions preserved)\n';
 const withoutAbyssClones = text => text.replace(/^# BEGIN PERSONAL ABYSS COLOURS.*?^# END PERSONAL ABYSS COLOURS\r?\n/gms, '');
+const withoutTabletVisualClones = text => text.replace(/^# BEGIN PERSONAL TABLET VISUALS.*?^# END PERSONAL TABLET VISUALS\r?\n/gms, '');
 const blocks = text => [...withoutAbyssClones(text).matchAll(/^Show[^\r\n]*\r?\n(?:[ \t]+\S[^\r\n]*(?:\r?\n|$))+/gm)].map(match => match[0]);
-const logic = text => withoutAbyssClones(text).replace(/^# BEGIN PERSONAL GLOVE LEVEL75.*?^# END PERSONAL GLOVE LEVEL75\r?\n/gms, '').split(/\r?\n/).filter(line => line.trim()
+const logic = text => withoutTabletVisualClones(withoutAbyssClones(text))
+  .replace(/^# BEGIN PERSONAL GLOVE LEVEL75.*?^# END PERSONAL GLOVE LEVEL75\r?\n/gms, '').split(/\r?\n/).filter(line => line.trim()
   && !/^[ \t]*(?:SetFontSize|SetTextColor|SetBorderColor|SetBackgroundColor|PlayAlertSound|CustomAlertSoundOptional|PlayEffect|MinimapIcon)\b/.test(line)).join('\n');
 const render = (profile, overrides = {}) => renderFilter({
   source: sources.get(profile.sourceMode), prices, league: 'Test League', profile,
@@ -315,7 +317,8 @@ test('retained unique rarity tiers keep NeverSink matching and presentation with
   for (const profile of config.profiles.filter(profile => !profile.selectiveLoot)) {
     const source = visibilitySource(profile);
     const [, suffix] = render(profile).split(sourceMarker);
-    const unmodifiedFallbacks = suffix.replace(/^# BEGIN PERSONAL TABLET SOUND.*?^# END PERSONAL TABLET SOUND\r?\n/gms, '');
+    const unmodifiedFallbacks = withoutTabletVisualClones(suffix)
+      .replace(/^# BEGIN PERSONAL TABLET SOUND.*?^# END PERSONAL TABLET SOUND\r?\n/gms, '');
     const renderedRules = blocks(unmodifiedFallbacks);
     const nativeUniques = blocks(source).filter(block => /\$type->uniques\b/.test(block.split(/\r?\n/, 1)[0])
       && !/!uniques_exceptional\b|\$tier->restex\b/.test(block.split(/\r?\n/, 1)[0]));
