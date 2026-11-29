@@ -92,6 +92,13 @@ const assertAbyssColours = block => {
   assert.match(block, /^\s*SetBorderColor 0 255 0 255\r?$/m);
   assert.match(block, /^\s*SetBackgroundColor 255 255 0 255\r?$/m);
 };
+const assertTabletVisuals = block => {
+  const lines = block.split(/\r?\n/).map(line => line.trim());
+  for (const line of ['SetFontSize 42', 'SetTextColor 0 0 0 255', 'SetBorderColor 0 0 0 255',
+    'SetBackgroundColor 235 235 235 255', 'PlayEffect Yellow', 'MinimapIcon 1 Red Square']) {
+    assert.ok(lines.includes(line), `${line}: ${lines[0]}`);
+  }
+};
 
 test('verified one-Divine league consumables use S+ without repricing quest items or equipment', () => {
   const prices = LEAGUE_ITEMS.map(item => exchangePrice(item, 1));
@@ -181,12 +188,13 @@ test('first matching rules apply shared custom sounds to tablets, waystones and 
       const label = `${profile.file}: ${JSON.stringify(item)}`;
       assert.equal(result.action, 'Show', label);
       assert.equal(result.block.match(/CustomAlertSoundOptional "sounds\/([^"\r\n]+)"/)?.[1], sound, label);
+      if (item.Class === 'Tablet') assertTabletVisuals(result.block);
     }
     assert.doesNotMatch(render(profile, false, []), /^\s*CustomAlertSound\w*\b/m);
   }
 });
 
-test('non-selective profiles give visible Abyss items green text, a green border and a yellow background', () => {
+test('non-selective profiles give visible Abyss materials their own colours and the Abyss Tablet the T15 style', () => {
   const lowBones = new Set(['Gnawed Jawbone', 'Gnawed Rib', 'Gnawed Collarbone', 'Preserved Jawbone']);
   for (const profile of regularProfiles) {
     for (const customSounds of [false, true]) {
@@ -199,12 +207,13 @@ test('non-selective profiles give visible Abyss items green text, a green border
           continue;
         }
         assert.equal(result.action, 'Show', `${profile.file}: ${item.base_type}`);
-        assertAbyssColours(result.block);
+        if (item.item_class === 'Tablet') assertTabletVisuals(result.block);
+        else assertAbyssColours(result.block);
         if (item.base_type === 'Abyss Tablet' && customSounds) assert.match(result.block, /sounds\/0398\.wav/);
       }
       const uniqueTablet = firstTerminal(filter, { BaseType: 'Abyss Tablet', Class: 'Tablet', Rarity: 'Unique' });
       assert.equal(uniqueTablet.action, 'Show');
-      assertAbyssColours(uniqueTablet.block);
+      assertTabletVisuals(uniqueTablet.block);
       if (profile.materialTier) {
         const lowBone = firstTerminal(filter, { BaseType: 'Gnawed Rib', Class: 'Stackable Currency', Rarity: 'Normal', StackSize: 20 });
         assert.equal(lowBone.action, 'Hide', 'recolouring never reveals a previously hidden low material');
@@ -822,13 +831,15 @@ test('PT keeps ordinary tablets and every waystone tier with shared map sounds a
       for (const Rarity of ['Normal', 'Magic', 'Rare']) {
         const result = firstTerminal(filter, { BaseType, Class: 'Tablet', Rarity });
         assert.equal(result.action, 'Show', `${BaseType}: ${Rarity}`);
+        assertTabletVisuals(result.block);
         if (customSounds) assert.match(result.block, /sounds\/0398\.wav/);
       }
     }
     for (const [BaseType, expected] of [['Abyss Tablet', 'Show'], ['Temple Tablet', 'Show'],
       ['Irradiated Tablet', 'Show'], ['Breach Tablet', 'Hide'], ['Overseer Tablet', 'Hide']]) {
-      assert.equal(firstTerminal(filter, { BaseType, Class: 'Tablet', Rarity: 'Unique' }).action,
-        expected, `${BaseType}: Unique tablets follow the same high unique cutoff`);
+      const result = firstTerminal(filter, { BaseType, Class: 'Tablet', Rarity: 'Unique' });
+      assert.equal(result.action, expected, `${BaseType}: Unique tablets follow the same high unique cutoff`);
+      if (expected === 'Show') assertTabletVisuals(result.block);
     }
     for (let WaystoneTier = 1; WaystoneTier <= 16; WaystoneTier++) {
       for (const AreaLevel of [1, 82]) {
@@ -868,6 +879,7 @@ test('one-Divine exchange tablet prices promote Normal, Magic and Rare tablets w
           const result = firstTerminal(priced, { BaseType, Class: 'Tablet', Rarity });
           assert.equal(result.action, 'Show');
           assert.match(result.header, /S\+ Verified unit value/);
+          assert.match(result.block, /^\s*MinimapIcon 0 Red Star\r?$/m);
           if (customSounds) assert.match(result.block, /sounds\/0161\.wav/);
         }
         const unique = { BaseType, Class: 'Tablet', Rarity: 'Unique' };
@@ -923,7 +935,8 @@ test('PT protects every registered exchange identity at one Chaos, including eac
         assert.match(result.block, new RegExp(`GemLevel == ${item.gem_level}(?:\\r?\\n|$)`));
         assert.doesNotMatch(result.block, /^\s*BaseType ==/m);
       }
-      if (ABYSS_ITEMS.some(abyss => abyss.metadata_id === item.metadata_id)) assertAbyssColours(result.block);
+      if (item.item_class === 'Tablet') assertTabletVisuals(result.block);
+      else if (ABYSS_ITEMS.some(abyss => abyss.metadata_id === item.metadata_id)) assertAbyssColours(result.block);
       assert.doesNotMatch(result.block, /sounds\/0161\.wav/, 'one Chaos does not imply one Divine');
       if (!customSounds) assert.doesNotMatch(result.block, /CustomAlertSound/);
       const quest = firstTerminal(filter, { ...exchangeDrop(item), Class: 'Quest Items' });
@@ -986,6 +999,7 @@ test('PT Chaos protection keeps native currency presentation, tablet audio and t
     for (const item of tablets) {
       const ordinary = firstTerminal(priced, exchangeDrop(item));
       assert.equal(ordinary.action, 'Show');
+      assertTabletVisuals(ordinary.block);
       if (customSounds) assert.match(ordinary.block, /sounds\/0398\.wav/);
       assert.deepEqual(firstTerminal(priced, { ...exchangeDrop(item), Rarity: 'Unique' }),
         firstTerminal(baseline, { ...exchangeDrop(item), Rarity: 'Unique' }));

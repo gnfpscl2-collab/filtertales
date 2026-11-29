@@ -127,28 +127,30 @@ export function applyVisualPolicy(source) {
   });
 }
 
+function matchesStringCondition(line, value) {
+  const expression = line.trim().replace(/^(?:Class|BaseType)\s+/, '');
+  const operator = expression.match(/^(==|!=|!)/)?.[1];
+  const names = [...expression.matchAll(/"([^"]+)"/g)].map(match => match[1]);
+  if (!names.length) throw new Error('Unrecognized source string condition.');
+  const hit = names.some(name => operator === '==' || operator === '!=' ? value === name : value.includes(name));
+  return operator === '!=' || operator === '!' ? !hit : hit;
+}
+
 export function applyAbyssVisuals(source) {
   const groups = new Map();
   for (const item of ABYSS_ITEMS) {
+    if (item.item_class === 'Tablet') continue;
     if (!groups.has(item.item_class)) groups.set(item.item_class, []);
     groups.get(item.item_class).push(item.base_type);
   }
-  const matches = (line, value) => {
-    const expression = line.trim().replace(/^(?:Class|BaseType)\s+/, '');
-    const operator = expression.match(/^(==|!=|!)/)?.[1];
-    const names = [...expression.matchAll(/"([^"]+)"/g)].map(match => match[1]);
-    if (!names.length) throw new Error('Unrecognized Abyss source string condition.');
-    const hit = names.some(name => operator === '==' || operator === '!=' ? value === name : value.includes(name));
-    return operator === '!=' || operator === '!' ? !hit : hit;
-  };
   return source.replace(showBlocks, block => {
     if (/^[ \t]*Continue\b/m.test(block)) return block;
     const classLines = block.match(/^[ \t]*Class[^\r\n]+/gm) ?? [];
     const baseLines = block.match(/^[ \t]*BaseType[^\r\n]+/gm) ?? [];
     const clones = [];
     for (const [itemClass, names] of groups) {
-      if (!classLines.every(line => matches(line, itemClass))) continue;
-      const subset = names.filter(name => baseLines.every(line => matches(line, name)));
+      if (!classLines.every(line => matchesStringCondition(line, itemClass))) continue;
+      const subset = names.filter(name => baseLines.every(line => matchesStringCondition(line, name)));
       if (!subset.length) continue;
       clones.push(setActions(block, {
         Class: `== ${quoteNames([itemClass])}`, BaseType: `== ${quoteNames(subset)}`,
@@ -157,6 +159,42 @@ export function applyAbyssVisuals(source) {
     }
     return clones.length ? '# BEGIN PERSONAL ABYSS COLOURS\n' + clones.join('\n')
       + '# END PERSONAL ABYSS COLOURS\n' + block : block;
+  });
+}
+
+function applyTabletVisuals(filter, upstream) {
+  const blocks = [...upstream.matchAll(showBlocks)].map(match => match[0]);
+  const waystoneStyle = {};
+  for (const [tier, actions] of [
+    ['decomap1', ['SetFontSize', 'SetBorderColor']],
+    ['waystone_t15', ['SetTextColor', 'SetBackgroundColor', 'PlayEffect', 'MinimapIcon']],
+  ]) {
+    const matches = blocks.filter(block => block.split(/\r?\n/, 1)[0].includes(`$type->waystones $tier->${tier} `));
+    if (matches.length !== 1) throw new Error(`Upstream T15 Waystone rule missing or duplicated: ${tier}`);
+    for (const action of actions) {
+      const value = matches[0].match(new RegExp(`^[ \\t]*${action}[ \\t]+([^\\r\\n]+)`, 'm'))?.[1];
+      if (!value) throw new Error(`Upstream T15 Waystone action missing: ${action}`);
+      waystoneStyle[action] = value;
+    }
+  }
+  const tabletNames = [...new Set([...upstream.matchAll(/^[ \t]*BaseType == [^\r\n]+/gm)]
+    .flatMap(([line]) => [...line.matchAll(/"([^"]+ Tablet)"/g)].map(match => match[1])))];
+  if (!tabletNames.length) throw new Error('Upstream Tablet names missing.');
+
+  return filter.replace(showBlocks, block => {
+    // Terminal rules override the full visual style without changing inherited actions on hidden drops.
+    if (block.startsWith('Show # S+') || /^[ \t]*Continue\b/m.test(block)) return block;
+    const classes = block.match(/^[ \t]*Class\b[^\r\n]+/gm) ?? [];
+    if (!classes.every(line => matchesStringCondition(line, 'Tablet'))) return block;
+    const bases = block.match(/^[ \t]*BaseType\b[^\r\n]+/gm) ?? [];
+    const names = tabletNames.filter(name => bases.every(line => matchesStringCondition(line, name)));
+    if (bases.length && !names.length) return block;
+    const isTabletOnly = classes.some(line => line.trim() === 'Class == "Tablet"');
+    if (isTabletOnly) return setActions(block, waystoneStyle);
+    const tabletOnly = block.replace(/^[ \t]*(?:Class|BaseType)\b[^\r\n]*(?:\r?\n|$)/gm, '');
+    const conditions = bases.length ? { Class: '== "Tablet"', BaseType: `== ${quoteNames(names)}` } : { Class: '== "Tablet"' };
+    const clone = setActions(tabletOnly, { ...conditions, ...waystoneStyle });
+    return '# BEGIN PERSONAL TABLET VISUALS\n' + clone.trimEnd() + '\n# END PERSONAL TABLET VISUALS\n' + block;
   });
 }
 
@@ -531,5 +569,6 @@ export function renderFilter({ source, prices, league, profile, release, dataLab
   const visible = profile.strictEndgame ? applyEndgameVisibility(selected) : selected;
   const styled = applyVisualPolicy(profile.selectiveLoot ? applySelectiveLoot(visible) : visible);
   const ranged = addItemLevelRange(styled, profile.minItemLevel, profile.maxItemLevel, profile.strictEndgame === true);
-  return lines.join('\n') + '\n' + applyAbyssVisuals(customSounds ? applyCategorySounds(ranged, sounds) : ranged);
+  const body = applyAbyssVisuals(customSounds ? applyCategorySounds(ranged, sounds) : ranged);
+  return applyTabletVisuals(lines.join('\n') + '\n' + body, source);
 }
