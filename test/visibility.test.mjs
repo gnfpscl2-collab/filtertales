@@ -92,6 +92,53 @@ const assertAbyssColours = block => {
   assert.match(block, /^\s*SetBorderColor 0 255 0 255\r?$/m);
   assert.match(block, /^\s*SetBackgroundColor 255 255 0 255\r?$/m);
 };
+const assertTabletVisuals = block => {
+  const lines = block.split(/\r?\n/).map(line => line.trim());
+  for (const line of ['SetFontSize 42', 'SetTextColor 0 0 0 255', 'SetBorderColor 0 0 0 255',
+    'SetBackgroundColor 235 235 235 255', 'PlayEffect Yellow', 'MinimapIcon 1 Red Square']) {
+    assert.ok(lines.includes(line), `${line}: ${lines[0]}`);
+  }
+};
+
+test('new weapon and split shield classes cannot bypass the ordinary equipment level limits', () => {
+  for (const profile of config.profiles.slice(0, 2)) {
+    const filter = render(profile);
+    const ItemLevel = profile.maxItemLevel ? profile.maxItemLevel + 1 : profile.minItemLevel - 1;
+    for (const Class of ['Daggers', 'One Hand Swords', 'Two Hand Swords', 'Traps', 'Crest Shields', 'Targes', 'Tower Shields']) {
+      const result = firstTerminal(filter, { BaseType: 'Unlisted Ordinary Base', Class, Rarity: 'Normal', ItemLevel });
+      assert.equal(result.action, 'Hide', `${profile.file}: ${Class}`);
+      assert.match(result.header, /Ordinary equipment (?:below|above)/, `${Class}: the personal boundary precedes upstream catchalls`);
+      assert.deepEqual(result.notificationLines, []);
+    }
+  }
+});
+
+test('NeverSink 1.0 material promotions and demotions follow the new tier lists', () => {
+  const lower = [
+    ['Idol of Alira', 'Augment'], ['Rune of Consistency', 'Augment'],
+    ['Liquid Envy', 'Stackable Currency'], ['Diluted Liquid Ire', 'Stackable Currency'],
+    ['Ancient Concentrated Liquid Fear', 'Stackable Currency'], ["Chayula's Catalyst", 'Stackable Currency'],
+    ['Greater Essence of Ruin', 'Stackable Currency'],
+  ];
+  const promoted = [
+    ['Ancient Rune of Decay', 'Augment'], ['Ox Idol', 'Augment'],
+    ['Essence of the Abyss', 'Stackable Currency'], ['Perfect Essence of Haste', 'Stackable Currency'],
+    ['Skittering Catalyst', 'Stackable Currency'], ['Liquid Despair', 'Stackable Currency'],
+  ];
+  for (const profile of config.profiles.slice(1).filter(profile => !profile.selectiveLoot)) {
+    const filter = render(profile);
+    for (const [BaseType, Class] of lower) {
+      const result = firstTerminal(filter, { BaseType, Class, Rarity: 'Normal' });
+      assert.equal(result.action, 'Hide', `${profile.file}: ${BaseType} is now a low material`);
+      assert.deepEqual(result.notificationLines, []);
+    }
+    for (const [BaseType, Class] of promoted) {
+      assert.equal(firstTerminal(filter, { BaseType, Class, Rarity: 'Normal' }).action, 'Show', `${profile.file}: ${BaseType} is now an upper material`);
+    }
+  }
+  assert.throws(() => materialHideRules(source.replace('$type->currency->essence $tier->c ', '$type->currency->essence $tier->missing '), 'greater'),
+    /source|missing|changed/i, 'a missing retained material group still fails closed');
+});
 
 test('verified one-Divine league consumables use S+ without repricing quest items or equipment', () => {
   const prices = LEAGUE_ITEMS.map(item => exchangePrice(item, 1));
@@ -181,12 +228,13 @@ test('first matching rules apply shared custom sounds to tablets, waystones and 
       const label = `${profile.file}: ${JSON.stringify(item)}`;
       assert.equal(result.action, 'Show', label);
       assert.equal(result.block.match(/CustomAlertSoundOptional "sounds\/([^"\r\n]+)"/)?.[1], sound, label);
+      if (item.Class === 'Tablet') assertTabletVisuals(result.block);
     }
     assert.doesNotMatch(render(profile, false, []), /^\s*CustomAlertSound\w*\b/m);
   }
 });
 
-test('non-selective profiles give visible Abyss items green text, a green border and a yellow background', () => {
+test('non-selective profiles give visible Abyss materials their own colours and the Abyss Tablet the T15 style', () => {
   const lowBones = new Set(['Gnawed Jawbone', 'Gnawed Rib', 'Gnawed Collarbone', 'Preserved Jawbone']);
   for (const profile of regularProfiles) {
     for (const customSounds of [false, true]) {
@@ -199,12 +247,13 @@ test('non-selective profiles give visible Abyss items green text, a green border
           continue;
         }
         assert.equal(result.action, 'Show', `${profile.file}: ${item.base_type}`);
-        assertAbyssColours(result.block);
+        if (item.item_class === 'Tablet') assertTabletVisuals(result.block);
+        else assertAbyssColours(result.block);
         if (item.base_type === 'Abyss Tablet' && customSounds) assert.match(result.block, /sounds\/0398\.wav/);
       }
       const uniqueTablet = firstTerminal(filter, { BaseType: 'Abyss Tablet', Class: 'Tablet', Rarity: 'Unique' });
       assert.equal(uniqueTablet.action, 'Show');
-      assertAbyssColours(uniqueTablet.block);
+      assertTabletVisuals(uniqueTablet.block);
       if (profile.materialTier) {
         const lowBone = firstTerminal(filter, { BaseType: 'Gnawed Rib', Class: 'Stackable Currency', Rarity: 'Normal', StackSize: 20 });
         assert.equal(lowBone.action, 'Hide', 'recolouring never reveals a previously hidden low material');
@@ -317,9 +366,9 @@ test('strict endgame hides untiered and tier-one ordinary gear before broad upst
 });
 
 test('hell ordinary gear requires item level eighty-two and an unidentified tier of at least two', () => {
-  const classes = ['Body Armours', 'Boots', 'Bows', 'Bucklers', 'Crossbows', 'Foci',
-    'Gloves', 'Helmets', 'One Hand Maces', 'Quarterstaves', 'Quivers', 'Sceptres', 'Shields',
-    'Spears', 'Staves', 'Talismans', 'Two Hand Maces', 'Wands'];
+  const classes = ['Body Armours', 'Boots', 'Bows', 'Bucklers', 'Crest Shields', 'Crossbows', 'Daggers', 'Foci',
+    'Gloves', 'Helmets', 'One Hand Maces', 'One Hand Swords', 'Quarterstaves', 'Quivers', 'Sceptres',
+    'Spears', 'Staves', 'Talismans', 'Targes', 'Tower Shields', 'Traps', 'Two Hand Maces', 'Two Hand Swords', 'Wands'];
   const boundaries = [
     [{ ItemLevel: 90, UnidentifiedItemTier: 1, Identified: false }, 'Hide'],
     [{ ItemLevel: 81, UnidentifiedItemTier: 2, Identified: false }, 'Hide'],
@@ -381,16 +430,20 @@ test('hell ordinary rings, amulets and jewels start at item level eighty without
       { BaseType: 'Amethyst Ring', Class: 'Rings', Rarity: 'Magic', ItemLevel: 79 },
       { BaseType: 'Amber Amulet', Class: 'Amulets', Rarity: 'Rare', ItemLevel: 79 },
     ]) assert.equal(firstTerminal(filter, item).action, 'Hide', JSON.stringify(item));
-    for (const [BaseType, Class] of [['Amethyst Ring', 'Rings'], ['Amber Amulet', 'Amulets'], ['Rawhide Belt', 'Belts']]) {
+    const nativeSelection = render({ ...config.profiles[2], strictEndgame: false }, customSounds);
+    for (const [BaseType, Class] of [['Amethyst Ring', 'Rings'], ['Heavy Belt', 'Belts'], ['Rawhide Belt', 'Belts']]) {
       for (const Identified of [false, true]) {
         const item = { BaseType, Class, Rarity: 'Unique', Identified };
-        assert.equal(firstTerminal(filter, { ...item, ItemLevel: 80 }).action, 'Hide', JSON.stringify(item));
-        const high = firstTerminal(filter, { ...item, ItemLevel: 81 });
-        assert.equal(high.action, 'Show');
-        if (customSounds) assert.match(high.block, /sounds\/0103\.wav/);
+        for (const ItemLevel of [1, 80, 81]) {
+          const drop = { ...item, ItemLevel };
+          const actual = firstTerminal(filter, drop), native = firstTerminal(nativeSelection, drop);
+          assert.equal(actual.action, native.action, BaseType);
+          assert.equal(actual.header, native.header, `${BaseType}: promoted and ambiguous unique jewellery keeps its current NeverSink tier`);
+          const presentation = block => block.split(/\r?\n/).map(line => line.trim()).filter(line => actions.test(line));
+          assert.deepEqual(presentation(actual.block), presentation(native.block), BaseType);
+        }
       }
     }
-    const nativeSelection = render({ ...config.profiles[2], strictEndgame: false }, customSounds);
     for (const BaseType of ['Ruby', 'Emerald', 'Sapphire']) {
       for (const ItemLevel of [1, 79, 80]) {
         const item = { BaseType, Class: 'Jewels', Rarity: 'Unique', ItemLevel };
@@ -496,19 +549,20 @@ test('special base, quality, sockets, known visible mods and twice-corrupted gea
   ]) assert.equal(firstTerminal(filter, item).action, 'Show', JSON.stringify(item));
 });
 
-test('C unique rings at item level eighty are hidden while high-level, special and ambiguous bases remain', () => {
+test('current C uniques are hidden while promoted, special and ambiguous unique bases remain', () => {
   const filter = render();
   for (const Corrupted of [false, true]) {
-    const result = firstTerminal(filter, { BaseType: 'Amethyst Ring', Class: 'Rings', Rarity: 'Unique', Corrupted, ItemLevel: 80 });
+    const result = firstTerminal(filter, { BaseType: 'Ringmail Gauntlets', Class: 'Gloves', Rarity: 'Unique', Corrupted, ItemLevel: 80 });
     assert.equal(result.action, 'Hide', result.header);
     assert.deepEqual(result.notificationLines, [], 'hidden C uniques have no sound, beam or minimap icon');
   }
   for (const item of [
-    { BaseType: 'Armoured Cap', Class: 'Helmets', Rarity: 'Unique' },
+    { BaseType: 'Fierce Greathelm', Class: 'Helmets', Rarity: 'Unique' },
+    { BaseType: 'Amethyst Ring', Class: 'Rings', Rarity: 'Unique', ItemLevel: 80 },
     { BaseType: 'Heavy Belt', Class: 'Belts', Rarity: 'Unique' },
     { BaseType: 'Unlisted Future Base', Class: 'Wands', Rarity: 'Unique' },
-    { BaseType: 'Amethyst Ring', Class: 'Rings', Rarity: 'Unique', TwiceCorrupted: true },
-    { BaseType: 'Amethyst Ring', Class: 'Rings', Rarity: 'Unique', HasVaalUniqueMod: true },
+    { BaseType: 'Ringmail Gauntlets', Class: 'Gloves', Rarity: 'Unique', TwiceCorrupted: true },
+    { BaseType: 'Ringmail Gauntlets', Class: 'Gloves', Rarity: 'Unique', HasVaalUniqueMod: true },
   ]) assert.equal(firstTerminal(filter, item).action, 'Show', JSON.stringify(item));
 });
 
@@ -528,7 +582,7 @@ test('low runes, essences and selected material names are hidden while higher ma
     ['Soul Core of Azcapa', 'Augment'], ['Masterwork Rune', 'Augment'], ['Greater Ward Rune', 'Augment'],
     ['Essence of Hysteria', 'Stackable Currency'], ['Essence of Horror', 'Stackable Currency'],
     ['Essence of Insanity', 'Stackable Currency'], ['Reaver Catalyst', 'Stackable Currency'],
-    ['Liquid Envy', 'Stackable Currency'],
+    ['Liquid Despair', 'Stackable Currency'],
     ['Unlisted Rune', 'Augment'], ['Essence of a Future Mechanic', 'Stackable Currency'],
   ]) assert.equal(firstTerminal(filter, { BaseType, Class, Rarity: 'Normal' }).action, 'Show', BaseType);
 });
@@ -602,7 +656,7 @@ test('hard and hell preserve higher crafting orbs and major currency', () => {
     const filter = render(profile);
     for (const BaseType of ['Greater Exalted Orb', 'Greater Chaos Orb', 'Perfect Regal Orb', 'Perfect Exalted Orb',
       'Chaos Orb', 'Divine Orb', 'Mirror of Kalandra', "Hinekora's Lock", 'Orb of Annulment', 'Orb of Chance',
-      'Essence of Hysteria', 'Essence of Horror', 'Essence of Insanity', 'Reaver Catalyst', 'Liquid Envy']) {
+      'Essence of Hysteria', 'Essence of Horror', 'Essence of Insanity', 'Reaver Catalyst', 'Liquid Despair']) {
       assert.equal(firstTerminal(filter, { BaseType, Class: 'Stackable Currency', Rarity: 'Normal' }).action, 'Show', BaseType);
     }
   }
@@ -765,7 +819,7 @@ test('PT shows special bases and high unique categories while hiding ordinary ge
     { BaseType: 'Crude Bow', Class: 'Bows', Rarity: 'Magic', Quality: 27, ItemLevel: 1 },
     { BaseType: 'Crude Bow', Class: 'Bows', Rarity: 'Rare', TwiceCorrupted: true, ItemLevel: 1 },
     { BaseType: 'Ashen Wand', Class: 'Wands', Rarity: 'Magic', Identified: true, HasExplicitMod: ['Runic'] },
-    { BaseType: 'Armoured Cap', Class: 'Helmets', Rarity: 'Unique', ItemLevel: 1 },
+    { BaseType: 'Fierce Greathelm', Class: 'Helmets', Rarity: 'Unique', ItemLevel: 1 },
     { BaseType: 'Ruby', Class: 'Jewels', Rarity: 'Unique', ItemLevel: 1 },
     { BaseType: 'Timeless Jewel', Class: 'Jewels', Rarity: 'Unique', ItemLevel: 1 },
     { BaseType: 'Ring', Class: 'Rings', Rarity: 'Unique', Sockets: 1, ItemLevel: 1 },
@@ -822,13 +876,16 @@ test('PT keeps ordinary tablets and every waystone tier with shared map sounds a
       for (const Rarity of ['Normal', 'Magic', 'Rare']) {
         const result = firstTerminal(filter, { BaseType, Class: 'Tablet', Rarity });
         assert.equal(result.action, 'Show', `${BaseType}: ${Rarity}`);
+        assertTabletVisuals(result.block);
         if (customSounds) assert.match(result.block, /sounds\/0398\.wav/);
       }
     }
     for (const [BaseType, expected] of [['Abyss Tablet', 'Show'], ['Temple Tablet', 'Show'],
-      ['Irradiated Tablet', 'Show'], ['Breach Tablet', 'Hide'], ['Overseer Tablet', 'Hide']]) {
-      assert.equal(firstTerminal(filter, { BaseType, Class: 'Tablet', Rarity: 'Unique' }).action,
-        expected, `${BaseType}: Unique tablets follow the same high unique cutoff`);
+      ['Irradiated Tablet', 'Show'], ['Breach Tablet', 'Show'], ['Ritual Tablet', 'Show'],
+      ['Overseer Tablet', 'Hide'], ['Delirium Tablet', 'Hide']]) {
+      const result = firstTerminal(filter, { BaseType, Class: 'Tablet', Rarity: 'Unique' });
+      assert.equal(result.action, expected, `${BaseType}: Unique tablets follow the same high unique cutoff`);
+      if (expected === 'Show') assertTabletVisuals(result.block);
     }
     for (let WaystoneTier = 1; WaystoneTier <= 16; WaystoneTier++) {
       for (const AreaLevel of [1, 82]) {
@@ -853,7 +910,7 @@ test('PT keeps ordinary tablets and every waystone tier with shared map sounds a
 });
 
 test('one-Divine exchange tablet prices promote Normal, Magic and Rare tablets without repricing same-base uniques', () => {
-  const names = ['Breach Tablet', 'Ritual Tablet', 'Temple Tablet'];
+  const names = ['Breach Tablet', 'Ritual Tablet', 'Temple Tablet', 'Delirium Tablet'];
   const prices = names.map(name => {
     const item = LEAGUE_ITEMS.find(item => item.base_type === name);
     assert.ok(item, name);
@@ -868,6 +925,7 @@ test('one-Divine exchange tablet prices promote Normal, Magic and Rare tablets w
           const result = firstTerminal(priced, { BaseType, Class: 'Tablet', Rarity });
           assert.equal(result.action, 'Show');
           assert.match(result.header, /S\+ Verified unit value/);
+          assert.match(result.block, /^\s*MinimapIcon 0 Red Star\r?$/m);
           if (customSounds) assert.match(result.block, /sounds\/0161\.wav/);
         }
         const unique = { BaseType, Class: 'Tablet', Rarity: 'Unique' };
@@ -875,7 +933,7 @@ test('one-Divine exchange tablet prices promote Normal, Magic and Rare tablets w
         assert.deepEqual(result, firstTerminal(baseline, unique), `${profile.file}: ${BaseType} Unique keeps its own grade`);
         assert.doesNotMatch(result.header, /S\+ Verified unit value/);
         assert.doesNotMatch(result.block, /sounds\/0161\.wav/);
-        assert.equal(result.action, profile.selectiveLoot && BaseType === 'Breach Tablet' ? 'Hide' : 'Show');
+        assert.equal(result.action, profile.selectiveLoot && BaseType === 'Delirium Tablet' ? 'Hide' : 'Show');
         if (customSounds && result.action === 'Show') assert.match(result.block, /sounds\/0398\.wav/);
       }
     }
@@ -923,7 +981,8 @@ test('PT protects every registered exchange identity at one Chaos, including eac
         assert.match(result.block, new RegExp(`GemLevel == ${item.gem_level}(?:\\r?\\n|$)`));
         assert.doesNotMatch(result.block, /^\s*BaseType ==/m);
       }
-      if (ABYSS_ITEMS.some(abyss => abyss.metadata_id === item.metadata_id)) assertAbyssColours(result.block);
+      if (item.item_class === 'Tablet') assertTabletVisuals(result.block);
+      else if (ABYSS_ITEMS.some(abyss => abyss.metadata_id === item.metadata_id)) assertAbyssColours(result.block);
       assert.doesNotMatch(result.block, /sounds\/0161\.wav/, 'one Chaos does not imply one Divine');
       if (!customSounds) assert.doesNotMatch(result.block, /CustomAlertSound/);
       const quest = firstTerminal(filter, { ...exchangeDrop(item), Class: 'Quest Items' });
@@ -986,6 +1045,7 @@ test('PT Chaos protection keeps native currency presentation, tablet audio and t
     for (const item of tablets) {
       const ordinary = firstTerminal(priced, exchangeDrop(item));
       assert.equal(ordinary.action, 'Show');
+      assertTabletVisuals(ordinary.block);
       if (customSounds) assert.match(ordinary.block, /sounds\/0398\.wav/);
       assert.deepEqual(firstTerminal(priced, { ...exchangeDrop(item), Rarity: 'Unique' }),
         firstTerminal(baseline, { ...exchangeDrop(item), Rarity: 'Unique' }));

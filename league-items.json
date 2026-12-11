@@ -2576,34 +2576,6 @@
     "content": "ritual"
   },
   {
-    "base_type": "Omen of Chaotic Effectiveness",
-    "item_class": "Omen",
-    "metadata_id": "Metadata/Items/Currency/OmenOnChaosMapMonsterEffectiveness",
-    "source": "https://poe2db.tw/us/Omen_of_Chaotic_Effectiveness",
-    "content": "ritual"
-  },
-  {
-    "base_type": "Omen of Chaotic Monsters",
-    "item_class": "Omen",
-    "metadata_id": "Metadata/Items/Currency/OmenOnChaosMapMonsterRarity",
-    "source": "https://poe2db.tw/us/Omen_of_Chaotic_Monsters",
-    "content": "ritual"
-  },
-  {
-    "base_type": "Omen of Chaotic Quantity",
-    "item_class": "Omen",
-    "metadata_id": "Metadata/Items/Currency/OmenOnChaosMapPackSize",
-    "source": "https://poe2db.tw/us/Omen_of_Chaotic_Quantity",
-    "content": "ritual"
-  },
-  {
-    "base_type": "Omen of Chaotic Rarity",
-    "item_class": "Omen",
-    "metadata_id": "Metadata/Items/Currency/OmenOnChaosMapItemRarity",
-    "source": "https://poe2db.tw/us/Omen_of_Chaotic_Rarity",
-    "content": "ritual"
-  },
-  {
     "base_type": "Omen of Corruption",
     "item_class": "Omen",
     "metadata_id": "Metadata/Items/Currency/OmenOnVaalRemoveDoNothingOutcome",
@@ -3150,13 +3122,6 @@
     "content": "rune"
   },
   {
-    "base_type": "Greater Vision Rune",
-    "item_class": "Augment",
-    "metadata_id": "Metadata/Items/SoulCores/RuneAccuracyGreater",
-    "source": "https://poe2db.tw/us/Greater_Vision_Rune",
-    "content": "rune"
-  },
-  {
     "base_type": "Greater Ward Rune",
     "item_class": "Augment",
     "metadata_id": "Metadata/Items/SoulCores/RuneWard1Greater",
@@ -3280,13 +3245,6 @@
     "item_class": "Augment",
     "metadata_id": "Metadata/Items/SoulCores/RuneLightningLesser",
     "source": "https://poe2db.tw/us/Lesser_Storm_Rune",
-    "content": "rune"
-  },
-  {
-    "base_type": "Lesser Vision Rune",
-    "item_class": "Augment",
-    "metadata_id": "Metadata/Items/SoulCores/RuneAccuracyLesser",
-    "source": "https://poe2db.tw/us/Lesser_Vision_Rune",
     "content": "rune"
   },
   {
@@ -3444,10 +3402,10 @@
     "content": "rune"
   },
   {
-    "base_type": "Rune of Acrobatics",
+    "base_type": "Rune of Liberation",
     "item_class": "Augment",
     "metadata_id": "Metadata/Items/SoulCores/RuneOfTheAncients16",
-    "source": "https://poe2db.tw/us/Rune_of_Acrobatics",
+    "source": "https://poe2db.tw/us/Rune_of_Liberation",
     "content": "rune"
   },
   {
@@ -3602,13 +3560,6 @@
     "item_class": "Augment",
     "metadata_id": "Metadata/Items/SoulCores/RuneSpecial25",
     "source": "https://poe2db.tw/us/The_Greatwolfs_Rune_of_Willpower",
-    "content": "rune"
-  },
-  {
-    "base_type": "Vision Rune",
-    "item_class": "Augment",
-    "metadata_id": "Metadata/Items/SoulCores/RuneAccuracy",
-    "source": "https://poe2db.tw/us/Vision_Rune",
     "content": "rune"
   },
   {
@@ -4541,5 +4492,152 @@
     "source": "https://poe2db.tw/us/Currency_Exchange",
     "content": "uncut_gem",
     "gem_level": 5
+  },
+  {
+    "base_type": "Crimson Copper",
+    "item_class": "Stackable Currency",
+    "metadata_id": "Metadata/Items/Currency/ConquerorsReforgeWeaponModTier",
+    "source": "https://poe2db.tw/Crimson_Copper",
+    "content": "conquerors"
+  },
+  {
+    "base_type": "Crimson Leather",
+    "item_class": "Stackable Currency",
+    "metadata_id": "Metadata/Items/Currency/ConquerorsReforgeArmourModTier",
+    "source": "https://poe2db.tw/Crimson_Leather",
+    "content": "conquerors"
+  },
+  {
+    "base_type": "Crimson Silver",
+    "item_class": "Stackable Currency",
+    "metadata_id": "Metadata/Items/Currency/ConquerorsReforgeJewelleryModTier",
+    "source": "https://poe2db.tw/Crimson_Silver",
+    "content": "conquerors"
+  },
+  {
+    "base_type": "Crimson Iron",
+    "item_class": "Stackable Currency",
+    "metadata_id": "Metadata/Items/Currency/ConquerorsReforgeWeaponLow",
+    "source": "https://poe2db.tw/Crimson_Iron",
+    "content": "conquerors"
+  },
+  {
+    "base_type": "Sanguine Iron",
+    "item_class": "Stackable Currency",
+    "metadata_id": "Metadata/Items/Currency/ConquerorsReforgeWeapon",
+    "source": "https://poe2db.tw/Sanguine_Iron",
+    "content": "conquerors"
+  },
+  {
+    "base_type": "Sovereign Iron",
+    "item_class": "Stackable Currency",
+    "metadata_id": "Metadata/Items/Currency/ConquerorsReforgeWeaponHigh",
+    "source": "https://poe2db.tw/Sovereign_Iron",
+    "content": "conquerors"
+  },
+  {
+    "base_type": "Scarlet Hide",
+    "item_class": "Stackable Currency",
+    "metadata_id": "Metadata/Items/Currency/ConquerorsReforgeArmourLow",
+    "source": "https://poe2db.tw/Scarlet_Hide",
+    "content": "conquerors"
+  },
+  {
+    "base_type": "Incurable Hide",
+    "item_class": "Stackable Currency",
+    "metadata_id": "Metadata/Items/Currency/ConquerorsReforgeArmour",
+    "source": "https://poe2db.tw/Incurable_Hide",
+    "content": "conquerors"
+  },
+  {
+    "base_type": "Undying Hide",
+    "item_class": "Stackable Currency",
+    "metadata_id": "Metadata/Items/Currency/ConquerorsReforgeArmourHigh",
+    "source": "https://poe2db.tw/Undying_Hide",
+    "content": "conquerors"
+  },
+  {
+    "base_type": "Vermilion Gold",
+    "item_class": "Stackable Currency",
+    "metadata_id": "Metadata/Items/Currency/ConquerorsReforgeJewelleryLow",
+    "source": "https://poe2db.tw/Vermilion_Gold",
+    "content": "conquerors"
+  },
+  {
+    "base_type": "Auric Gold",
+    "item_class": "Stackable Currency",
+    "metadata_id": "Metadata/Items/Currency/ConquerorsReforgeJewellery",
+    "source": "https://poe2db.tw/Auric_Gold",
+    "content": "conquerors"
+  },
+  {
+    "base_type": "Eternal Gold",
+    "item_class": "Stackable Currency",
+    "metadata_id": "Metadata/Items/Currency/ConquerorsReforgeJewelleryHigh",
+    "source": "https://poe2db.tw/Eternal_Gold",
+    "content": "conquerors"
+  },
+  {
+    "base_type": "Raw Bloodstone",
+    "item_class": "Stackable Currency",
+    "metadata_id": "Metadata/Items/Currency/ConquerorsReforgeJewel",
+    "source": "https://poe2db.tw/Raw_Bloodstone",
+    "content": "conquerors"
+  },
+  {
+    "base_type": "Bloodvial of Komaki",
+    "item_class": "Stackable Currency",
+    "metadata_id": "Metadata/Items/Currency/ConquerorsReforgeKarui",
+    "source": "https://poe2db.tw/Bloodvial_of_Komaki",
+    "content": "conquerors"
+  },
+  {
+    "base_type": "Bloodvial of Eldra",
+    "item_class": "Stackable Currency",
+    "metadata_id": "Metadata/Items/Currency/ConquerorsReforgeEzomyte",
+    "source": "https://poe2db.tw/Bloodvial_of_Eldra",
+    "content": "conquerors"
+  },
+  {
+    "base_type": "Bloodvial of Rithva",
+    "item_class": "Stackable Currency",
+    "metadata_id": "Metadata/Items/Currency/ConquerorsReforgeMaraketh",
+    "source": "https://poe2db.tw/Bloodvial_of_Rithva",
+    "content": "conquerors"
+  },
+  {
+    "base_type": "Bloodvial of Sevira",
+    "item_class": "Stackable Currency",
+    "metadata_id": "Metadata/Items/Currency/ConquerorsReforgeVampireJewellery",
+    "source": "https://poe2db.tw/Bloodvial_of_Sevira",
+    "content": "conquerors"
+  },
+  {
+    "base_type": "Mark of Silas",
+    "item_class": "Stackable Currency",
+    "metadata_id": "Metadata/Items/Currency/ConquerorsBloodmoon",
+    "source": "https://poe2db.tw/Mark_of_Silas",
+    "content": "conquerors"
+  },
+  {
+    "base_type": "Sevira's First Signet",
+    "item_class": "Pinnacle Keys",
+    "metadata_id": "Metadata/Items/Currency/Conquerors/EzomyteKey",
+    "source": "https://poe2db.tw/us/Seviras_First_Signet",
+    "content": "conquerors"
+  },
+  {
+    "base_type": "Sevira's Second Signet",
+    "item_class": "Pinnacle Keys",
+    "metadata_id": "Metadata/Items/Currency/Conquerors/MarakethKey",
+    "source": "https://poe2db.tw/Seviras_Second_Signet",
+    "content": "conquerors"
+  },
+  {
+    "base_type": "Sevira's Third Signet",
+    "item_class": "Pinnacle Keys",
+    "metadata_id": "Metadata/Items/Currency/Conquerors/KaruiKey",
+    "source": "https://poe2db.tw/us/Seviras_Third_Signet",
+    "content": "conquerors"
   }
 ]

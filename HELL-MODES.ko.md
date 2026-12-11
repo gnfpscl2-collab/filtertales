@@ -1,6 +1,6 @@
 # hell_CT·hell_PT 선택과 표시 범위
 
-기준일: 2026-11-16. 기존 tw-hell을 **tw_hell_CT**로 이어가고 **tw_hell_PT**를 추가합니다. tw-normal·tw-hard와 함께 총 네 필터를 생성합니다. 고정 원본은 NeverSink PoE2 0.10.4a이며, 시세 갱신만으로 원본 아이템 분류가 새 패치에 맞춰 바뀌지는 않습니다.
+2026-12-12 정식 출시 업데이트는 NeverSink PoE2 1.0.0을 기반으로 **tw-normal**, **tw-hard**, **tw_hell_CT**, **tw_hell_PT** 네 필터를 생성합니다. 새 패치의 원본 아이템 분류는 생성기에서 별도로 갱신합니다.
 
 ## 모드 선택
 
