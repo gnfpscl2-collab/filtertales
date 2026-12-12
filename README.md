@@ -4,13 +4,15 @@
 
 ## 생성 결과 받기와 설치
 
-1. [Actions](https://github.com/gnfpscl2-collab/filtertales/actions)의 **Update PoE2 Filters → Run workflow**에서 실행합니다. 기본 리그는 금단 소프트코어 **Forbidden Rites**이며 다른 리그는 정확한 이름으로 지정합니다.
+1. [Actions](https://github.com/gnfpscl2-collab/filtertales/actions)의 **Update PoE2 Filters → Run workflow**에서 실행합니다. 기본 리그는 정식 출시 소프트코어 **Conquerors of Wraeclast**이며 다른 리그는 정확한 이름으로 지정합니다.
 2. 초록색으로 완료된 실행의 **Artifacts → poe2-personal-filters** ZIP을 받습니다. 로그인이 필요할 수 있고 결과는 7일간 보관됩니다.
 3. 게임의 **설정 → 아이템 필터 → 폴더 열기**로 실제 필터 폴더를 엽니다. Windows 기본 위치는 **%USERPROFILE%\Documents\My Games\Path of Exile 2**입니다. 문서 폴더가 이동했다면 게임이 여는 위치를 사용합니다.
 4. ZIP의 **.filter 4개와 sounds 폴더**를 복사합니다. .filter는 필터 폴더 바로 아래에 두며 onlinefilters 안에 넣지 않습니다.
 5. 원하는 파일을 선택하고 게임에서 다시 불러옵니다. 반영되지 않으면 게임을 다시 시작합니다.
 
-음원이 활성화된 결과 ZIP은 **필터 4개·WAV 6개·홈페이지 등록용 TXT 4개·last-update.json**으로 구성됩니다. 등록용 TXT는 website-sources 폴더에 있으며 해당 .filter와 바이트가 같은 전체 소스입니다. 게임에는 .filter와 sounds만 복사합니다. 보고서의 **CustomSoundsEnabled**, **SoundFiles**, **WebsiteSources**, 자료 시간을 확인하세요. 커스텀 음원을 끈 결과에는 WAV가 없습니다. GitHub가 새 결과를 만들어도 게임 폴더의 파일은 직접 복사·재로드해야 합니다. [NeverSink 설치 안내](https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2/blob/0.10.4a/README.md)
+음원이 활성화된 결과 ZIP은 **필터 4개·WAV 6개·홈페이지 등록용 TXT 4개·last-update.json**으로 구성됩니다. 등록용 TXT는 website-sources 폴더에 있으며 해당 .filter와 바이트가 같은 전체 소스입니다. 게임에는 .filter와 sounds만 복사합니다. 보고서의 **CustomSoundsEnabled**, **SoundFiles**, **WebsiteSources**, 자료 시간을 확인하세요. 커스텀 음원을 끈 결과에는 WAV가 없습니다. GitHub가 새 결과를 만들어도 게임 폴더의 파일은 직접 복사·재로드해야 합니다. [NeverSink 설치 안내](https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2/blob/1.0.0/README.md)
+
+**PoE2 1.0.0 출시본**은 분리된 세 방패 클래스와 한손검·양손검·단검·덫에 기존 장비 기준을 적용합니다. 네 필터의 이름은 그대로 사용합니다. 홈페이지에 이미 등록했다면 기존 필터의 본문에 같은 이름의 TXT 전체를 붙여 넣습니다. 새 리그에 완료된 화폐교환 표본이 충분히 쌓일 때까지는 1.0 기본본을 사용하세요. 기본본은 정적 NeverSink 등급과 개인 규칙을 사용합니다. [공식 1.0 필터 변경](https://pathofexile2.com/news/1420)
 
 기본 브랜치의 변경·수동 실행·**매시간 17분**에 온라인 결과를 생성합니다. PR과 다른 브랜치는 검사와 오프라인 생성만 검증합니다. 예약 실행은 기본 브랜치에서만 동작하고 지연·누락될 수 있습니다. 공개 저장소가 60일간 비활성이면 예약이 중지될 수 있으며 포크도 별도 활성화가 필요할 수 있습니다. [GitHub 예약 실행](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows), [활성화 안내](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows)
 
@@ -31,7 +33,7 @@
 
 **권장 캐릭터 레벨과 드롭 아이템 레벨은 서로 다른 기준입니다.** 캐릭터 65와 90은 전환 권장 구간에 겹치며 게임에서 직접 필터를 바꿉니다. 캐릭터 레벨을 직접 검사하거나 자동 전환하는 기능은 없습니다. 실제 일반 장비 조건은 normal 1–65·hard 79 이상·hell_CT 82 이상이며, 82 이상 장비는 hard와 hell_CT 양쪽 범위에 포함합니다. hell_CT는 아래 무기·방어구 수집 조건과 장신구·주얼의 별도 기준을 사용합니다.
 
-normal·hard는 일반·마법·희귀 무기·방어구·장신구 21개 클래스에 아이템 레벨 범위를 적용합니다. hell_CT는 아래 무기·방어구 18개 클래스와 비고유 장신구·주얼의 별도 조건을 사용합니다. 고유·화폐·서판·경로석·퀘스트·젬에는 이 일반 장비 범위를 적용하지 않습니다. 범위 안의 모든 장비를 표시하는 기능도 아니며 이후에는 원본 표시·숨김 정책이 이어집니다. 파일명이 바뀌었으므로 게임에서 새 파일을 선택하세요.
+normal·hard는 일반·마법·희귀 무기·방어구·장신구 27개 클래스에 아이템 레벨 범위를 적용합니다. hell_CT는 아래 무기·방어구 24개 클래스와 비고유 장신구·주얼의 별도 조건을 사용합니다. 범위 안에서는 원본 표시·숨김 정책을 적용합니다.
 
 **hard·hell_CT의 일반·마법·희귀 장갑(Gloves)은 아이템 레벨이 정확히 75일 때 A급으로 표시**해 주황 글씨·주황 테두리·흰 배경·0103.wav를 적용합니다. 앞쪽 특수 베이스·특수 상태와 미감정 등급 3 이상 장갑은 기존 표시·음원 우선순위를 유지합니다. 고유 장갑은 기존 고유 선별을, 75 이외 레벨 장갑은 각 필터의 기본 수집 조건을 따릅니다. 실제 가격에 따른 승격이 아닌 사용자 지정 표시 예외이며 tw-normal에는 적용하지 않습니다.
 
@@ -53,7 +55,7 @@ normal·hard는 일반·마법·희귀 무기·방어구·장신구 21개 클래
 | Greater Exalted Orb, Greater Chaos Orb, Chaos Orb | 표시 | 표시 |
 | Perfect Regal/Exalted/Chaos/Jeweller's Orb, Divine, Mirror, Hinekora | 표시 | 표시 |
 | Perfect Orb of Augmentation, Perfect Orb of Transmutation | 표시 | 숨김 |
-| 룬·소울코어 C/D/E·저가 공급, 에센스 C/D/E, 촉매 C, 액체 감정 C/D | 숨김 | 숨김 |
+| 룬·소울코어 C/D/E·저가 공급, 에센스 C/D, 촉매 C, 액체 감정 C/D/E | 숨김 | 숨김 |
 
 **hell_CT·hell_PT는 Exalted Orb와 Orb of Alchemy 두 품목을 중첩 수량·지역 레벨과 관계없이 항상 표시합니다.** 이 표시 예외 자체로 색상·음원을 새로 승격하지 않으며 기존 NeverSink 분류를 따릅니다. 검증 단가 1 Divine 이상이면 기존 S+ 강조·0161.wav가 먼저 적용됩니다. normal·hard의 기존 정책과 다른 하위 오브·파편 숨김은 유지합니다.
 
@@ -67,7 +69,7 @@ normal·hard는 일반·마법·희귀 무기·방어구·장신구 21개 클래
 
 | 대상 | 3단계 기준 |
 | --- | --- |
-| 일반·마법·희귀 무기·방어구 | 장신구 3개 클래스를 제외한 18개 클래스. 미감정 + 등급 2 이상 + 아이템 레벨 82 이상을 모두 충족해야 표시. 앞쪽 특수 보호·75레벨 장갑 예외는 유지 |
+| 일반·마법·희귀 무기·방어구 | 무기·방어구 24개 클래스. 미감정 + 등급 2 이상 + 아이템 레벨 82 이상을 모두 충족해야 표시. 앞쪽 특수 보호·75레벨 장갑 예외는 유지 |
 | 비고유 반지·목걸이·주얼 | 아이템 레벨 80 이상 표시. 감정 여부·미감정 등급 조건 없음. 앞쪽 특수 보호는 유지 |
 | 비고유 허리띠 | 미감정 + 등급 4 이상 + 아이템 레벨 82 이상을 모두 충족해야 표시. 앞쪽 특수 베이스·특수 상태 보호는 유지 |
 | 기회의 오브용 베이스 | 일반·비타락·비복제 Heavy Belt·Utility Belt·Silver Charm을 원본 chancing 조건으로 표시. 허리띠의 등급 4·아이템 레벨 82 조건보다 우선 |
@@ -78,7 +80,7 @@ normal·hard는 일반·마법·희귀 무기·방어구·장신구 21개 클래
 | 시련 열쇠 | 새겨진 결정(Inscribed Ultimatum)·진 바리야(Djinn Barya)의 정확한 두 이름을 모든 아이템 레벨·희귀도에서 숨김 |
 | 미가공 스킬·정신력 젬 | Uncut Skill Gem·Uncut Spirit Gem의 GemLevel 19 미만 숨김. 19 이상은 원본 표시·스타일·음원 유지 |
 
-**hell_CT의 일반·마법·희귀 무기·방어구 18개 클래스는 ItemLevel 82 이상·Identified False·UnidentifiedItemTier 2 이상을 모두 충족해야 표시합니다.** 지역 레벨 조건은 추가하지 않습니다. 앞쪽 특수 베이스·특수 상태 보호와 아이템 레벨 75 장갑 A급 예외는 유지하므로 이 예외에 해당하는 아이템은 기본 수집 조건 밖에서도 표시될 수 있습니다.
+**hell_CT의 일반·마법·희귀 무기·방어구 24개 클래스는 ItemLevel 82 이상·Identified False·UnidentifiedItemTier 2 이상을 모두 충족해야 표시합니다.** 앞쪽 특수 베이스·특수 상태 보호와 아이템 레벨 75 장갑 A급 예외는 기본 수집 조건 밖에서도 표시될 수 있습니다.
 
 **hell_CT의 비고유 반지(Rings)·목걸이(Amulets)·주얼(Jewels)은 아이템 레벨 80 이상이면 표시하며 감정 여부·미감정 등급 조건을 사용하지 않습니다.** 고유에는 이 80레벨 조건을 추가하지 않습니다. 고유 반지·목걸이·허리띠는 기존 81 이상 보호(C등급 포함)를 유지하고, 고유 주얼은 레벨 제한 없이 기존 고유 선별 규칙을 따릅니다. 이 변경은 normal·hard에 적용하지 않으며 표시 조건은 실제 판매가를 보장하지 않습니다.
 
@@ -163,7 +165,7 @@ Preserved Vertebrae는 고정 NeverSink 원본에는 없지만 개별 데이터 
 
 [PoE2DB 화폐교환 목록](https://poe2db.tw/us/Currency_Exchange)은 분류·품목명·거래 식별자를 대조하는 자료입니다. DB 화면의 숫자를 시세로 사용하지 않으며 실제 가격은 아래 공식 시간별 체결 집계로 검증합니다.
 
-자동 가격 검증 매핑은 **currency-map.json의 기존 29종(일반 화폐 28종·빛바랜 위기 조각 1종) + abyss-items.json의 심연 26종 + league-items.json의 콘텐츠 643종 = 698종**입니다. PoE2DB 화폐교환 목록의 현재 687개 품목을 대조해 매핑 누락을 채웠으며, 목록 밖의 기존 보호 품목 11개도 유지합니다. 이는 가격이 매번 검증된다는 뜻이 아닙니다. 심연은 정확한 품목명·클래스·거래 메타데이터를 함께 검증하며 Omen·Augment·Map Fragments 등을 일반 화폐 클래스로 바꾸지 않습니다. Kulemak's Invitation은 거래용 Map Fragments·Metadata/Items/Currency/Abyss/AbyssPinnacleKey로 한정하고 동명 퀘스트 변형은 제외합니다. [초대장 자료](https://poe2db.tw/us/Kulemaks_Invitation)
+가격 검증 매핑은 **일반 화폐·빛바랜 위기 조각 29종 + 심연 26종 + 콘텐츠 657종 = 712종**입니다. 1.0에서 삭제된 시야 룬 3종과 혼돈 징조 4종을 빼고, Rune of Liberation 이름과 정복자 화폐·세비라 인장 21종을 반영했습니다. 검증된 거래용 메타데이터와 실제 필터 클래스를 사용합니다. 거래 ID가 확인되는 대로 Bloodstone of Sevira도 검증 대상에 추가할 수 있습니다. [정식 출시 필터 정보](https://pathofexile2.com/news/1420) · [화폐교환 목록](https://poe2db.tw/us/Currency_Exchange)
 
 | 등록 분류 | 품목 수 | 범위 예시 |
 | --- | ---: | --- |
@@ -174,13 +176,14 @@ Preserved Vertebrae는 고정 NeverSink 원본에는 없지만 개별 데이터 
 | 화폐 | 38 | 기존 일반 화폐 28종·추가 제작/품질/파편 등 10종 |
 | 사원 | 20 | 사원 제작 화폐·Thesis·서판·Vaal Siphoner |
 | 조각 | 22 | 추가 피나클·지도·금고 열쇠 등 21종·기존 빛바랜 위기 조각 |
-| 의식 | 41 | 징조·An Audience with the King·Sacred Bloom·서판 |
+| 의식 | 37 | 징조·An Audience with the King·Sacred Bloom·서판 |
 | 영혼 핵 | 47 | 등록 영혼 핵 |
 | 우상 | 35 | 일반 우상·Carved 계열 |
 | 미가공 젬 | 42 | 스킬 1~20·정신력 4~20·보조 1~5레벨 |
 | 탐험 | 74 | 전용 제작 화폐·합금·Flux·룬·서판·일지 |
 | 혈통 젬 | 77 | 화폐교환 목록에서 확인한 혈통 보조 젬 |
-| 룬 | 133 | 등록 룬·Perfect·Emergent 계열 |
+| 룬 | 130 | 등록 룬·Perfect·Emergent 계열 |
+| 정복자 | 21 | 제작 화폐 18종, 세비라 피나클 인장 3종 |
 
 표의 화폐 38종은 currency-map 일반 화폐 28종과 콘텐츠 currency 10종의 합계이며, 조각 22종은 콘텐츠 fragments 21종과 기존 빛바랜 위기 조각의 합계입니다. 보고서의 MappingCounts.Content는 JSON의 등록 분류별 수를 사용합니다.
 
@@ -241,7 +244,7 @@ HTTP 오류·429·리그 불일치·구조 변경·유효 가격 부족은 실�
 | test | 게임 외부 자동 검사 |
 | dist | 필터 4종·보고서·활성화한 음원·website-sources의 등록용 TXT |
 
-원본은 [NeverSink PoE2 0.10.4a](https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2/releases/tag/0.10.4a), 커밋 **1fc5b3ab99644388263fc991f832d9fac24a1f5d**에 고정합니다. 내부 버전 주석 0.10.4는 보존했습니다. SHA-256이 설정과 다르면 생성을 거부하며 해시를 임의로 바꿔 오류를 무시하지 않습니다. [MIT 라이선스](https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2/blob/0.10.4a/LICENSE)와 크레딧을 보존합니다. GGG·NeverSink·FilterBlade와 제휴하거나 공식 승인을 받은 제품이 아닙니다.
+원본을 NeverSink PoE2 **1.0.0**, 커밋 **e19f6539ec5a1ed2220f86a499f5b66d3f357658**에 고정했습니다. 생성기가 원본 두 파일의 SHA-256을 확인합니다. 원본과 함께 MIT 라이선스와 크레딧을 배포합니다. [NeverSink 1.0.0 릴리스](https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2/releases/tag/1.0.0) · [MIT 라이선스](https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2/blob/1.0.0/LICENSE)
 
 새 리그는 정확한 league로 바꿉니다. 0.5 계열 이후 큰 패치에서 새 아이템·조건·이름이 바뀌면 원본과 매핑도 따로 검토해야 합니다. 시세 갱신만으로 문법과 아이템 목록이 최신화되지는 않습니다. 원격 생성의 성공 여부는 Actions 실행 기록으로 확인합니다.
 

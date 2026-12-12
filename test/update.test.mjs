@@ -37,8 +37,8 @@ test('project validates pinned sources and all four profiles', async () => {
   const project = await loadProject();
   assert.equal(project.sources.size, 2);
   assert.equal(ABYSS_ITEMS.length, 26);
-  assert.equal(LEAGUE_ITEMS.length, 643);
-  assert.equal(project.mapping.length, 698);
+  assert.equal(LEAGUE_ITEMS.length, 657);
+  assert.equal(project.mapping.length, 712);
   assert.equal(project.mapping.length, 55 + LEAGUE_ITEMS.length);
   for (const item of ABYSS_ITEMS) {
     const mapped = project.mapping.find(mapped => mapped.metadata_id === item.metadata_id);
@@ -49,7 +49,7 @@ test('project validates pinned sources and all four profiles', async () => {
     'Vault Keys', 'Uncut Skill Gems', 'Uncut Spirit Gems', 'Uncut Support Gems'];
   assert.deepEqual([...new Set(LEAGUE_ITEMS.map(item => item.item_class))].sort(), [...contentClasses].sort());
   assert.deepEqual([...new Set(LEAGUE_ITEMS.map(item => item.content))].sort(),
-    ['breach', 'temple', 'ritual', 'delirium', 'expedition', 'soul_core', 'idol', 'rune', 'lineage_gem',
+    ['breach', 'temple', 'ritual', 'delirium', 'expedition', 'soul_core', 'idol', 'rune', 'lineage_gem', 'conquerors',
       'currency', 'essence', 'fragments', 'uncut_gem'].sort());
   for (const item of LEAGUE_ITEMS) {
     const mapped = project.mapping.find(mapped => mapped.metadata_id === item.metadata_id);
@@ -73,6 +73,26 @@ test('project validates pinned sources and all four profiles', async () => {
   assert.deepEqual(project.config.profiles.map(p => p.selectiveLoot ?? false), [false, false, false, true]);
   assert.deepEqual(project.config.profiles.map(p => p.materialTier), [undefined, 'greater', 'greater-exalted', 'greater-exalted']);
   assert.deepEqual(project.config.profiles.map(p => p.file), ['tw-normal.filter', 'tw-hard.filter', 'tw_hell_CT.filter', 'tw_hell_PT.filter']);
+});
+
+test('the launch update pins NeverSink 1.0.0 and excludes retired exchange names', async () => {
+  const { config, mapping } = await loadProject();
+  assert.equal(config.upstream.release, '1.0.0');
+  assert.equal(config.upstream.commit, 'e19f6539ec5a1ed2220f86a499f5b66d3f357658');
+  assert.equal(config.league, 'Conquerors of Wraeclast');
+  for (const name of ['Vision Rune', 'Lesser Vision Rune', 'Greater Vision Rune', 'Rune of Acrobatics',
+    'Omen of Chaotic Effectiveness', 'Omen of Chaotic Monsters', 'Omen of Chaotic Quantity', 'Omen of Chaotic Rarity']) {
+    assert.equal(mapping.some(item => item.base_type === name), false, `${name}: retired names are not emitted by price rules`);
+  }
+  const liberation = mapping.find(item => item.base_type === 'Rune of Liberation');
+  assert.equal(liberation?.item_class, 'Augment');
+  assert.equal(liberation?.metadata_id, 'Metadata/Items/SoulCores/RuneOfTheAncients16', 'the renamed rune preserves its verified exchange identity');
+  assert.ok(mapping.some(item => item.base_type === 'Perfect Vision Rune'), 'the distinct Perfect Vision Rune remains mapped');
+  const conquerors = mapping.filter(item => item.content === 'conquerors');
+  assert.equal(conquerors.filter(item => item.item_class === 'Stackable Currency').length, 18);
+  assert.equal(conquerors.filter(item => item.item_class === 'Pinnacle Keys').length, 3);
+  const copper = conquerors.find(item => item.base_type === 'Crimson Copper');
+  assert.equal(copper?.metadata_id, 'Metadata/Items/Currency/ConquerorsReforgeWeaponModTier');
 });
 
 test('selective loot requires a boolean and strict Endgame rules', async t => {
@@ -264,14 +284,16 @@ test('custom audio build installs six active WAVs and preserves valid installed 
 test('online generator renders fetched high-value currency and emits provenance', async t => {
   const root = await copyProject(t, false, false);
   const output = await scratch(t);
+  const { config: { league } } = await loadProject(root);
   const id = 'Metadata/Items/Currency/CurrencyFractureRare';
   const rows = [
-    { league: 'Forbidden Rites', market_pair: [EXALTED, DIVINE], volume_traded: { [EXALTED]: 1000, [DIVINE]: 10 } },
-    { league: 'Forbidden Rites', market_pair: [id, DIVINE], volume_traded: { [id]: 100, [DIVINE]: 200 } },
-    { league: 'Forbidden Rites', market_pair: [FADED_CRISIS_FRAGMENT.metadata_id, DIVINE], volume_traded: { [FADED_CRISIS_FRAGMENT.metadata_id]: 100, [DIVINE]: 200 } },
+    { league, market_pair: [EXALTED, DIVINE], volume_traded: { [EXALTED]: 1000, [DIVINE]: 10 } },
+    { league, market_pair: [id, DIVINE], volume_traded: { [id]: 100, [DIVINE]: 200 } },
+    { league, market_pair: [FADED_CRISIS_FRAGMENT.metadata_id, DIVINE], volume_traded: { [FADED_CRISIS_FRAGMENT.metadata_id]: 100, [DIVINE]: 200 } },
   ];
   const report = await update({ root, output, now: 15000, fetchImpl: async url => new Response(JSON.stringify({ next_change_id: Number(url.split('/').at(-1)) + 3600, markets: rows })) });
   assert.equal(report.Offline, false);
+  assert.equal(report.League, league);
   assert.equal(report.Hours.length, 3);
   assert.equal(report.AcceptedPrices.find(p => p.BaseType === 'Fracturing Orb').DivinePerItem, 2);
   const fragment = report.AcceptedPrices.find(p => p.BaseType === 'Faded Crisis Fragment');

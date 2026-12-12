@@ -8,9 +8,10 @@ const isSpecialItem = item => specialItems.some(known => ['base_type', 'item_cla
 
 const equipmentClasses = [
   'Amulets', 'Belts', 'Body Armours', 'Boots', 'Bows', 'Bucklers',
-  'Crossbows', 'Foci', 'Gloves', 'Helmets', 'One Hand Maces',
-  'Quarterstaves', 'Quivers', 'Rings', 'Sceptres', 'Shields',
-  'Spears', 'Staves', 'Talismans', 'Two Hand Maces', 'Wands',
+  'Crest Shields', 'Crossbows', 'Daggers', 'Foci', 'Gloves', 'Helmets',
+  'One Hand Maces', 'One Hand Swords', 'Quarterstaves', 'Quivers', 'Rings',
+  'Sceptres', 'Spears', 'Staves', 'Talismans', 'Targes', 'Tower Shields',
+  'Traps', 'Two Hand Maces', 'Two Hand Swords', 'Wands',
 ];
 const jewelleryClasses = ['Amulets', 'Belts', 'Rings'];
 const accessoryClasses = [...jewelleryClasses, 'Jewels'];
@@ -127,28 +128,31 @@ export function applyVisualPolicy(source) {
   });
 }
 
+function matchesStringCondition(line, value) {
+  const expression = line.trim().replace(/^(?:Class|BaseType)\s+/, '');
+  const operator = expression.match(/^(==|!=|!)/)?.[1];
+  const names = [...expression.matchAll(/"([^"]+)"/g)].map(match => match[1]);
+  if (!names.length) throw new Error('Unrecognized source string condition.');
+  const hit = names.some(name => operator === '==' || operator === '!=' ? value === name : value.includes(name));
+  return operator === '!=' || operator === '!' ? !hit : hit;
+}
+
 export function applyAbyssVisuals(source) {
   const groups = new Map();
   for (const item of ABYSS_ITEMS) {
+    if (item.item_class === 'Tablet') continue;
     if (!groups.has(item.item_class)) groups.set(item.item_class, []);
     groups.get(item.item_class).push(item.base_type);
   }
-  const matches = (line, value) => {
-    const expression = line.trim().replace(/^(?:Class|BaseType)\s+/, '');
-    const operator = expression.match(/^(==|!=|!)/)?.[1];
-    const names = [...expression.matchAll(/"([^"]+)"/g)].map(match => match[1]);
-    if (!names.length) throw new Error('Unrecognized Abyss source string condition.');
-    const hit = names.some(name => operator === '==' || operator === '!=' ? value === name : value.includes(name));
-    return operator === '!=' || operator === '!' ? !hit : hit;
-  };
+
   return source.replace(showBlocks, block => {
     if (/^[ \t]*Continue\b/m.test(block)) return block;
     const classLines = block.match(/^[ \t]*Class[^\r\n]+/gm) ?? [];
     const baseLines = block.match(/^[ \t]*BaseType[^\r\n]+/gm) ?? [];
     const clones = [];
     for (const [itemClass, names] of groups) {
-      if (!classLines.every(line => matches(line, itemClass))) continue;
-      const subset = names.filter(name => baseLines.every(line => matches(line, name)));
+      if (!classLines.every(line => matchesStringCondition(line, itemClass))) continue;
+      const subset = names.filter(name => baseLines.every(line => matchesStringCondition(line, name)));
       if (!subset.length) continue;
       clones.push(setActions(block, {
         Class: `== ${quoteNames([itemClass])}`, BaseType: `== ${quoteNames(subset)}`,
@@ -157,6 +161,42 @@ export function applyAbyssVisuals(source) {
     }
     return clones.length ? '# BEGIN PERSONAL ABYSS COLOURS\n' + clones.join('\n')
       + '# END PERSONAL ABYSS COLOURS\n' + block : block;
+  });
+}
+
+function applyTabletVisuals(filter, upstream) {
+  const blocks = [...upstream.matchAll(showBlocks)].map(match => match[0]);
+  const waystoneStyle = {};
+  for (const [tier, actions] of [
+    ['decomap1', ['SetFontSize', 'SetBorderColor']],
+    ['waystone_t15', ['SetTextColor', 'SetBackgroundColor', 'PlayEffect', 'MinimapIcon']],
+  ]) {
+    const matches = blocks.filter(block => block.split(/\r?\n/, 1)[0].includes(`$type->waystones $tier->${tier} `));
+    if (matches.length !== 1) throw new Error(`Upstream T15 Waystone rule missing or duplicated: ${tier}`);
+    for (const action of actions) {
+      const value = matches[0].match(new RegExp(`^[ \\t]*${action}[ \\t]+([^\\r\\n]+)`, 'm'))?.[1];
+      if (!value) throw new Error(`Upstream T15 Waystone action missing: ${action}`);
+      waystoneStyle[action] = value;
+    }
+  }
+  const tabletNames = [...new Set([...upstream.matchAll(/^[ \t]*BaseType == [^\r\n]+/gm)]
+    .flatMap(([line]) => [...line.matchAll(/"([^"]+ Tablet)"/g)].map(match => match[1])))];
+  if (!tabletNames.length) throw new Error('Upstream Tablet names missing.');
+
+  return filter.replace(showBlocks, block => {
+    // Terminal rules override the full visual style without changing inherited actions on hidden drops.
+    if (block.startsWith('Show # S+') || /^[ \t]*Continue\b/m.test(block)) return block;
+    const classes = block.match(/^[ \t]*Class\b[^\r\n]+/gm) ?? [];
+    if (!classes.every(line => matchesStringCondition(line, 'Tablet'))) return block;
+    const bases = block.match(/^[ \t]*BaseType\b[^\r\n]+/gm) ?? [];
+    const names = tabletNames.filter(name => bases.every(line => matchesStringCondition(line, name)));
+    if (bases.length && !names.length) return block;
+    const isTabletOnly = classes.some(line => line.trim() === 'Class == "Tablet"');
+    if (isTabletOnly) return setActions(block, waystoneStyle);
+    const tabletOnly = block.replace(/^[ \t]*(?:Class|BaseType)\b[^\r\n]*(?:\r?\n|$)/gm, '');
+    const conditions = bases.length ? { Class: '== "Tablet"', BaseType: `== ${quoteNames(names)}` } : { Class: '== "Tablet"' };
+    const clone = setActions(tabletOnly, { ...conditions, ...waystoneStyle });
+    return '# BEGIN PERSONAL TABLET VISUALS\n' + clone.trimEnd() + '\n# END PERSONAL TABLET VISUALS\n' + block;
   });
 }
 
@@ -217,15 +257,20 @@ export function materialHideRules(source, preset) {
     if (matches.length !== 1 || !line) throw new Error(`Material tier source changed: ${type}/${tier}`);
     return [...line.matchAll(/"([^"]+)"/g)].map(match => match[1]);
   };
-  const currency = ['c', 'd', 'e', 'supplymagic', 'supplieslow'].flatMap(tier => names('currency', tier));
+  const currency = [
+    ...['c', 'd', 'e', 'supplymagic', 'supplieslow'].flatMap(tier => names('currency', tier)),
+    // Preserve explicit low-material exclusions when the new economy moves them into tier B.
+    "Gemcutter's Prism", 'Gnawed Collarbone', 'Preserved Jawbone', "Vaal Arcanist's Infuser", 'Vaal Siphoner',
+  ];
   const hiddenCurrency = preset === 'greater' ? currency.filter(name => !name.startsWith('Greater '))
-    : [...currency, 'Perfect Orb of Augmentation', 'Perfect Orb of Transmutation']
-      .filter(name => !['Exalted Orb', 'Orb of Alchemy'].includes(name));
+    : [...currency, 'Greater Regal Orb', "Greater Jeweller's Orb", 'Greater Orb of Augmentation',
+      'Greater Orb of Transmutation', 'Perfect Orb of Augmentation', 'Perfect Orb of Transmutation']
+      .filter(name => !['Exalted Orb', 'Orb of Alchemy', 'Greater Exalted Orb'].includes(name));
   for (const name of hiddenCurrency) if (!source.includes(`"${name}"`)) throw new Error(`Material tier currency absent: ${name}`);
   const materials = [
-    ...['c', 'd', 'e'].flatMap(tier => names('currency->essence', tier)),
+    ...['c', 'd'].flatMap(tier => names('currency->essence', tier)),
     ...names('currency->catalysts', 'c'),
-    ...['c', 'd'].flatMap(tier => names('currency->emotions', tier)),
+    ...['c', 'd', 'e'].flatMap(tier => names('currency->emotions', tier)),
   ];
   const augments = ['c', 'd', 'e', 'supplylow', 'socketleveling1', 'socketleveling2'].flatMap(tier => names('sockets->general', tier));
   return [
@@ -275,9 +320,9 @@ export function applyEndgameVisibility(source) {
     lowAugments.push(block);
   }
   const lowMaterials = [
-    ...['c', 'd', 'e'].map(tier => find('currency->essence', tier)),
+    ...['c', 'd'].map(tier => find('currency->essence', tier)),
     find('currency->catalysts', 'c'),
-    ...['c', 'd'].map(tier => find('currency->emotions', tier)),
+    ...['c', 'd', 'e'].map(tier => find('currency->emotions', tier)),
   ];
   for (const block of lowMaterials) names(block);
   const hidden = new Set([...lowAugments, ...lowMaterials, lowUnique]);
@@ -362,7 +407,7 @@ export function applySelectiveLoot(source) {
   const blocks = [...source.matchAll(showBlocks)].map(match => match[0]);
   for (const marker of ['$type->chancing $tier->chancea ', '$type->chancing $tier->chanceany ',
     '$type->uniques $tier->t1 ', '$type->uniques $tier->t2 ', '$type->uniques $tier->multispecialhigh ',
-    '$type->fragments->generic $tier->b ', '$type->fragments->generic $tier->c ']) {
+    '$type->fragments->generic $tier->a ', '$type->fragments->generic $tier->b ']) {
     if (!blocks.some(block => block.split(/\r?\n/, 1)[0].includes(marker))) {
       throw new Error(`Selective loot source group missing: ${marker}`);
     }
@@ -371,7 +416,7 @@ export function applySelectiveLoot(source) {
     const header = block.split(/\r?\n/, 1)[0];
     if (/\$type->(?:currency\b|sockets->general\b|exoticbases\b|exotic->(?:exceptional|state)\b|exoticmods\b|chancing\b|waystones\b)/.test(header)
       || /\$type->uniques \$tier->(?:t1|t2|sekhemaring|multispecialhigh)\b/.test(header)) return block;
-    if (/\$type->fragments->generic \$tier->[bc]\b/.test(header)) return tabletRule(block) ?? '';
+    if (/\$type->fragments->generic \$tier->[ab]\b/.test(header)) return tabletRule(block) ?? '';
     if (/\$type->fragments->generic \$tier->restex\b/.test(header)) {
       return setActions(block, { Class: '== "Tablet"', Rarity: 'Normal Magic Rare' });
     }
@@ -531,5 +576,6 @@ export function renderFilter({ source, prices, league, profile, release, dataLab
   const visible = profile.strictEndgame ? applyEndgameVisibility(selected) : selected;
   const styled = applyVisualPolicy(profile.selectiveLoot ? applySelectiveLoot(visible) : visible);
   const ranged = addItemLevelRange(styled, profile.minItemLevel, profile.maxItemLevel, profile.strictEndgame === true);
-  return lines.join('\n') + '\n' + applyAbyssVisuals(customSounds ? applyCategorySounds(ranged, sounds) : ranged);
+  const body = applyAbyssVisuals(customSounds ? applyCategorySounds(ranged, sounds) : ranged);
+  return applyTabletVisuals(lines.join('\n') + '\n' + body, source);
 }

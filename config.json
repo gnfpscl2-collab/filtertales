@@ -1,5 +1,5 @@
 {
-  "league": "Forbidden Rites",
+  "league": "Conquerors of Wraeclast",
   "customSounds": true,
   "sounds": {
     "value": "0161.wav",
@@ -16,18 +16,18 @@
     { "file": "tw_hell_PT.filter", "sourceMode": "Endgame", "minItemLevel": 82, "maxItemLevel": 0, "strictEndgame": true, "materialTier": "greater-exalted", "selectiveLoot": true }
   ],
   "upstream": {
-    "release": "0.10.4a",
-    "commit": "1fc5b3ab99644388263fc991f832d9fac24a1f5d",
+    "release": "1.0.0",
+    "commit": "e19f6539ec5a1ed2220f86a499f5b66d3f357658",
     "files": [
       {
         "mode": "Leveling",
         "file": "Regular.filter",
-        "sha256": "4600483A99C018A0B03A928CF3F21E067FD8DA19A486189055DB68E08863367A"
+        "sha256": "1546E4CC3FF39DD561147F2F886A42C5B673B7973E902DAF855C503B3D54161B"
       },
       {
         "mode": "Endgame",
         "file": "SemiStrict.filter",
-        "sha256": "6892E2BF3E45FC550E1610AA7A914B7DBCA213C943E8D78312FF76CC85C8A766"
+        "sha256": "33A7EC716C95252FA926A2C3861D10FFDE3A3404C946EE053D8C2F8595294B76"
       }
     ]
   }
