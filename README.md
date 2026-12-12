@@ -2,6 +2,15 @@
 
 [filtertales 저장소](https://github.com/gnfpscl2-collab/filtertales)에서 리그·표시·음원을 관리하고 **GitHub Actions가 시세를 반영해 필터 4종을 생성**합니다. PC에서 PowerShell이나 갱신 프로그램을 실행할 필요가 없습니다.
 
+## 공식 홈페이지용 최신 TXT
+
+- [tw-normal.filter.txt](https://raw.githubusercontent.com/gnfpscl2-collab/filtertales/filter-sources/tw-normal.filter.txt)
+- [tw-hard.filter.txt](https://raw.githubusercontent.com/gnfpscl2-collab/filtertales/filter-sources/tw-hard.filter.txt)
+- [tw_hell_CT.filter.txt](https://raw.githubusercontent.com/gnfpscl2-collab/filtertales/filter-sources/tw_hell_CT.filter.txt)
+- [tw_hell_PT.filter.txt](https://raw.githubusercontent.com/gnfpscl2-collab/filtertales/filter-sources/tw_hell_PT.filter.txt)
+
+정복자 리그 공식 시세가 검증되면 GitHub Actions가 같은 주소의 TXT 네 개를 함께 갱신합니다. 시세 확인이나 생성에 실패하면 마지막으로 게시한 파일을 제공합니다. 링크를 열고 전체 내용을 복사한 뒤 공식 홈페이지에서 같은 이름의 필터 본문을 교체합니다.
+
 ## 생성 결과 받기와 설치
 
 1. [Actions](https://github.com/gnfpscl2-collab/filtertales/actions)의 **Update PoE2 Filters → Run workflow**에서 실행합니다. 기본 리그는 정식 출시 소프트코어 **Conquerors of Wraeclast**이며 다른 리그는 정확한 이름으로 지정합니다.
