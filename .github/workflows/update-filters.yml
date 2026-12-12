@@ -28,6 +28,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      publish_website_sources: ${{ steps.online.outputs.publish_website_sources }}
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -48,10 +50,13 @@ jobs:
         run: node src/update.mjs --offline
 
       - name: Build with completed official exchange history
+        id: online
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch))
         env:
           POE_LEAGUE: ${{ inputs.league }}
-        run: node src/update.mjs
+        run: |
+          node src/update.mjs
+          node -e 'const report = require("./dist/last-update.json"); if (report.League === "Conquerors of Wraeclast") require("node:fs").appendFileSync(process.env.GITHUB_OUTPUT, "publish_website_sources=true\n");'
 
       - name: Upload verified online filters
         if: success() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)))
@@ -61,3 +66,33 @@ jobs:
           path: dist/
           if-no-files-found: error
           retention-days: 7
+
+  publish-website-sources:
+    needs: build
+    if: >-
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+      && needs.build.outputs.publish_website_sources == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Check out publishing code with push access
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: true
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Download verified filters from this run
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: poe2-personal-filters
+          path: ${{ runner.temp }}/verified-poe2-filters
+
+      - name: Update the four stable TXT links
+        run: node src/publish-website-sources.mjs "$RUNNER_TEMP/verified-poe2-filters"
