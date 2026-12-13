@@ -2,7 +2,7 @@
 # Upstream release: 1.0.0 | mode: tw-hard.filter
 # Ordinary equipment ItemLevel: 79..0 (0 upper means unbounded); early upstream safeguards take priority.
 # Equipment required level is not a supported condition. DropLevel is not used as a substitute.
-# Economy league: Conquerors of Wraeclast | hour starts UTC unix: 1797084000,1797080400,1797076800
+# Economy league: Conquerors of Wraeclast | hour starts UTC unix: 1797120000,1797116400,1797112800
 # Estimated historical unit values. No price-based Hide. Reload manually in game.
 # Custom sounds: enabled
 # Fixed S+ personal priority (independent of price data)
@@ -32,8 +32,20 @@ Show # S+ Divine Orb = one Divine, all areas
 
 # BEGIN PERSONAL ECONOMY
 Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all areas
+    Class == "Pinnacle Keys"
+    BaseType == "Ancient Crisis Fragment" "Faded Crisis Fragment" "Origin Cradle" "Origin Spark" "Weathered Crisis Fragment"
+    SetFontSize 45
+    SetTextColor 255 0 0 255
+    SetBorderColor 255 0 0 255
+    SetBackgroundColor 255 255 255 255
+    PlayEffect Red
+    MinimapIcon 0 Red Star
+    PlayAlertSound 1 250
+    CustomAlertSoundOptional "sounds/0161.wav" 250
+
+Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all areas
     Class == "Stackable Currency"
-    BaseType == "Ancient Jawbone" "Concentrated Liquid Suffering" "Fracturing Orb" "Perfect Flux" "Perfect Jeweller's Orb" "Vaal Cultivation Orb"
+    BaseType == "Ancient Collarbone" "Ancient Jawbone" "Ancient Rib" "Concentrated Liquid Isolation" "Essence of Hysteria" "Fracturing Orb" "Perfect Essence of Battle" "Perfect Flux" "Perfect Jeweller's Orb" "Vaal Cultivation Orb"
     SetFontSize 45
     SetTextColor 255 0 0 255
     SetBorderColor 255 0 0 255
@@ -45,7 +57,7 @@ Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all area
 
 Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all areas
     Class == "Omen"
-    BaseType == "Omen of Abyssal Echoes" "Omen of Dextral Crystallisation" "Omen of Light" "Omen of Whittling"
+    BaseType == "Omen of Abyssal Echoes" "Omen of Dextral Crystallisation" "Omen of Light" "Omen of Sinistral Erasure" "Omen of Whittling"
     SetFontSize 45
     SetTextColor 255 0 0 255
     SetBorderColor 255 0 0 255
@@ -56,8 +68,8 @@ Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all area
     CustomAlertSoundOptional "sounds/0161.wav" 250
 
 Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all areas
-    Class == "Expedition Logbook"
-    BaseType == "Expedition Logbook"
+    Class == "Map Fragments"
+    BaseType == "An Audience with the King" "Kulemak's Invitation"
     SetFontSize 45
     SetTextColor 255 0 0 255
     SetBorderColor 255 0 0 255
@@ -68,8 +80,8 @@ Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all area
     CustomAlertSoundOptional "sounds/0161.wav" 250
 
 Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all areas
-    Class == "Pinnacle Keys"
-    BaseType == "Origin Cradle"
+    Class == "Augment"
+    BaseType == "Aldur's Legacy"
     SetFontSize 45
     SetTextColor 255 0 0 255
     SetBorderColor 255 0 0 255
@@ -81,7 +93,33 @@ Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all area
 
 Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all areas
     Class == "Support Gems"
-    BaseType == "Ahn's Citadel" "Ailith's Chimes" "Atalui's Bloodletting" "Doedre's Undoing" "Kaom's Madness" "Oisín's Oath" "Tecrod's Revenge" "Vorana's Siege"
+    BaseType == "Ahn's Citadel" "Ailith's Chimes" "Atalui's Bloodletting" "Doedre's Undoing" "Dominus' Grasp" "Kaom's Madness" "Rakiata's Flow" "Sione's Temper" "Tecrod's Revenge" "Vorana's Siege"
+    SetFontSize 45
+    SetTextColor 255 0 0 255
+    SetBorderColor 255 0 0 255
+    SetBackgroundColor 255 255 255 255
+    PlayEffect Red
+    MinimapIcon 0 Red Star
+    PlayAlertSound 1 250
+    CustomAlertSoundOptional "sounds/0161.wav" 250
+
+Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all areas
+    Class == "Uncut Skill Gems"
+    BaseType "Uncut Skill Gem"
+    GemLevel == 20
+    SetFontSize 45
+    SetTextColor 255 0 0 255
+    SetBorderColor 255 0 0 255
+    SetBackgroundColor 255 255 255 255
+    PlayEffect Red
+    MinimapIcon 0 Red Star
+    PlayAlertSound 1 250
+    CustomAlertSoundOptional "sounds/0161.wav" 250
+
+Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all areas
+    Class == "Uncut Spirit Gems"
+    BaseType "Uncut Spirit Gem"
+    GemLevel == 20
     SetFontSize 45
     SetTextColor 255 0 0 255
     SetBorderColor 255 0 0 255
@@ -119,7 +157,7 @@ Show # Personal economy promotion tier 2
 Show # Personal economy promotion tier 1
     AreaLevel >= 65
     Class == "Stackable Currency"
-    BaseType == "Arcanist's Etcher" "Armourer's Scrap" "Artificer's Orb" "Blacksmith's Whetstone" "Exalted Orb" "Greater Regal Orb" "Lesser Jeweller's Orb" "Orb of Alchemy"
+    BaseType == "Armourer's Scrap" "Artificer's Orb" "Blacksmith's Whetstone" "Exalted Orb" "Greater Regal Orb" "Lesser Jeweller's Orb" "Orb of Alchemy" "Regal Orb" "Vaal Orb"
     SetFontSize 42
     SetTextColor 0 0 0 255
     SetBorderColor 0 0 0 255
