@@ -68,17 +68,18 @@ test('project validates pinned sources and all four profiles', async () => {
   assert.notEqual(fragment.item_class, 'Quest Items');
   assert.equal(project.config.customSounds, true);
   assert.deepEqual(project.config.sounds, DEFAULT_SOUNDS);
-  assert.deepEqual(project.config.profiles.map(p => [p.minItemLevel, p.maxItemLevel]), [[1, 65], [79, 0], [82, 0], [82, 0]]);
+  assert.deepEqual(project.config.profiles.map(p => [p.minItemLevel, p.maxItemLevel]), [[1, 65], [65, 0], [82, 0], [82, 0]]);
+  assert.deepEqual(project.config.profiles.map(p => p.showAllOrdinaryEquipment ?? false), [true, true, false, false]);
   assert.deepEqual(project.config.profiles.map(p => p.strictEndgame ?? false), [false, false, true, true]);
   assert.deepEqual(project.config.profiles.map(p => p.selectiveLoot ?? false), [false, false, false, true]);
   assert.deepEqual(project.config.profiles.map(p => p.materialTier), [undefined, 'greater', 'greater-exalted', 'greater-exalted']);
   assert.deepEqual(project.config.profiles.map(p => p.file), ['tw-normal.filter', 'tw-hard.filter', 'tw_hell_CT.filter', 'tw_hell_PT.filter']);
 });
 
-test('the launch update pins NeverSink 1.0.0 and excludes retired exchange names', async () => {
+test('the launch update pins NeverSink 1.0.0a and excludes retired exchange names', async () => {
   const { config, mapping } = await loadProject();
-  assert.equal(config.upstream.release, '1.0.0');
-  assert.equal(config.upstream.commit, 'e19f6539ec5a1ed2220f86a499f5b66d3f357658');
+  assert.equal(config.upstream.release, '1.0.0a');
+  assert.equal(config.upstream.commit, 'a7d16509a938a7d9148b947eedf3ddcef2a0061a');
   assert.equal(config.league, 'Conquerors of Wraeclast');
   for (const name of ['Vision Rune', 'Lesser Vision Rune', 'Greater Vision Rune', 'Rune of Acrobatics',
     'Omen of Chaotic Effectiveness', 'Omen of Chaotic Monsters', 'Omen of Chaotic Quantity', 'Omen of Chaotic Rarity']) {

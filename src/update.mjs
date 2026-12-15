@@ -32,6 +32,7 @@ export async function loadProject(root = ROOT) {
     if (!Number.isSafeInteger(profile.minItemLevel) || profile.minItemLevel < 1 || !Number.isSafeInteger(profile.maxItemLevel) || profile.maxItemLevel < 0 || (profile.maxItemLevel && profile.maxItemLevel < profile.minItemLevel)) throw new Error('Invalid profile item-level range.');
     if (profile.strictEndgame !== undefined && (typeof profile.strictEndgame !== 'boolean' || (profile.strictEndgame && profile.sourceMode !== 'Endgame'))) throw new Error('Invalid strict endgame profile.');
     if (profile.selectiveLoot !== undefined && (typeof profile.selectiveLoot !== 'boolean' || (profile.selectiveLoot && (!profile.strictEndgame || profile.sourceMode !== 'Endgame')))) throw new Error('Invalid selective loot profile.');
+    if (profile.showAllOrdinaryEquipment !== undefined && (typeof profile.showAllOrdinaryEquipment !== 'boolean' || (profile.showAllOrdinaryEquipment && profile.strictEndgame))) throw new Error('Invalid ordinary equipment visibility profile.');
     if (profile.materialTier !== undefined && (!['greater', 'greater-exalted'].includes(profile.materialTier) || profile.sourceMode !== 'Endgame')) throw new Error('Invalid material tier profile.');
     outputNames.add(profile.file);
   }
