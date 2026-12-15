@@ -19,7 +19,7 @@
 4. ZIP의 **.filter 4개와 sounds 폴더**를 복사합니다. .filter는 필터 폴더 바로 아래에 두며 onlinefilters 안에 넣지 않습니다.
 5. 원하는 파일을 선택하고 게임에서 다시 불러옵니다. 반영되지 않으면 게임을 다시 시작합니다.
 
-음원이 활성화된 결과 ZIP은 **필터 4개·WAV 6개·홈페이지 등록용 TXT 4개·last-update.json**으로 구성됩니다. 등록용 TXT는 website-sources 폴더에 있으며 해당 .filter와 바이트가 같은 전체 소스입니다. 게임에는 .filter와 sounds만 복사합니다. 보고서의 **CustomSoundsEnabled**, **SoundFiles**, **WebsiteSources**, 자료 시간을 확인하세요. 커스텀 음원을 끈 결과에는 WAV가 없습니다. GitHub가 새 결과를 만들어도 게임 폴더의 파일은 직접 복사·재로드해야 합니다. [NeverSink 설치 안내](https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2/blob/1.0.0/README.md)
+음원이 활성화된 결과 ZIP은 **필터 4개·WAV 6개·홈페이지 등록용 TXT 4개·last-update.json**으로 구성됩니다. 등록용 TXT는 website-sources 폴더에 있으며 해당 .filter와 바이트가 같은 전체 소스입니다. 게임에는 .filter와 sounds만 복사합니다. 보고서의 **CustomSoundsEnabled**, **SoundFiles**, **WebsiteSources**, 자료 시간을 확인하세요. 커스텀 음원을 끈 결과에는 WAV가 없습니다. GitHub가 새 결과를 만들어도 게임 폴더의 파일은 직접 복사·재로드해야 합니다. [NeverSink 설치 안내](https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2/blob/1.0.0a/README.md)
 
 **PoE2 1.0.0 출시본**은 분리된 세 방패 클래스와 한손검·양손검·단검·덫에 기존 장비 기준을 적용합니다. 네 필터의 이름은 그대로 사용합니다. 홈페이지에 이미 등록했다면 기존 필터의 본문에 같은 이름의 TXT 전체를 붙여 넣습니다. 새 리그에 완료된 화폐교환 표본이 충분히 쌓일 때까지는 1.0 기본본을 사용하세요. 기본본은 정적 NeverSink 등급과 개인 규칙을 사용합니다. [공식 1.0 필터 변경](https://pathofexile2.com/news/1420)
 
@@ -30,7 +30,7 @@
 | 파일 | 권장 캐릭터 레벨 | 일반 장비 아이템 레벨 조건 | 원본 |
 | --- | --- | --- | --- |
 | tw-normal.filter | 1–65 | 1–65 | NeverSink Regular |
-| tw-hard.filter | 65–90 | 79 이상 | NeverSink Semi-Strict |
+| tw-hard.filter | 65–90 | 65 이상 | NeverSink Semi-Strict |
 | tw_hell_CT.filter | 90 이상 | 82 이상, 아래 보호 예외 적용 | NeverSink Semi-Strict + 개인 엄격화 |
 | tw_hell_PT.filter | 90 이상 | 일반 장비 수집 대신 허용 분류만 표시 | NeverSink Semi-Strict + PT 선별 |
 
@@ -40,15 +40,15 @@
 
 **골드(Gold)는 tw-hard·tw_hell_CT·tw_hell_PT에서 중첩 수량과 지역 레벨에 관계없이 숨깁니다.** tw-normal은 기존 NeverSink 골드 표시를 유지합니다. 원본 골드 표시 규칙보다 앞에 별도 숨김을 적용합니다.
 
-**권장 캐릭터 레벨과 드롭 아이템 레벨은 서로 다른 기준입니다.** 캐릭터 65와 90은 전환 권장 구간에 겹치며 게임에서 직접 필터를 바꿉니다. 캐릭터 레벨을 직접 검사하거나 자동 전환하는 기능은 없습니다. 실제 일반 장비 조건은 normal 1–65·hard 79 이상·hell_CT 82 이상이며, 82 이상 장비는 hard와 hell_CT 양쪽 범위에 포함합니다. hell_CT는 아래 무기·방어구 수집 조건과 장신구·주얼의 별도 기준을 사용합니다.
+**권장 캐릭터 레벨과 드롭 아이템 레벨은 서로 다른 기준입니다.** 캐릭터 65와 90은 전환 권장 구간에 겹치며 게임에서 직접 필터를 바꿉니다. 캐릭터 레벨을 직접 검사하거나 자동 전환하는 기능은 없습니다. 실제 일반 장비 조건은 normal 1–65·hard 65 이상·hell_CT 82 이상입니다. hell_CT는 아래 무기·방어구 수집 조건과 장신구·주얼의 별도 기준을 사용합니다.
 
-normal·hard는 일반·마법·희귀 무기·방어구·장신구 27개 클래스에 아이템 레벨 범위를 적용합니다. hell_CT는 아래 무기·방어구 24개 클래스와 비고유 장신구·주얼의 별도 조건을 사용합니다. 범위 안에서는 원본 표시·숨김 정책을 적용합니다.
+normal·hard는 일반·마법·희귀 무기·방어구·장신구 27개 클래스에 아이템 레벨 범위를 적용합니다. 두 필터 모두 해당 범위의 장비가 NeverSink의 일반 장비 숨김 규칙에 걸리면 표시합니다. 먼저 맞는 육성·특수 베이스 규칙의 표시와 음원을 우선합니다. hell_CT는 아래 무기·방어구 24개 클래스와 비고유 장신구·주얼의 별도 조건을 사용합니다.
 
 **hard·hell_CT의 일반·마법·희귀 장갑(Gloves)은 아이템 레벨이 정확히 75일 때 A급으로 표시**해 주황 글씨·주황 테두리·흰 배경·0103.wav를 적용합니다. 앞쪽 특수 베이스·특수 상태와 미감정 등급 3 이상 장갑은 기존 표시·음원 우선순위를 유지합니다. 고유 장갑은 기존 고유 선별을, 75 이외 레벨 장갑은 각 필터의 기본 수집 조건을 따릅니다. 실제 가격에 따른 승격이 아닌 사용자 지정 표시 예외이며 tw-normal에는 적용하지 않습니다.
 
 범위 숨김은 원본 **0800** 뒤, 실제 **0900** 앞에 있습니다. 앞쪽의 특수 베이스·고품질·추가 소켓·특수 상태 보호는 구간 밖에서도 작동합니다. 1·2단계는 원본의 제작용·미감정 보호와 일부 T2 예외도 유지합니다. 3단계에는 아래 엄격화 조건을 추가합니다.
 
-**두 번째 필터에 요청한 착용 요구 레벨 65 이상 조건은 미구현입니다.** 착용 요구 레벨을 직접 검사하는 조건이 현재 공식 필터 문법에 없어 아이템 레벨 79 이상만 적용합니다. ItemLevel은 아이템 레벨, AreaLevel은 지역 레벨, DropLevel은 베이스의 드롭 시작 레벨입니다. DropLevel을 착용 레벨 대신 사용하지 않습니다. [GGG 공식 조건](https://www.pathofexile.com/item-filter/about)
+hard의 하한은 드롭된 장비 자체의 아이템 레벨(`ItemLevel`) 65입니다. `AreaLevel`은 지역 레벨이고 `DropLevel`은 베이스의 드롭 시작 레벨입니다. [GGG 공식 조건](https://www.pathofexile.com/item-filter/about)
 
 구간은 **config.json → profiles**에서 수정합니다. minItemLevel은 하한, maxItemLevel의 0은 상한 없음이며 sourceMode는 고정 원본을 고릅니다. 리그는 league에서 지정하고 하드코어·스탠더드·이벤트 시장을 혼합하지 않습니다.
 
@@ -253,7 +253,7 @@ HTTP 오류·429·리그 불일치·구조 변경·유효 가격 부족은 실�
 | test | 게임 외부 자동 검사 |
 | dist | 필터 4종·보고서·활성화한 음원·website-sources의 등록용 TXT |
 
-원본을 NeverSink PoE2 **1.0.0**, 커밋 **e19f6539ec5a1ed2220f86a499f5b66d3f357658**에 고정했습니다. 생성기가 원본 두 파일의 SHA-256을 확인합니다. 원본과 함께 MIT 라이선스와 크레딧을 배포합니다. [NeverSink 1.0.0 릴리스](https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2/releases/tag/1.0.0) · [MIT 라이선스](https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2/blob/1.0.0/LICENSE)
+원본을 NeverSink PoE2 **1.0.0a**, 커밋 **a7d16509a938a7d9148b947eedf3ddcef2a0061a**에 고정했습니다. 생성기가 원본 두 파일의 SHA-256을 확인합니다. 원본과 함께 MIT 라이선스와 크레딧을 배포합니다. [NeverSink 1.0.0a 릴리스](https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2/releases/tag/1.0.0a) · [MIT 라이선스](https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2/blob/1.0.0a/LICENSE)
 
 새 리그는 정확한 league로 바꿉니다. 0.5 계열 이후 큰 패치에서 새 아이템·조건·이름이 바뀌면 원본과 매핑도 따로 검토해야 합니다. 시세 갱신만으로 문법과 아이템 목록이 최신화되지는 않습니다. 원격 생성의 성공 여부는 Actions 실행 기록으로 확인합니다.
 

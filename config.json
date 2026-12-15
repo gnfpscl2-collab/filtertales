@@ -10,24 +10,24 @@
     "ab": "0103.wav"
   },
   "profiles": [
-    { "file": "tw-normal.filter", "sourceMode": "Leveling", "minItemLevel": 1, "maxItemLevel": 65 },
-    { "file": "tw-hard.filter", "sourceMode": "Endgame", "minItemLevel": 79, "maxItemLevel": 0, "materialTier": "greater" },
+    { "file": "tw-normal.filter", "sourceMode": "Leveling", "minItemLevel": 1, "maxItemLevel": 65, "showAllOrdinaryEquipment": true },
+    { "file": "tw-hard.filter", "sourceMode": "Endgame", "minItemLevel": 65, "maxItemLevel": 0, "showAllOrdinaryEquipment": true, "materialTier": "greater" },
     { "file": "tw_hell_CT.filter", "sourceMode": "Endgame", "minItemLevel": 82, "maxItemLevel": 0, "strictEndgame": true, "materialTier": "greater-exalted" },
     { "file": "tw_hell_PT.filter", "sourceMode": "Endgame", "minItemLevel": 82, "maxItemLevel": 0, "strictEndgame": true, "materialTier": "greater-exalted", "selectiveLoot": true }
   ],
   "upstream": {
-    "release": "1.0.0",
-    "commit": "e19f6539ec5a1ed2220f86a499f5b66d3f357658",
+    "release": "1.0.0a",
+    "commit": "a7d16509a938a7d9148b947eedf3ddcef2a0061a",
     "files": [
       {
         "mode": "Leveling",
         "file": "Regular.filter",
-        "sha256": "1546E4CC3FF39DD561147F2F886A42C5B673B7973E902DAF855C503B3D54161B"
+        "sha256": "B666242BE9BEAAC9859278CB02B7A169D045495A7C7F274302B837F81DAD7538"
       },
       {
         "mode": "Endgame",
         "file": "SemiStrict.filter",
-        "sha256": "33A7EC716C95252FA926A2C3861D10FFDE3A3404C946EE053D8C2F8595294B76"
+        "sha256": "70B523E3DCA48D537AAFF7C76155AA2EE5C622B49F92FD6269B67920BA34A168"
       }
     ]
   }

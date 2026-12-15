@@ -247,6 +247,36 @@ export function addItemLevelRange(source, minimum, maximum, protectJewellery = f
   return source.slice(0, insertion) + lines.join('\n') + source.slice(insertion);
 }
 
+function showOrdinaryEquipment(source, minimum, maximum) {
+  const rarityByTier = {
+    normalmagicendgame: 'Normal Magic',
+    raresendgame: 'Rare',
+    final: 'Normal Magic Rare',
+  };
+  const hideRules = /^Hide # \$type->hidelayer \$tier->(normalmagicendgame|raresendgame|final)[ \t]*\r?\n(?:[ \t]+\S[^\r\n]*(?:\r?\n|$))+/gm;
+  const anchors = [...source.matchAll(hideRules)];
+  if (anchors.length !== 3 || new Set(anchors.map(match => match[1])).size !== 3) {
+    throw new Error('Upstream ordinary equipment hide rules changed.');
+  }
+  return source.replace(hideRules, (block, tier) => {
+    const areaCondition = block.match(/^[ \t]+(AreaLevel >= \d+)[ \t]*\r?$/m)?.[1];
+    if (Boolean(areaCondition) !== (tier !== 'final')) {
+      throw new Error(`Upstream ordinary equipment area condition changed: ${tier}`);
+    }
+    const newline = block.includes('\r\n') ? '\r\n' : '\n';
+    return [
+      '# BEGIN PERSONAL ORDINARY EQUIPMENT',
+      `Show # Personal ordinary equipment (${tier})`,
+      `    Class == ${quoteNames(equipmentClasses)}`,
+      `    Rarity ${rarityByTier[tier]}`,
+      `    ItemLevel >= ${minimum}`,
+      ...(maximum > 0 ? [`    ItemLevel <= ${maximum}`] : []),
+      ...(areaCondition ? [`    ${areaCondition}`] : []),
+      '    SetFontSize 32', '# END PERSONAL ORDINARY EQUIPMENT', '', block,
+    ].join(newline);
+  });
+}
+
 export function materialHideRules(source, preset) {
   if (preset === undefined) return '';
   if (!['greater', 'greater-exalted'].includes(preset)) throw new Error('Invalid material tier.');
@@ -475,6 +505,7 @@ export function renderFilter({ source, prices, league, profile, release, dataLab
   if (typeof customSounds !== 'boolean') throw new Error('customSounds must be a boolean.');
   if (profile.strictEndgame !== undefined && typeof profile.strictEndgame !== 'boolean') throw new Error('strictEndgame must be a boolean.');
   if (profile.selectiveLoot !== undefined && (typeof profile.selectiveLoot !== 'boolean' || (profile.selectiveLoot && (!profile.strictEndgame || profile.sourceMode !== 'Endgame')))) throw new Error('Invalid selective loot profile.');
+  if (profile.showAllOrdinaryEquipment !== undefined && (typeof profile.showAllOrdinaryEquipment !== 'boolean' || (profile.showAllOrdinaryEquipment && profile.strictEndgame))) throw new Error('Invalid ordinary equipment visibility profile.');
   validateSounds(sounds);
   const floors = baselineFloors(source);
   const nativeB = nativeCurrencyBActions(source);
@@ -576,6 +607,9 @@ export function renderFilter({ source, prices, league, profile, release, dataLab
   const visible = profile.strictEndgame ? applyEndgameVisibility(selected) : selected;
   const styled = applyVisualPolicy(profile.selectiveLoot ? applySelectiveLoot(visible) : visible);
   const ranged = addItemLevelRange(styled, profile.minItemLevel, profile.maxItemLevel, profile.strictEndgame === true);
-  const body = applyAbyssVisuals(customSounds ? applyCategorySounds(ranged, sounds) : ranged);
+  const equipment = profile.showAllOrdinaryEquipment
+    ? showOrdinaryEquipment(ranged, profile.minItemLevel, profile.maxItemLevel)
+    : ranged;
+  const body = applyAbyssVisuals(customSounds ? applyCategorySounds(equipment, sounds) : equipment);
   return applyTabletVisuals(lines.join('\n') + '\n' + body, source);
 }

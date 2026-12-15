@@ -24,7 +24,9 @@ const withoutAbyssClones = text => text.replace(/^# BEGIN PERSONAL ABYSS COLOURS
 const withoutTabletVisualClones = text => text.replace(/^# BEGIN PERSONAL TABLET VISUALS.*?^# END PERSONAL TABLET VISUALS\r?\n/gms, '');
 const blocks = text => [...withoutAbyssClones(text).matchAll(/^Show[^\r\n]*\r?\n(?:[ \t]+\S[^\r\n]*(?:\r?\n|$))+/gm)].map(match => match[0]);
 const logic = text => withoutTabletVisualClones(withoutAbyssClones(text))
-  .replace(/^# BEGIN PERSONAL GLOVE LEVEL75.*?^# END PERSONAL GLOVE LEVEL75\r?\n/gms, '').split(/\r?\n/).filter(line => line.trim()
+  .replace(/^# BEGIN PERSONAL GLOVE LEVEL75.*?^# END PERSONAL GLOVE LEVEL75\r?\n/gms, '')
+  .replace(/^# BEGIN PERSONAL ORDINARY EQUIPMENT.*?^# END PERSONAL ORDINARY EQUIPMENT\r?\n/gms, '')
+  .split(/\r?\n/).filter(line => line.trim()
   && !/^[ \t]*(?:SetFontSize|SetTextColor|SetBorderColor|SetBackgroundColor|PlayAlertSound|CustomAlertSoundOptional|PlayEffect|MinimapIcon)\b/.test(line)).join('\n');
 const render = (profile, overrides = {}) => renderFilter({
   source: sources.get(profile.sourceMode), prices, league: 'Test League', profile,
@@ -49,9 +51,9 @@ test('pinned upstream bytes and top currency floors remain intact', () => {
 });
 
 const expectedBoundaries = new Map([
-  ['tw-normal.filter', [false, true, true, true, true, true, true]],
-  ['tw-hard.filter', [true, true, true, false, false, false, false]],
-  ['tw_hell_CT.filter', [true, true, true, true, true, false, false]],
+  ['tw-normal.filter', [false, false, true, true, true, true, true, true]],
+  ['tw-hard.filter', [true, false, false, false, false, false, false, false]],
+  ['tw_hell_CT.filter', [true, true, true, true, true, true, false, false]],
 ]);
 for (const profile of config.profiles.filter(profile => !profile.selectiveLoot)) {
   test(`${profile.file}: default audio uses built-in sounds without custom file references`, () => {
@@ -106,7 +108,7 @@ for (const profile of config.profiles.filter(profile => !profile.selectiveLoot))
     assert.ok(suffix.indexOf('# BEGIN PERSONAL ITEMLEVEL RANGE') < suffix.lastIndexOf('# [[0900]]'));
     assert.doesNotMatch(text, /^\s*RequiredLevel\b/m);
     assert.doesNotMatch(range, /^\s*DropLevel\b/m, 'drop level is not an equipment requirement substitute');
-    for (const [index, level] of [65, 66, 78, 79, 81, 82, 83].entries()) {
+    for (const [index, level] of [64, 65, 66, 78, 79, 81, 82, 83].entries()) {
       const hidden = [...range.matchAll(/ItemLevel ([<>]) (\d+)/g)].some(match =>
         match[1] === '<' ? level < Number(match[2]) : level > Number(match[2]));
       assert.equal(hidden, expectedBoundaries.get(profile.file)[index], `ordinary gear ilvl ${level}`);

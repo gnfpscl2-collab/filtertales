@@ -113,6 +113,38 @@ test('new weapon and split shield classes cannot bypass the ordinary equipment l
   }
 });
 
+test('normal and hard show ordinary equipment within their item level ranges', () => {
+  const normal = render(config.profiles[0]);
+  const hard = render(config.profiles[1]);
+  const hell = config.profiles.slice(2).map(profile => [profile.file, render(profile)]);
+  const campaignDrops = [
+    { BaseType: 'Crude Bow', Class: 'Bows', Rarity: 'Normal', ItemLevel: 10, AreaLevel: 10 },
+    { BaseType: 'Ashen Wand', Class: 'Wands', Rarity: 'Magic', ItemLevel: 32, AreaLevel: 32 },
+    { BaseType: 'Hardwood Targe', Class: 'Targes', Rarity: 'Rare', ItemLevel: 65, AreaLevel: 65 },
+    { BaseType: 'Shortbow', Class: 'Bows', Rarity: 'Normal', ItemLevel: 65, AreaLevel: 65 },
+    { BaseType: 'Unlisted Ordinary Base', Class: 'Daggers', Rarity: 'Rare', ItemLevel: 65, AreaLevel: 75 },
+    { BaseType: 'Unlisted Ordinary Base', Class: 'Daggers', Rarity: 'Rare', ItemLevel: 35, AreaLevel: 35 },
+  ];
+  for (const drop of campaignDrops) {
+    assert.equal(firstTerminal(normal, drop).action, 'Show', JSON.stringify(drop));
+    assert.equal(firstTerminal(hard, drop).action, drop.ItemLevel >= 65 ? 'Show' : 'Hide', `hard: ${JSON.stringify(drop)}`);
+    for (const [file, filter] of hell) {
+      assert.equal(firstTerminal(filter, drop).action, 'Hide', `${file}: ${JSON.stringify(drop)}`);
+    }
+  }
+
+  const outsideRange = { ...campaignDrops.at(-2), ItemLevel: 66 };
+  assert.equal(firstTerminal(normal, outsideRange).action, 'Hide');
+  for (const ItemLevel of [64, 65, 66, 78, 82, 85]) {
+    for (const Rarity of ['Normal', 'Magic', 'Rare']) {
+      const drop = { ...outsideRange, ItemLevel, Rarity };
+      assert.equal(firstTerminal(hard, drop).action, ItemLevel >= 65 ? 'Show' : 'Hide', JSON.stringify(drop));
+    }
+  }
+  const flask = { BaseType: 'Lesser Life Flask', Class: 'Life Flasks', Rarity: 'Normal', ItemLevel: 20, AreaLevel: 20, Quality: 0 };
+  assert.equal(firstTerminal(normal, flask).action, 'Hide');
+});
+
 test('NeverSink 1.0 material promotions and demotions follow the new tier lists', () => {
   const lower = [
     ['Idol of Alira', 'Augment'], ['Rune of Consistency', 'Augment'],
