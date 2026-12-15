@@ -2,7 +2,7 @@
 # Upstream release: 1.0.0 | mode: tw-hard.filter
 # Ordinary equipment ItemLevel: 79..0 (0 upper means unbounded); early upstream safeguards take priority.
 # Equipment required level is not a supported condition. DropLevel is not used as a substitute.
-# Economy league: Conquerors of Wraeclast | hour starts UTC unix: 1797224400,1797220800,1797217200
+# Economy league: Conquerors of Wraeclast | hour starts UTC unix: 1797300000,1797296400,1797292800
 # Estimated historical unit values. No price-based Hide. Reload manually in game.
 # Custom sounds: enabled
 # Fixed S+ personal priority (independent of price data)
@@ -45,7 +45,7 @@ Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all area
 
 Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all areas
     Class == "Stackable Currency"
-    BaseType == "Altered Collarbone" "Ancient Jawbone" "Ancient Potent Liquid Contempt" "Auric Gold" "Bloodvial of Komaki" "Bloodvial of Sevira" "Concentrated Liquid Fear" "Concentrated Liquid Isolation" "Concentrated Liquid Suffering" "Essence of Hysteria" "Eternal Gold" "Fracturing Orb" "Liquid Despair" "Perfect Flux" "Perfect Jeweller's Orb" "Potent Liquid Melancholy" "Sanguine Iron" "Sovereign Iron" "Undying Hide"
+    BaseType == "Ancient Jawbone" "Auric Gold" "Bloodvial of Komaki" "Concentrated Liquid Fear" "Concentrated Liquid Isolation" "Concentrated Liquid Suffering" "Essence of Hysteria" "Eternal Gold" "Fracturing Orb" "Perfect Flux" "Perfect Jeweller's Orb" "Potent Liquid Ferocity" "Sanguine Iron" "Sovereign Iron" "The Runefather's Alloy" "Undying Hide" "Vaal Cultivation Orb"
     SetFontSize 45
     SetTextColor 255 0 0 255
     SetBorderColor 255 0 0 255
@@ -69,7 +69,7 @@ Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all area
 
 Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all areas
     Class == "Augment"
-    BaseType == "Aldur's Legacy" "Amanamu's Gaze" "Emergent Protection" "Emergent Vigour" "Greater Rune of Alacrity" "Greater Rune of Leadership" "Idol of Eeshta" "Idol of Ralakesh" "Idol of Sirrius" "Jiquani's Soul Core of Malediction" "Jiquani's Soul Core of Radiance" "Opiloti's Soul Core of Assault" "Perfect Desert Rune" "Rabbit Idol" "Soul Core of Azcapa" "Tecrod's Gaze" "Tzamoto's Soul Core of Ferocity"
+    BaseType == "Aldur's Legacy" "Amanamu's Gaze" "Carved Majesty" "Emergent Protection" "Emergent Vigour" "Greater Rune of Alacrity" "Greater Rune of Leadership" "Idol of Eeshta" "Idol of Ralakesh" "Idol of Sirrius" "Jiquani's Soul Core of Radiance" "Jiquani's Soul Core of Severing" "Opiloti's Soul Core of Assault" "Perfect Adept Rune" "Perfect Body Rune" "Perfect Desert Rune" "Perfect Iron Rune" "Perfect Mind Rune" "Perfect Resolve Rune" "Perfect Robust Rune" "Perfect Storm Rune" "Perfect Vision Rune" "Quipolatl's Thesis" "Rabbit Idol" "Tecrod's Gaze"
     SetFontSize 45
     SetTextColor 255 0 0 255
     SetBorderColor 255 0 0 255
@@ -92,20 +92,8 @@ Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all area
     CustomAlertSoundOptional "sounds/0161.wav" 250
 
 Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all areas
-    Class == "Breachstones"
-    BaseType == "Breachstone"
-    SetFontSize 45
-    SetTextColor 255 0 0 255
-    SetBorderColor 255 0 0 255
-    SetBackgroundColor 255 255 255 255
-    PlayEffect Red
-    MinimapIcon 0 Red Star
-    PlayAlertSound 1 250
-    CustomAlertSoundOptional "sounds/0161.wav" 250
-
-Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all areas
     Class == "Support Gems"
-    BaseType == "Ahn's Citadel" "Arbiter's Ignition" "Atalui's Bloodletting" "Atziri's Communion" "Breachlord's Amalgam" "Dialla's Desire" "Doedre's Undoing" "Dominus' Grasp" "Garukhan's Resolve" "Her Declaration" "Kaom's Madness" "Khatal's Rejuvenation" "Medved's Felling" "Mórrigan's Insight" "Olroth's Conviction" "Rakiata's Flow" "Rigwald's Ferocity" "Sione's Temper" "Styrn's Ferocity" "Tecrod's Revenge" "Trickster's Shard" "Tul's Stillness" "Uhtred's Augury" "Uhtred's Exodus" "Uhtred's Omen" "Uhtred's Rite" "Vorana's Siege" "Xoph's Pyre" "Zarokh's Refrain"
+    BaseType == "Ahn's Citadel" "Arbiter's Ignition" "Atalui's Bloodletting" "Atziri's Communion" "Breachlord's Amalgam" "Breachlord's Rift" "Dialla's Desire" "Doedre's Undoing" "Esh's Radiance" "Garukhan's Resolve" "Her Declaration" "Kaom's Madness" "Khatal's Rejuvenation" "Medved's Felling" "Mórrigan's Insight" "Rakiata's Flow" "Rigwald's Ferocity" "Sione's Temper" "Styrn's Ferocity" "Tangmazu's Thurible" "Trickster's Shard" "Tul's Stillness" "Uhtred's Augury" "Uhtred's Omen" "Uruk's Smelting" "Uul-Netol's Embrace" "Vorana's Siege" "Xoph's Pyre" "Zarokh's Refrain" "Zerphi's Infamy"
     SetFontSize 45
     SetTextColor 255 0 0 255
     SetBorderColor 255 0 0 255
@@ -156,7 +144,7 @@ Hide # Lower runes and soul cores
 Show # Personal economy promotion tier 2
     AreaLevel >= 65
     Class == "Stackable Currency"
-    BaseType == "Greater Jeweller's Orb" "Orb of Chance"
+    BaseType == "Greater Exalted Orb" "Orb of Chance"
     SetFontSize 43
     SetTextColor 255 165 0 255
     SetBorderColor 255 165 0 255
@@ -169,7 +157,7 @@ Show # Personal economy promotion tier 2
 Show # Personal economy promotion tier 1
     AreaLevel >= 65
     Class == "Stackable Currency"
-    BaseType == "Arcanist's Etcher" "Armourer's Scrap" "Artificer's Orb" "Blacksmith's Whetstone" "Glassblower's Bauble" "Greater Exalted Orb" "Greater Regal Orb" "Lesser Jeweller's Orb" "Orb of Alchemy"
+    BaseType == "Arcanist's Etcher" "Armourer's Scrap" "Artificer's Orb" "Blacksmith's Whetstone" "Glassblower's Bauble" "Greater Regal Orb" "Lesser Jeweller's Orb" "Orb of Alchemy"
     SetFontSize 42
     SetTextColor 0 0 0 255
     SetBorderColor 0 0 0 255
