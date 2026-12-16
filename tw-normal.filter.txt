@@ -2,7 +2,7 @@
 # Upstream release: 1.0.0a | mode: tw-normal.filter
 # Ordinary equipment ItemLevel: 1..65 (0 upper means unbounded); early upstream safeguards take priority.
 # Equipment required level is not a supported condition. DropLevel is not used as a substitute.
-# Economy league: Conquerors of Wraeclast | hour starts UTC unix: 1797375600,1797372000,1797368400
+# Economy league: Conquerors of Wraeclast | hour starts UTC unix: 1797418800,1797415200,1797411600
 # Estimated historical unit values. No price-based Hide. Reload manually in game.
 # Custom sounds: enabled
 # Fixed S+ personal priority (independent of price data)
@@ -45,7 +45,7 @@ Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all area
 
 Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all areas
     Class == "Stackable Currency"
-    BaseType == "Ancient Concentrated Liquid Isolation" "Ancient Jawbone" "Auric Gold" "Concentrated Liquid Fear" "Concentrated Liquid Isolation" "Concentrated Liquid Suffering" "Essence of Hysteria" "Eternal Gold" "Fracturing Orb" "Orb of Extraction" "Perfect Exalted Orb" "Perfect Flux" "Perfect Jeweller's Orb" "Potent Liquid Ferocity" "Potent Liquid Melancholy" "Sovereign Iron" "Undying Hide"
+    BaseType == "Ancient Collarbone" "Ancient Jawbone" "Ancient Rib" "Auric Gold" "Bloodvial of Komaki" "Celestial Alloy" "Concentrated Liquid Fear" "Concentrated Liquid Isolation" "Concentrated Liquid Suffering" "Eternal Gold" "Fracturing Orb" "Perfect Chaos Orb" "Perfect Exalted Orb" "Perfect Flux" "Sovereign Iron" "Undying Hide"
     SetFontSize 45
     SetTextColor 255 0 0 255
     SetBorderColor 255 0 0 255
@@ -69,7 +69,7 @@ Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all area
 
 Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all areas
     Class == "Augment"
-    BaseType == "Aldur's Legacy" "Amanamu's Gaze" "Carved Majesty" "Emergent Possibility" "Emergent Vigour" "Greater Rune of Alacrity" "Greater Rune of Leadership" "Idol of Eeshta" "Idol of Ralakesh" "Idol of Sirrius" "Jiquani's Soul Core of Quaking" "Jiquani's Soul Core of Radiance" "Jiquani's Soul Core of Severing" "Kurgal's Gaze" "Opiloti's Soul Core of Assault" "Perfect Adept Rune" "Perfect Body Rune" "Perfect Desert Rune" "Perfect Glacial Rune" "Perfect Iron Rune" "Perfect Resolve Rune" "Perfect Robust Rune" "Perfect Storm Rune" "Perfect Vision Rune" "Rabbit Idol" "Raven-Touched Shard" "Soul Core of Azcapa" "Tecrod's Gaze" "Tzamoto's Soul Core of Ferocity" "Ulaman's Gaze"
+    BaseType == "Aldur's Legacy" "Amanamu's Gaze" "Carved Cunning" "Carved Majesty" "Emergent Possibility" "Emergent Protection" "Emergent Vigour" "Greater Rune of Alacrity" "Greater Rune of Leadership" "Guatelitzi's Thesis" "Idol of Eeshta" "Idol of Maxarius" "Idol of Ralakesh" "Idol of Sirrius" "Jiquani's Soul Core of Malediction" "Jiquani's Soul Core of Quaking" "Jiquani's Soul Core of Radiance" "Jiquani's Soul Core of Severing" "Jiquani's Thesis" "Opiloti's Soul Core of Assault" "Perfect Desert Rune" "Perfect Glacial Rune" "Perfect Mind Rune" "Perfect Rebirth Rune" "Perfect Resolve Rune" "Perfect Robust Rune" "Perfect Vision Rune" "Rabbit Idol" "Raven-Touched Shard" "Soul Core of Azcapa" "Tecrod's Gaze" "Tzamoto's Soul Core of Ferocity" "Ulaman's Gaze"
     SetFontSize 45
     SetTextColor 255 0 0 255
     SetBorderColor 255 0 0 255
@@ -93,7 +93,7 @@ Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all area
 
 Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all areas
     Class == "Vault Keys"
-    BaseType == "Ritualistic Reliquary Key" "The Trialmaster's Reliquary Key"
+    BaseType == "Ritualistic Reliquary Key" "Tangmazu's Reliquary Key"
     SetFontSize 45
     SetTextColor 255 0 0 255
     SetBorderColor 255 0 0 255
@@ -105,7 +105,7 @@ Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all area
 
 Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all areas
     Class == "Support Gems"
-    BaseType == "Ahn's Citadel" "Arbiter's Ignition" "Atalui's Bloodletting" "Atziri's Communion" "Breachlord's Amalgam" "Breachlord's Rift" "Dialla's Desire" "Doedre's Undoing" "Esh's Radiance" "Garukhan's Resolve" "Her Declaration" "Kaom's Madness" "Khatal's Rejuvenation" "Medved's Felling" "Mórrigan's Insight" "Rakiata's Flow" "Rigwald's Ferocity" "Seraph's Heart" "Sione's Temper" "Trickster's Shard" "Tul's Stillness" "Uhtred's Augury" "Uhtred's Exodus" "Uhtred's Omen" "Uul-Netol's Embrace" "Vorana's Siege" "Xoph's Pyre" "Zerphi's Infamy"
+    BaseType == "Atalui's Bloodletting" "Atziri's Communion" "Atziri's Impatience" "Breachlord's Amalgam" "Breachlord's Rift" "Dialla's Desire" "Doedre's Undoing" "Dominus' Grasp" "Esh's Radiance" "Garukhan's Resolve" "Her Declaration" "Kaom's Madness" "Khatal's Rejuvenation" "Medved's Felling" "Mórrigan's Insight" "Rakiata's Flow" "Rigwald's Ferocity" "Seraph's Heart" "Sione's Temper" "Styrn's Ferocity" "Trickster's Shard" "Tul's Avalanche" "Tul's Stillness" "Uhtred's Augury" "Uhtred's Exodus" "Uhtred's Omen" "Uhtred's Rite" "Uul-Netol's Embrace" "Vorana's Siege" "Xoph's Pyre" "Zerphi's Infamy"
     SetFontSize 45
     SetTextColor 255 0 0 255
     SetBorderColor 255 0 0 255
@@ -141,10 +141,23 @@ Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all area
     PlayAlertSound 1 250
     CustomAlertSoundOptional "sounds/0161.wav" 250
 
+Show # Personal economy promotion tier 2
+    AreaLevel >= 65
+    Class == "Stackable Currency"
+    BaseType == "Orb of Chance"
+    SetFontSize 43
+    SetTextColor 255 165 0 255
+    SetBorderColor 255 165 0 255
+    SetBackgroundColor 255 255 255 255
+    MinimapIcon 1 Orange Diamond
+    PlayAlertSound 1 250
+    PlayEffect Orange Temp
+    CustomAlertSoundOptional "sounds/0103.wav" 250
+
 Show # Personal economy promotion tier 1
     AreaLevel >= 65
     Class == "Stackable Currency"
-    BaseType == "Arcanist's Etcher" "Armourer's Scrap" "Artificer's Orb" "Glassblower's Bauble" "Greater Exalted Orb" "Greater Regal Orb"
+    BaseType == "Arcanist's Etcher" "Armourer's Scrap" "Artificer's Orb" "Glassblower's Bauble" "Greater Exalted Orb" "Greater Regal Orb" "Vaal Orb"
     SetFontSize 42
     SetTextColor 0 0 0 255
     SetBorderColor 0 0 0 255
