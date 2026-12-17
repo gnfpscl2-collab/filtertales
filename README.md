@@ -253,7 +253,7 @@ HTTP 오류·429·리그 불일치·구조 변경·유효 가격 부족은 실�
 | test | 게임 외부 자동 검사 |
 | dist | 필터 4종·보고서·활성화한 음원·website-sources의 등록용 TXT |
 
-원본을 NeverSink PoE2 **1.0.0a**, 커밋 **a7d16509a938a7d9148b947eedf3ddcef2a0061a**에 고정했습니다. 생성기가 원본 두 파일의 SHA-256을 확인합니다. 원본과 함께 MIT 라이선스와 크레딧을 배포합니다. [NeverSink 1.0.0a 릴리스](https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2/releases/tag/1.0.0a) · [MIT 라이선스](https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2/blob/1.0.0a/LICENSE)
+원본을 NeverSink PoE2 **1.0.1a**, 커밋 **8d52bb0f8c2134739cc06bf99bd8d16dda0f1941**에 고정했습니다. PoE2 1.0.0c에서 이름이 바뀐 재련 화폐는 **Sanguar Resin**, **Sanguar Thread**, **Sanguar Oil**로 표시하고 기존 거래 식별자로 시세를 조회합니다. 생성기가 원본 두 파일의 SHA-256을 확인합니다. 원본과 함께 MIT 라이선스와 크레딧을 배포합니다. [공식 1.0.0c 패치](https://pathofexile2.com/community/post/12865) · [NeverSink 1.0.1a 릴리스](https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2/releases/tag/1.0.1a) · [MIT 라이선스](https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2/blob/1.0.1a/LICENSE)
 
 새 리그는 정확한 league로 바꿉니다. 0.5 계열 이후 큰 패치에서 새 아이템·조건·이름이 바뀌면 원본과 매핑도 따로 검토해야 합니다. 시세 갱신만으로 문법과 아이템 목록이 최신화되지는 않습니다. 원격 생성의 성공 여부는 Actions 실행 기록으로 확인합니다.
 

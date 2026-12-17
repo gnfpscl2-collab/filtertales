@@ -1,6 +1,6 @@
 # hell_CT·hell_PT 선택과 표시 범위
 
-PoE2 1.0 정식판용 NeverSink **1.0.0a**를 기반으로 **tw-normal**, **tw-hard**, **tw_hell_CT**, **tw_hell_PT** 네 필터를 생성합니다. 새 패치의 원본 아이템 분류는 생성기에서 별도로 갱신합니다.
+PoE2 1.0.0c 호환 NeverSink **1.0.1a**를 기반으로 **tw-normal**, **tw-hard**, **tw_hell_CT**, **tw_hell_PT** 네 필터를 생성합니다. 새 패치의 원본 아이템 분류는 생성기에서 별도로 갱신합니다.
 
 ## 모드 선택
 

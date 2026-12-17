@@ -214,6 +214,28 @@ test('verified Chaos price at one Divine wins before the category sound', () => 
   assert.equal(audio(chaos[1]), '0090.wav');
 });
 
+test('all profiles use the 1.0.0c currency names in base and exchange rules', () => {
+  const replacements = ['Sanguar Resin', 'Sanguar Thread', 'Sanguar Oil'];
+  const exchangePrices = LEAGUE_ITEMS.filter(item => replacements.includes(item.base_type)).map(item => ({
+    BaseType: item.base_type, MetadataId: item.metadata_id, ItemClass: item.item_class, DivinePerItem: 1,
+  }));
+  assert.equal(exchangePrices.length, replacements.length);
+  for (const profile of config.profiles) {
+    const output = render(profile, { prices: exchangePrices });
+    assert.doesNotMatch(output, /"Crimson (?:Copper|Leather|Silver)"/);
+    const [prefix, upstream] = output.split(sourceMarker);
+    for (const name of replacements) {
+      assert.ok(upstream.includes(`"${name}"`), `${profile.file}: ${name} in base rules`);
+      const rule = blocks(prefix).find(block => block.includes(`"${name}"`));
+      assert.ok(rule, `${profile.file}: ${name} in price rules`);
+      assert.match(rule, /^Show # S\+ Verified unit value >= 1 Divine/m);
+      assert.match(rule, /^\s*Class == "Stackable Currency"$/m);
+      assert.equal(audio(rule), '0161.wav');
+    }
+    assert.match(upstream, /"Crimson Iron"/);
+  }
+});
+
 test('Faded Crisis Fragment is a separate S+ Pinnacle Key at one Divine in every profile', () => {
   const price = {
     BaseType: FADED_CRISIS_FRAGMENT.base_type, MetadataId: FADED_CRISIS_FRAGMENT.metadata_id,
