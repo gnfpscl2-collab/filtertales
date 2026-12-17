@@ -16,18 +16,18 @@
     { "file": "tw_hell_PT.filter", "sourceMode": "Endgame", "minItemLevel": 82, "maxItemLevel": 0, "strictEndgame": true, "materialTier": "greater-exalted", "selectiveLoot": true }
   ],
   "upstream": {
-    "release": "1.0.0a",
-    "commit": "a7d16509a938a7d9148b947eedf3ddcef2a0061a",
+    "release": "1.0.1a",
+    "commit": "8d52bb0f8c2134739cc06bf99bd8d16dda0f1941",
     "files": [
       {
         "mode": "Leveling",
         "file": "Regular.filter",
-        "sha256": "B666242BE9BEAAC9859278CB02B7A169D045495A7C7F274302B837F81DAD7538"
+        "sha256": "F68E8DD1D2FF5CE5A49A53C4254B57487B53F12B998B10607FE2A1209B733ED2"
       },
       {
         "mode": "Endgame",
         "file": "SemiStrict.filter",
-        "sha256": "70B523E3DCA48D537AAFF7C76155AA2EE5C622B49F92FD6269B67920BA34A168"
+        "sha256": "3E71D55DA92E0496337AA6658C47450F44FBAFD8445F2759F51E12A91958AB13"
       }
     ]
   }

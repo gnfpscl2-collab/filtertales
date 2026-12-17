@@ -76,10 +76,10 @@ test('project validates pinned sources and all four profiles', async () => {
   assert.deepEqual(project.config.profiles.map(p => p.file), ['tw-normal.filter', 'tw-hard.filter', 'tw_hell_CT.filter', 'tw_hell_PT.filter']);
 });
 
-test('the launch update pins NeverSink 1.0.0a and excludes retired exchange names', async () => {
+test('the 1.0.0c compatibility update pins NeverSink 1.0.1a and excludes retired exchange names', async () => {
   const { config, mapping } = await loadProject();
-  assert.equal(config.upstream.release, '1.0.0a');
-  assert.equal(config.upstream.commit, 'a7d16509a938a7d9148b947eedf3ddcef2a0061a');
+  assert.equal(config.upstream.release, '1.0.1a');
+  assert.equal(config.upstream.commit, '8d52bb0f8c2134739cc06bf99bd8d16dda0f1941');
   assert.equal(config.league, 'Conquerors of Wraeclast');
   for (const name of ['Vision Rune', 'Lesser Vision Rune', 'Greater Vision Rune', 'Rune of Acrobatics',
     'Omen of Chaotic Effectiveness', 'Omen of Chaotic Monsters', 'Omen of Chaotic Quantity', 'Omen of Chaotic Rarity']) {
@@ -92,8 +92,16 @@ test('the launch update pins NeverSink 1.0.0a and excludes retired exchange name
   const conquerors = mapping.filter(item => item.content === 'conquerors');
   assert.equal(conquerors.filter(item => item.item_class === 'Stackable Currency').length, 18);
   assert.equal(conquerors.filter(item => item.item_class === 'Pinnacle Keys').length, 3);
-  const copper = conquerors.find(item => item.base_type === 'Crimson Copper');
-  assert.equal(copper?.metadata_id, 'Metadata/Items/Currency/ConquerorsReforgeWeaponModTier');
+  for (const [oldName, name, equipment] of [
+    ['Crimson Copper', 'Sanguar Resin', 'Weapon'],
+    ['Crimson Leather', 'Sanguar Thread', 'Armour'],
+    ['Crimson Silver', 'Sanguar Oil', 'Jewellery'],
+  ]) {
+    assert.equal(mapping.some(item => item.base_type === oldName), false, oldName);
+    const item = conquerors.find(item => item.base_type === name);
+    assert.equal(item?.item_class, 'Stackable Currency');
+    assert.equal(item?.metadata_id, `Metadata/Items/Currency/ConquerorsReforge${equipment}ModTier`);
+  }
 });
 
 test('selective loot requires a boolean and strict Endgame rules', async t => {

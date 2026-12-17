@@ -4494,24 +4494,24 @@
     "gem_level": 5
   },
   {
-    "base_type": "Crimson Copper",
+    "base_type": "Sanguar Resin",
     "item_class": "Stackable Currency",
     "metadata_id": "Metadata/Items/Currency/ConquerorsReforgeWeaponModTier",
-    "source": "https://poe2db.tw/Crimson_Copper",
+    "source": "https://poe2db.tw/us/Sanguar_Resin",
     "content": "conquerors"
   },
   {
-    "base_type": "Crimson Leather",
+    "base_type": "Sanguar Thread",
     "item_class": "Stackable Currency",
     "metadata_id": "Metadata/Items/Currency/ConquerorsReforgeArmourModTier",
-    "source": "https://poe2db.tw/Crimson_Leather",
+    "source": "https://poe2db.tw/us/Sanguar_Thread",
     "content": "conquerors"
   },
   {
-    "base_type": "Crimson Silver",
+    "base_type": "Sanguar Oil",
     "item_class": "Stackable Currency",
     "metadata_id": "Metadata/Items/Currency/ConquerorsReforgeJewelleryModTier",
-    "source": "https://poe2db.tw/Crimson_Silver",
+    "source": "https://poe2db.tw/us/Sanguar_Oil",
     "content": "conquerors"
   },
   {
