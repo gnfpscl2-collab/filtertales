@@ -26,6 +26,7 @@ const blocks = text => [...withoutAbyssClones(text).matchAll(/^Show[^\r\n]*\r?\n
 const logic = text => withoutTabletVisualClones(withoutAbyssClones(text))
   .replace(/^# BEGIN PERSONAL GLOVE LEVEL75.*?^# END PERSONAL GLOVE LEVEL75\r?\n/gms, '')
   .replace(/^# BEGIN PERSONAL ORDINARY EQUIPMENT.*?^# END PERSONAL ORDINARY EQUIPMENT\r?\n/gms, '')
+  .replace(/^# BEGIN PERSONAL MATERIAL DISPLAY.*?^# END PERSONAL MATERIAL DISPLAY\r?\n/gms, '')
   .split(/\r?\n/).filter(line => line.trim()
   && !/^[ \t]*(?:SetFontSize|SetTextColor|SetBorderColor|SetBackgroundColor|PlayAlertSound|CustomAlertSoundOptional|PlayEffect|MinimapIcon)\b/.test(line)).join('\n');
 const render = (profile, overrides = {}) => renderFilter({

@@ -11,7 +11,7 @@
   },
   "profiles": [
     { "file": "tw-normal.filter", "sourceMode": "Leveling", "minItemLevel": 1, "maxItemLevel": 65, "showAllOrdinaryEquipment": true },
-    { "file": "tw-hard.filter", "sourceMode": "Endgame", "minItemLevel": 65, "maxItemLevel": 0, "showAllOrdinaryEquipment": true, "materialTier": "greater" },
+    { "file": "tw-hard.filter", "sourceMode": "Endgame", "minItemLevel": 65, "maxItemLevel": 0, "showAllOrdinaryEquipment": true },
     { "file": "tw_hell_CT.filter", "sourceMode": "Endgame", "minItemLevel": 82, "maxItemLevel": 0, "strictEndgame": true, "materialTier": "greater-exalted" },
     { "file": "tw_hell_PT.filter", "sourceMode": "Endgame", "minItemLevel": 82, "maxItemLevel": 0, "strictEndgame": true, "materialTier": "greater-exalted", "selectiveLoot": true }
   ],

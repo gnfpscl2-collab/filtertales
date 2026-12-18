@@ -72,7 +72,7 @@ test('project validates pinned sources and all four profiles', async () => {
   assert.deepEqual(project.config.profiles.map(p => p.showAllOrdinaryEquipment ?? false), [true, true, false, false]);
   assert.deepEqual(project.config.profiles.map(p => p.strictEndgame ?? false), [false, false, true, true]);
   assert.deepEqual(project.config.profiles.map(p => p.selectiveLoot ?? false), [false, false, false, true]);
-  assert.deepEqual(project.config.profiles.map(p => p.materialTier), [undefined, 'greater', 'greater-exalted', 'greater-exalted']);
+  assert.deepEqual(project.config.profiles.map(p => p.materialTier), [undefined, undefined, 'greater-exalted', 'greater-exalted']);
   assert.deepEqual(project.config.profiles.map(p => p.file), ['tw-normal.filter', 'tw-hard.filter', 'tw_hell_CT.filter', 'tw_hell_PT.filter']);
 });
 

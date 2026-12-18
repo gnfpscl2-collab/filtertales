@@ -277,8 +277,23 @@ function showOrdinaryEquipment(source, minimum, maximum) {
   });
 }
 
-export function materialHideRules(source, preset) {
-  if (preset === undefined) return '';
+function showHiddenMaterials(source) {
+  const hidden = /^Hide #[^\r\n]*\$type->(xenotiering|sockets->general|specialcurrency->wombgifts|currency(?:->(?:emotions|catalysts|essence|omen))?|fragments->generic) \$tier->(?:exhide|supplieslow)\b[^\r\n]*\r?\n(?:[ \t]+\S[^\r\n]*(?:\r?\n|$))+/gm;
+  return source.replace(hidden, (block, category) => {
+    const newline = block.includes('\r\n') ? '\r\n' : '\n';
+    const conditions = block.trimEnd().split(/\r?\n/).slice(1)
+      .filter(line => !/^[ \t]*Set(?:FontSize|TextColor|BackgroundColor)\b/.test(line));
+    // The original mixed fragment rule also matches tablets, which have a separate display policy.
+    if (category === 'fragments->generic') conditions.unshift('    Class == "Map Fragments"');
+    return [
+      '# BEGIN PERSONAL MATERIAL DISPLAY', 'Show # Display currency and crafting materials',
+      ...conditions, '    SetFontSize 32', '# END PERSONAL MATERIAL DISPLAY', '', block,
+    ].join(newline);
+  });
+}
+
+export function materialTierPolicy(source, preset) {
+  if (preset === undefined) return { hideRules: '', lowerOrbsAndShards: new Set() };
   if (!['greater', 'greater-exalted'].includes(preset)) throw new Error('Invalid material tier.');
   const blocks = [...source.matchAll(/^(?:Show|Hide)[^\r\n]*\r?\n(?:[ \t]+\S[^\r\n]*(?:\r?\n|$))+/gm)].map(match => match[0]);
   const names = (type, tier) => {
@@ -303,7 +318,7 @@ export function materialHideRules(source, preset) {
     ...['c', 'd', 'e'].flatMap(tier => names('currency->emotions', tier)),
   ];
   const augments = ['c', 'd', 'e', 'supplylow', 'socketleveling1', 'socketleveling2'].flatMap(tier => names('sockets->general', tier));
-  return [
+  const hideRules = [
     '# BEGIN PERSONAL MATERIAL TIER',
     `# ${preset}: fixed item/tier cutoff, independent of stack size; verified S+ takes priority.`,
     'Hide # Lower crafting currencies and selected low materials',
@@ -312,6 +327,8 @@ export function materialHideRules(source, preset) {
     '    Class == "Augment"', `    BaseType == ${quoteNames(augments)}`, '',
     '# END PERSONAL MATERIAL TIER', '',
   ].join('\n');
+  const lowerOrbsAndShards = new Set(hiddenCurrency.filter(name => /\b(?:Orb|Shard)\b/.test(name)));
+  return { hideRules, lowerOrbsAndShards };
 }
 
 export function applyEndgameVisibility(source) {
@@ -563,6 +580,7 @@ export function renderFilter({ source, prices, league, profile, release, dataLab
   };
   addRule('S+ Mirror of Kalandra and Hinekora\'s Lock', fixed.slice(0, 2), { ...sActions, PlayAlertSound: '6 250' }, sounds.pinnacle);
   addRule('S+ Divine Orb = one Divine, all areas', ['Divine Orb'], { ...sActions, PlayAlertSound: '1 250' }, sounds.value);
+  const material = materialTierPolicy(source, profile.materialTier);
   lines.push('# BEGIN PERSONAL ECONOMY');
   for (const { itemClass, gemLevel, names } of rareGroups.values()) {
     addRule('S+ Verified unit value >= 1 Divine, regardless of upstream tier, all areas', names,
@@ -571,7 +589,8 @@ export function renderFilter({ source, prices, league, profile, release, dataLab
   if (profile.selectiveLoot) {
     // Same-hour conversions can round an exact one-Chaos rate a few machine steps below one.
     for (const price of prices.filter(price => price.ChaosPerItem >= 1 - 8 * Number.EPSILON && price.DivinePerItem < 1
-      && ![...fixed, 'Chaos Orb', 'Gold'].includes(price.BaseType))) {
+      && ![...fixed, 'Chaos Orb', 'Gold'].includes(price.BaseType)
+      && !material.lowerOrbsAndShards.has(price.BaseType))) {
       lines.push(chaosProtection(source, price, nativeB, customSounds, sounds));
     }
   }
@@ -584,8 +603,7 @@ export function renderFilter({ source, prices, league, profile, release, dataLab
     lines.push('# BEGIN PERSONAL GEM LEVEL HIDE', 'Hide # Personal hell: uncut skill and spirit gems below level 19',
       '    BaseType "Uncut Skill Gem" "Uncut Spirit Gem"', '    GemLevel < 19', '# END PERSONAL GEM LEVEL HIDE', '');
   }
-  const materialRules = materialHideRules(source, profile.materialTier);
-  if (materialRules) lines.push(materialRules);
+  if (material.hideRules) lines.push(material.hideRules);
   for (const rank of [2, 1]) {
     if (!groups.get(rank).length) continue;
     const actions = rank === 2
@@ -605,7 +623,9 @@ export function renderFilter({ source, prices, league, profile, release, dataLab
   );
   const selected = profile.sourceMode === 'Endgame' ? addLevel75Gloves(source) : source;
   const visible = profile.strictEndgame ? applyEndgameVisibility(selected) : selected;
-  const styled = applyVisualPolicy(profile.selectiveLoot ? applySelectiveLoot(visible) : visible);
+  const loot = profile.selectiveLoot ? applySelectiveLoot(visible) : visible;
+  const materials = !profile.strictEndgame && !profile.materialTier ? showHiddenMaterials(loot) : loot;
+  const styled = applyVisualPolicy(materials);
   const ranged = addItemLevelRange(styled, profile.minItemLevel, profile.maxItemLevel, profile.strictEndgame === true);
   const equipment = profile.showAllOrdinaryEquipment
     ? showOrdinaryEquipment(ranged, profile.minItemLevel, profile.maxItemLevel)

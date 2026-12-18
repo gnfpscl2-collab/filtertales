@@ -36,7 +36,7 @@
 
 기존 tw-hell은 **tw_hell_CT**로 이어집니다. CT는 기존 수집 조건에 기회의 오브용 베이스를 추가하고, **tw_hell_PT**는 화폐·특출난 베이스/상태·상위 고유·기회의 오브용 베이스·서판·경로석을 선별합니다. PT에는 CT의 일반 미감정 장비·80레벨 장신구/주얼·75레벨 장갑 수집 예외를 적용하지 않습니다. 두 모드의 정확한 허용 분류와 한계는 [HELL-MODES.ko.md](HELL-MODES.ko.md)에 있습니다.
 
-**PT는 같은 리그의 검증된 개당 교환 가치가 1 Chaos 이상인 품목을 콘텐츠 선별·하위 재료·젬 숨김보다 먼저 표시합니다.** 요청한 균열·심연·환영·에센스·화폐·사원·조각·의식·영혼 핵·우상·미가공 젬·탐험·혈통 젬과 기존 룬 매핑을 점검합니다. 개당 1 Divine 이상 S+·0161.wav가 이 보호보다 먼저 적용됩니다. 일반 서판 가격으로 같은 베이스의 고유 서판을 승격하지 않습니다.
+**PT는 하위 오브·파편을 제외한 교환 품목을 같은 리그에서 검증된 개당 1 Chaos 이상이면 우선 표시합니다.** 개당 1 Divine 이상 S+·0161.wav가 이 보호와 하위 오브·파편 제한보다 먼저 적용됩니다. 일반 서판 가격으로 같은 베이스의 고유 서판을 승격하지 않습니다.
 
 **골드(Gold)는 tw-hard·tw_hell_CT·tw_hell_PT에서 중첩 수량과 지역 레벨에 관계없이 숨깁니다.** tw-normal은 기존 NeverSink 골드 표시를 유지합니다. 원본 골드 표시 규칙보다 앞에 별도 숨김을 적용합니다.
 
@@ -52,25 +52,21 @@ hard의 하한은 드롭된 장비 자체의 아이템 레벨(`ItemLevel`) 65입
 
 구간은 **config.json → profiles**에서 수정합니다. minItemLevel은 하한, maxItemLevel의 0은 상한 없음이며 sourceMode는 고정 원본을 고릅니다. 리그는 league에서 지정하고 하드코어·스탠더드·이벤트 시장을 혼합하지 않습니다.
 
-## hard와 두 hell의 화폐와 재료 기준
+## 필터별 화폐와 제작 재료 기준
 
-**tw-hard는 materialTier: "greater", tw_hell_CT·tw_hell_PT는 materialTier: "greater-exalted"**를 사용합니다. tw-normal의 화폐·재료 표시에는 이 제한을 적용하지 않습니다. 아래 숨김은 정확한 아이템 이름으로 적용하며 수량이 많아도 해제되지 않습니다.
+**tw-normal·tw-hard**는 하위 오브·파편과 룬·에센스·촉매·정복자 재련 화폐를 표시합니다. 원본에서 숨겼던 재료에는 기존 강조 규칙 뒤에 기본 표시를 적용합니다. **tw_hell_CT·tw_hell_PT**는 상위 엑잘티드 오브 기준으로 제작 화폐를 선별하며 하위 오브·파편은 중첩 수량과 관계없이 숨깁니다.
 
-| 품목 예시 | tw-hard | tw_hell_CT·tw_hell_PT |
+| 품목 예시 | tw-normal·tw-hard | tw_hell_CT·tw_hell_PT |
 | --- | --- | --- |
-| 제왕의 오브 파편, 일반 제왕 오브, 하급 쥬얼러·기본 품질 재료 | 숨김 | 숨김 |
-| 일반 엑잘티드 오브(Exalted Orb)·연금술의 오브(Orb of Alchemy) | 숨김 | 표시 |
+| 제왕의 오브 파편, 일반 제왕 오브, 하급 쥬얼러·기본 품질 재료 | 표시 | 숨김 |
+| 일반 엑잘티드 오브(Exalted Orb)·연금술의 오브(Orb of Alchemy) | 표시 | 표시 |
 | Greater Regal Orb, Greater Jeweller's Orb, Greater Orb of Augmentation, Greater Orb of Transmutation | 표시 | 숨김 |
 | Greater Exalted Orb, Greater Chaos Orb, Chaos Orb | 표시 | 표시 |
 | Perfect Regal/Exalted/Chaos/Jeweller's Orb, Divine, Mirror, Hinekora | 표시 | 표시 |
 | Perfect Orb of Augmentation, Perfect Orb of Transmutation | 표시 | 숨김 |
-| 룬·소울코어 C/D/E·저가 공급, 에센스 C/D, 촉매 C, 액체 감정 C/D/E | 숨김 | 숨김 |
+| 룬·소울코어 C/D/E·저가 공급, 에센스 C/D, 촉매 C, 액체 감정 C/D/E | 표시 | 기본 숨김 |
 
-**hell_CT·hell_PT는 Exalted Orb와 Orb of Alchemy 두 품목을 중첩 수량·지역 레벨과 관계없이 항상 표시합니다.** 이 표시 예외 자체로 색상·음원을 새로 승격하지 않으며 기존 NeverSink 분류를 따릅니다. 검증 단가 1 Divine 이상이면 기존 S+ 강조·0161.wav가 먼저 적용됩니다. normal·hard의 기존 정책과 다른 하위 오브·파편 숨김은 유지합니다.
-
-일반 화폐는 원본 S/A/B를 남기고 C/D/E·공급 목록을 숨깁니다. hard는 그 목록 중 **Greater로 시작하는 제작 오브를 예외로 남기며**, 두 hell은 위의 Perfect 진화·확장 오브도 숨깁니다. 이 재료 조건 자체는 서판·경로석·퀘스트·피나클 열쇠·금화를 통째로 숨기지 않습니다. CT의 고급 S/A/B 재료·미등록 아이템 경고는 유지하며 PT에는 추가 허용 분류가 적용됩니다.
-
-**이 기준은 아이템 종류와 NeverSink 고정 등급에 따른 제한이며 Greater Exalted Orb의 실제 시세 이상이라는 뜻은 아닙니다.** 현재 등록 범위와 분류별 품목 수는 아래 시세 데이터 절과 생성 보고서의 MappingCounts에서 확인합니다. 검증 단가 **1 Divine 이상인 S+는 재료 숨김보다 먼저 표시하고 0161.wav**를 사용합니다. 그 아래 0.1·0.01 Divine 표시 승격은 normal·hard·CT의 재료 숨김을 우회하지 않습니다. PT에서는 검증된 개당 1 Chaos 이상 교환 가치 보호가 재료 숨김보다 먼저 적용됩니다. 육성 예외도 이 이름 목록을 다시 표시하지 못합니다.
+**hell_CT·hell_PT는 기존 지정 예외인 Exalted Orb와 Orb of Alchemy를 중첩 수량·지역 레벨과 관계없이 표시합니다.** 재료 제한은 아이템 종류와 NeverSink 등급을 기준으로 적용합니다. 개당 **1 Divine 이상인 S+는 먼저 표시하고 0161.wav**를 사용합니다. PT의 개당 1 Chaos 보호는 하위 오브·파편을 제외한 등록 교환 품목에 적용됩니다.
 
 ## hell_CT의 기존 엔드게임 수집 조건
 
@@ -218,7 +214,7 @@ volume_traded는 거래 건수가 아닌 아이템 수량입니다. **Divine 직
 
 예를 들어 직접 거래가 1 Divine, Chaos 경유 환산이 1.2 Divine이고 두 경로가 모두 검증을 통과했다면 **1.2 Divine**을 채택해 S+·0161.wav를 적용합니다. 이는 계산 예시이며 현재 시세가 아닙니다. 완료된 시간별 체결 집계에 기반한 추정치이므로 즉시 체결 가능한 현재 호가와 다를 수 있습니다.
 
-기존 currency-map.json의 재료 제한으로 숨기지 않은 일반 화폐는 원본 S/A/B를 최소 표시 단계로 유지하며 개당 1 Divine 이상 S+·0.1 이상 A·0.01 이상 B로 필요한 승격만 추가합니다. 등록 콘텐츠는 1 Divine 이상에서 S+로 승격하며, PT는 그 미만이라도 검증 개당 1 Chaos 이상이면 먼저 표시합니다. 가격 때문에 숨김을 추가하지 않습니다. hard·hell_CT의 고정 화폐·재료 제한과 장비 구간·3단계 품목별 숨김은 별도 사용자 정책이며 S+가 우선합니다.
+일반 화폐는 원본 등급을 기준으로 개당 1 Divine 이상 S+·0.1 이상 A·0.01 이상 B로 필요한 승격을 추가합니다. 등록 콘텐츠는 1 Divine 이상에서 S+로 승격합니다. PT는 하위 오브·파편을 제외한 등록 품목을 검증 개당 1 Chaos 이상이면 표시합니다. 두 hell에 적용하는 제작 재료 제한에서는 S+가 우선합니다.
 
 HTTP 오류·429·리그 불일치·구조 변경·유효 가격 부족은 실패로 처리합니다. 오프라인 기본 결과로 몰래 전환하지 않고 성공한 온라인 실행만 새 Artifact를 만듭니다. 기존 결과는 마지막 성공 당시의 시세이며 보관 기간이 지나면 다시 성공한 실행이 필요합니다. **last-update.json**에서 리그·자료 시간·계산 방식·채택 가격을 확인하세요. **MappingCounts**는 분류별 등록 품목 수를, **AcceptedPrices**는 이번 실행에서 검증을 통과한 가격을 보여 줍니다. **CandidatePrices**는 경로별 검증 후보와 Divine 단가, **Routes**는 채택한 Divine 경로를, 가격에 포함된 **ChaosPerItem·ChaosRoutes**는 검증한 Chaos 단가와 경로를 기록합니다.
 
