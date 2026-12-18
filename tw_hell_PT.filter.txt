@@ -2,7 +2,7 @@
 # Upstream release: 1.0.1a | mode: tw_hell_PT.filter
 # Ordinary equipment ItemLevel: 82..0 (0 upper means unbounded); early upstream safeguards take priority.
 # Equipment required level is not a supported condition. DropLevel is not used as a substitute.
-# Economy league: Conquerors of Wraeclast | hour starts UTC unix: 1797537600,1797534000,1797530400
+# Economy league: Conquerors of Wraeclast | hour starts UTC unix: 1797552000,1797548400,1797544800
 # Estimated historical unit values. No price-based Hide. Reload manually in game.
 # Custom sounds: enabled
 # Fixed S+ personal priority (independent of price data)
@@ -45,7 +45,7 @@ Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all area
 
 Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all areas
     Class == "Stackable Currency"
-    BaseType == "Ancient Collarbone" "Ancient Concentrated Liquid Isolation" "Ancient Jawbone" "Ancient Rib" "Auric Gold" "Concentrated Liquid Isolation" "Concentrated Liquid Suffering" "Essence of Hysteria" "Eternal Gold" "Fracturing Orb" "Perfect Chaos Orb" "Perfect Exalted Orb" "Perfect Flux" "Potent Liquid Ferocity" "Sovereign Iron" "Undying Hide"
+    BaseType == "Ancient Collarbone" "Ancient Jawbone" "Ancient Rib" "Auric Gold" "Concentrated Liquid Isolation" "Concentrated Liquid Suffering" "Essence of Hysteria" "Eternal Gold" "Fracturing Orb" "Orb of Extraction" "Perfect Chaos Orb" "Perfect Exalted Orb" "Perfect Flux" "Potent Liquid Ferocity" "Sovereign Iron" "Undying Hide"
     SetFontSize 45
     SetTextColor 255 0 0 255
     SetBorderColor 255 0 0 255
@@ -69,7 +69,7 @@ Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all area
 
 Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all areas
     Class == "Augment"
-    BaseType == "Aldur's Legacy" "Amanamu's Gaze" "Carved Cunning" "Carved Majesty" "Emergent Possibility" "Emergent Vigour" "Greater Rune of Alacrity" "Greater Rune of Leadership" "Guatelitzi's Thesis" "Idol of Eeshta" "Idol of Ralakesh" "Idol of Sirrius" "Jiquani's Soul Core of Quaking" "Jiquani's Soul Core of Radiance" "Jiquani's Soul Core of Severing" "Jiquani's Thesis" "Kurgal's Gaze" "Opiloti's Soul Core of Assault" "Perfect Adept Rune" "Perfect Body Rune" "Perfect Desert Rune" "Perfect Glacial Rune" "Perfect Inspiration Rune" "Perfect Mind Rune" "Perfect Rebirth Rune" "Perfect Resolve Rune" "Perfect Robust Rune" "Perfect Storm Rune" "Quipolatl's Thesis" "Rabbit Idol" "Raven-Touched Shard" "Soul Core of Azcapa" "Tecrod's Gaze" "Tzamoto's Soul Core of Ferocity" "Ulaman's Gaze"
+    BaseType == "Aldur's Legacy" "Amanamu's Gaze" "Carved Majesty" "Emergent Possibility" "Emergent Vigour" "Greater Rune of Alacrity" "Greater Rune of Leadership" "Guatelitzi's Thesis" "Idol of Ralakesh" "Idol of Sirrius" "Jiquani's Soul Core of Abundance" "Jiquani's Soul Core of Quaking" "Jiquani's Soul Core of Radiance" "Jiquani's Soul Core of Severing" "Jiquani's Thesis" "Kurgal's Gaze" "Opiloti's Soul Core of Assault" "Perfect Adept Rune" "Perfect Body Rune" "Perfect Desert Rune" "Perfect Glacial Rune" "Perfect Mind Rune" "Perfect Rebirth Rune" "Perfect Resolve Rune" "Perfect Robust Rune" "Perfect Storm Rune" "Quipolatl's Thesis" "Rabbit Idol" "Raven-Touched Shard" "Soul Core of Azcapa" "Tecrod's Gaze" "Tzamoto's Soul Core of Ferocity" "Ulaman's Gaze"
     SetFontSize 45
     SetTextColor 255 0 0 255
     SetBorderColor 255 0 0 255
@@ -93,7 +93,7 @@ Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all area
 
 Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all areas
     Class == "Vault Keys"
-    BaseType == "Ritualistic Reliquary Key" "The Arbiter's Reliquary Key" "The Trialmaster's Reliquary Key"
+    BaseType == "Ritualistic Reliquary Key" "The Arbiter's Reliquary Key" "The Trialmaster's Reliquary Key" "Xesht's Reliquary Key"
     SetFontSize 45
     SetTextColor 255 0 0 255
     SetBorderColor 255 0 0 255
@@ -105,7 +105,7 @@ Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all area
 
 Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all areas
     Class == "Support Gems"
-    BaseType == "Atalui's Bloodletting" "Atziri's Communion" "Breachlord's Amalgam" "Breachlord's Rift" "Dialla's Desire" "Esh's Prowess" "Esh's Radiance" "Garukhan's Resolve" "Her Declaration" "Khatal's Rejuvenation" "Medved's Felling" "Mórrigan's Insight" "Rakiata's Flow" "Rigwald's Ferocity" "Seraph's Heart" "Trickster's Shard" "Tul's Stillness" "Uhtred's Augury" "Uhtred's Exodus" "Uhtred's Omen" "Uul-Netol's Embrace" "Vorana's Siege" "Xoph's Pyre" "Zerphi's Infamy"
+    BaseType == "Atalui's Bloodletting" "Atziri's Communion" "Breachlord's Amalgam" "Breachlord's Rift" "Dialla's Desire" "Esh's Radiance" "Garukhan's Resolve" "Her Declaration" "Khatal's Rejuvenation" "Medved's Felling" "Mórrigan's Insight" "Rakiata's Flow" "Rigwald's Ferocity" "Seraph's Heart" "Tul's Stillness" "Uhtred's Augury" "Uhtred's Exodus" "Uhtred's Omen" "Uul-Netol's Embrace" "Vorana's Siege" "Xoph's Pyre" "Zerphi's Infamy"
     SetFontSize 45
     SetTextColor 255 0 0 255
     SetBorderColor 255 0 0 255
@@ -213,6 +213,52 @@ Show # PT Verified unit value >= 1 Chaos; $type->currency $tier->a !currency_a
     CustomAlertSoundOptional "sounds/0103.wav" 250
 
 # BEGIN PERSONAL ABYSS COLOURS
+Show # PT Verified unit value >= 1 Chaos; $type->currency $tier->d !currency_d
+    Class == "Stackable Currency"
+    BaseType == "Gnawed Jawbone"
+	SetFontSize 40
+    SetTextColor 0 255 0 255
+    SetBorderColor 0 255 0 255
+    SetBackgroundColor 255 255 0 255
+	PlayAlertSound 2 300
+	PlayEffect White
+	MinimapIcon 2 White Circle
+# END PERSONAL ABYSS COLOURS
+Show # PT Verified unit value >= 1 Chaos; $type->currency $tier->d !currency_d
+    Class == "Stackable Currency"
+    BaseType == "Gnawed Jawbone"
+	SetFontSize 40
+	SetTextColor 0 0 0 255
+	SetBorderColor 0 0 0 255
+	SetBackgroundColor 240 180 100 255
+	PlayAlertSound 2 300
+	PlayEffect White
+	MinimapIcon 2 White Circle
+
+# BEGIN PERSONAL ABYSS COLOURS
+Show # PT Verified unit value >= 1 Chaos; $type->currency $tier->d !currency_d
+    Class == "Stackable Currency"
+    BaseType == "Gnawed Rib"
+	SetFontSize 40
+    SetTextColor 0 255 0 255
+    SetBorderColor 0 255 0 255
+    SetBackgroundColor 255 255 0 255
+	PlayAlertSound 2 300
+	PlayEffect White
+	MinimapIcon 2 White Circle
+# END PERSONAL ABYSS COLOURS
+Show # PT Verified unit value >= 1 Chaos; $type->currency $tier->d !currency_d
+    Class == "Stackable Currency"
+    BaseType == "Gnawed Rib"
+	SetFontSize 40
+	SetTextColor 0 0 0 255
+	SetBorderColor 0 0 0 255
+	SetBackgroundColor 240 180 100 255
+	PlayAlertSound 2 300
+	PlayEffect White
+	MinimapIcon 2 White Circle
+
+# BEGIN PERSONAL ABYSS COLOURS
 Show # PT Verified unit value >= 1 Chaos; $type->currency $tier->b !currency_b
     Class == "Stackable Currency"
     BaseType == "Preserved Rib"
@@ -359,29 +405,6 @@ Show # PT Verified unit value >= 1 Chaos; $type->currency->omen $tier->c !curren
 	PlayAlertSound 2 300
 	PlayEffect White
 	MinimapIcon 1 Yellow Circle
-
-# BEGIN PERSONAL ABYSS COLOURS
-Show # PT Verified unit value >= 1 Chaos; $type->currency->omen $tier->d !currency_d
-    Class == "Omen"
-    BaseType == "Omen of the Liege"
-	SetFontSize 40
-    SetTextColor 0 255 0 255
-    SetBorderColor 0 255 0 255
-    SetBackgroundColor 255 255 0 255
-	PlayAlertSound 2 300
-	PlayEffect White
-	MinimapIcon 2 White Circle
-# END PERSONAL ABYSS COLOURS
-Show # PT Verified unit value >= 1 Chaos; $type->currency->omen $tier->d !currency_d
-    Class == "Omen"
-    BaseType == "Omen of the Liege"
-	SetFontSize 40
-	SetTextColor 0 0 0 255
-	SetBorderColor 0 0 0 255
-	SetBackgroundColor 240 180 100 255
-	PlayAlertSound 2 300
-	PlayEffect White
-	MinimapIcon 2 White Circle
 
 # BEGIN PERSONAL ABYSS COLOURS
 Show # PT Verified unit value >= 1 Chaos; $type->currency->omen $tier->c !currency_c
@@ -531,7 +554,7 @@ Show # PT Verified unit value >= 1 Chaos; $type->currency->catalysts $tier->b !c
 
 Show # PT Verified unit value >= 1 Chaos; $type->currency->catalysts $tier->b !currency_b
     Class == "Stackable Currency"
-    BaseType == "Refined Carapace Catalyst"
+    BaseType == "Refined Adaptive Catalyst"
 	SetFontSize 42
 	SetTextColor 0 0 0 255
 	SetBorderColor 0 0 0 255
@@ -720,6 +743,18 @@ Show # PT Verified unit value >= 1 Chaos; $type->currency->emotions $tier->c !cu
 	PlayEffect White
 	MinimapIcon 1 Yellow Circle
 
+Show # PT Verified unit value >= 1 Chaos; $type->currency->emotions $tier->b !currency_b
+    Class == "Stackable Currency"
+    BaseType == "Ancient Concentrated Liquid Isolation"
+	SetFontSize 42
+	SetTextColor 0 0 0 255
+	SetBorderColor 0 0 0 255
+	SetBackgroundColor 245 105 90 255
+	PlayAlertSound 2 300
+	PlayEffect Yellow
+	MinimapIcon 1 Yellow Circle
+    CustomAlertSoundOptional "sounds/0103.wav" 250
+
 Show # PT Verified unit value >= 1 Chaos; $type->currency->emotions $tier->c !currency_c
     Class == "Stackable Currency"
     BaseType == "Ancient Concentrated Liquid Suffering"
@@ -802,7 +837,7 @@ Show # PT Verified unit value >= 1 Chaos; $type->currency->emotions $tier->a !cu
 
 Show # PT Verified unit value >= 1 Chaos; $type->currency->emotions $tier->d !currency_d
     Class == "Stackable Currency"
-    BaseType == "Diluted Liquid Guilt"
+    BaseType == "Diluted Liquid Greed"
 	SetFontSize 40
 	SetTextColor 0 0 0 255
 	SetBorderColor 0 0 0 255
@@ -903,17 +938,6 @@ Show # PT Verified unit value >= 1 Chaos; $type->currency->essence $tier->c !cur
 	PlayEffect White
 	MinimapIcon 1 Yellow Circle
 
-Show # PT Verified unit value >= 1 Chaos; $type->currency->essence $tier->c !currency_c
-    Class == "Stackable Currency"
-    BaseType == "Essence of Haste"
-	SetFontSize 42
-	SetTextColor 0 0 0 255
-	SetBorderColor 0 0 0 255
-	SetBackgroundColor 245 139 87 255
-	PlayAlertSound 2 300
-	PlayEffect White
-	MinimapIcon 1 Yellow Circle
-
 Show # PT Verified unit value >= 1 Chaos; $type->currency->essence $tier->a !currency_a
     Class == "Stackable Currency"
     BaseType == "Essence of Horror"
@@ -937,17 +961,6 @@ Show # PT Verified unit value >= 1 Chaos; $type->currency->essence $tier->a !cur
     PlayEffect Orange Temp
     MinimapIcon 1 Orange Diamond
     CustomAlertSoundOptional "sounds/0103.wav" 250
-
-Show # PT Verified unit value >= 1 Chaos; $type->currency->essence $tier->c !currency_c
-    Class == "Stackable Currency"
-    BaseType == "Essence of Insulation"
-	SetFontSize 42
-	SetTextColor 0 0 0 255
-	SetBorderColor 0 0 0 255
-	SetBackgroundColor 245 139 87 255
-	PlayAlertSound 2 300
-	PlayEffect White
-	MinimapIcon 1 Yellow Circle
 
 Show # PT Verified unit value >= 1 Chaos; $type->currency->essence $tier->c !currency_c
     Class == "Stackable Currency"
@@ -986,17 +999,6 @@ Show # PT Verified unit value >= 1 Chaos; $type->currency->essence $tier->b !cur
 Show # PT Verified unit value >= 1 Chaos; $type->currency->essence $tier->c !currency_c
     Class == "Stackable Currency"
     BaseType == "Essence of the Body"
-	SetFontSize 42
-	SetTextColor 0 0 0 255
-	SetBorderColor 0 0 0 255
-	SetBackgroundColor 245 139 87 255
-	PlayAlertSound 2 300
-	PlayEffect White
-	MinimapIcon 1 Yellow Circle
-
-Show # PT Verified unit value >= 1 Chaos; $type->currency->essence $tier->c !currency_c
-    Class == "Stackable Currency"
-    BaseType == "Greater Essence of Abrasion"
 	SetFontSize 42
 	SetTextColor 0 0 0 255
 	SetBorderColor 0 0 0 255
@@ -1074,6 +1076,17 @@ Show # PT Verified unit value >= 1 Chaos; $type->currency->essence $tier->c !cur
 
 Show # PT Verified unit value >= 1 Chaos; $type->currency->essence $tier->c !currency_c
     Class == "Stackable Currency"
+    BaseType == "Greater Essence of Seeking"
+	SetFontSize 42
+	SetTextColor 0 0 0 255
+	SetBorderColor 0 0 0 255
+	SetBackgroundColor 245 139 87 255
+	PlayAlertSound 2 300
+	PlayEffect White
+	MinimapIcon 1 Yellow Circle
+
+Show # PT Verified unit value >= 1 Chaos; $type->currency->essence $tier->c !currency_c
+    Class == "Stackable Currency"
     BaseType == "Greater Essence of Thawing"
 	SetFontSize 42
 	SetTextColor 0 0 0 255
@@ -1118,9 +1131,33 @@ Show # PT Verified unit value >= 1 Chaos; $type->currency->essence $tier->b !cur
 	MinimapIcon 1 Yellow Circle
     CustomAlertSoundOptional "sounds/0103.wav" 250
 
+Show # PT Verified unit value >= 1 Chaos; $type->currency->essence $tier->a !currency_a
+    Class == "Stackable Currency"
+    BaseType == "Perfect Essence of Electricity"
+	SetFontSize 45
+    SetTextColor 255 165 0 255
+    SetBorderColor 255 165 0 255
+    SetBackgroundColor 255 255 255 255
+	PlayAlertSound 1 300
+    PlayEffect Orange Temp
+    MinimapIcon 1 Orange Diamond
+    CustomAlertSoundOptional "sounds/0103.wav" 250
+
 Show # PT Verified unit value >= 1 Chaos; $type->currency->essence $tier->b !currency_b
     Class == "Stackable Currency"
     BaseType == "Perfect Essence of Enhancement"
+	SetFontSize 42
+	SetTextColor 0 0 0 255
+	SetBorderColor 0 0 0 255
+	SetBackgroundColor 245 105 90 255
+	PlayAlertSound 2 300
+	PlayEffect Yellow
+	MinimapIcon 1 Yellow Circle
+    CustomAlertSoundOptional "sounds/0103.wav" 250
+
+Show # PT Verified unit value >= 1 Chaos; $type->currency->essence $tier->b !currency_b
+    Class == "Stackable Currency"
+    BaseType == "Perfect Essence of Flames"
 	SetFontSize 42
 	SetTextColor 0 0 0 255
 	SetBorderColor 0 0 0 255
@@ -1140,18 +1177,6 @@ Show # PT Verified unit value >= 1 Chaos; $type->currency->essence $tier->a !cur
 	PlayAlertSound 1 300
     PlayEffect Orange Temp
     MinimapIcon 1 Orange Diamond
-    CustomAlertSoundOptional "sounds/0103.wav" 250
-
-Show # PT Verified unit value >= 1 Chaos; $type->currency->essence $tier->b !currency_b
-    Class == "Stackable Currency"
-    BaseType == "Perfect Essence of Ice"
-	SetFontSize 42
-	SetTextColor 0 0 0 255
-	SetBorderColor 0 0 0 255
-	SetBackgroundColor 245 105 90 255
-	PlayAlertSound 2 300
-	PlayEffect Yellow
-	MinimapIcon 1 Yellow Circle
     CustomAlertSoundOptional "sounds/0103.wav" 250
 
 Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->s !apex_stier
@@ -1188,6 +1213,18 @@ Show # PT Verified unit value >= 1 Chaos; $type->currency $tier->b !currency_b
 	PlayAlertSound 2 300
 	PlayEffect Yellow
 	MinimapIcon 1 Yellow Circle
+    CustomAlertSoundOptional "sounds/0103.wav" 250
+
+Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->a !currency_a
+    Class == "Augment"
+    BaseType == "Breath of Aldur"
+	SetFontSize 45
+    SetTextColor 255 165 0 255
+    SetBorderColor 255 165 0 255
+    SetBackgroundColor 255 255 255 255
+	PlayAlertSound 1 300
+    PlayEffect Orange Temp
+    MinimapIcon 1 Orange Diamond
     CustomAlertSoundOptional "sounds/0103.wav" 250
 
 Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->s !apex_stier
@@ -1321,6 +1358,17 @@ Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->a !curr
     MinimapIcon 1 Orange Diamond
     CustomAlertSoundOptional "sounds/0103.wav" 250
 
+Show # PT Verified unit value >= 1 Chaos; $type->currency $tier->c !currency_c
+    Class == "Stackable Currency"
+    BaseType == "Mystic Alloy"
+	SetFontSize 42
+	SetTextColor 0 0 0 255
+	SetBorderColor 0 0 0 255
+	SetBackgroundColor 245 139 87 255
+	PlayAlertSound 2 300
+	PlayEffect White
+	MinimapIcon 1 Yellow Circle
+
 Show # PT Verified unit value >= 1 Chaos; $type->currency $tier->s !apex_stier
     Class == "Stackable Currency"
     BaseType == "Olroth's Crest of the Sun"
@@ -1403,6 +1451,17 @@ Show # PT Verified unit value >= 1 Chaos; $type->currency $tier->a !currency_a
     PlayEffect Orange Temp
     MinimapIcon 1 Orange Diamond
     CustomAlertSoundOptional "sounds/0103.wav" 250
+
+Show # PT Verified unit value >= 1 Chaos; $type->currency $tier->c !currency_c
+    Class == "Stackable Currency"
+    BaseType == "Thaumaturgic Flux (Level 19)"
+	SetFontSize 42
+	SetTextColor 0 0 0 255
+	SetBorderColor 0 0 0 255
+	SetBackgroundColor 245 139 87 255
+	PlayAlertSound 2 300
+	PlayEffect White
+	MinimapIcon 1 Yellow Circle
 
 Show # PT Verified unit value >= 1 Chaos; $type->currency $tier->s !apex_stier
     Class == "Stackable Currency"
@@ -1608,6 +1667,18 @@ Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->b !curr
 	MinimapIcon 1 Yellow Circle
     CustomAlertSoundOptional "sounds/0103.wav" 250
 
+Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->s !apex_stier
+    Class == "Augment"
+    BaseType == "Carved Cunning"
+	SetFontSize 45
+    SetTextColor 255 165 0 255
+    SetBorderColor 255 165 0 255
+    SetBackgroundColor 255 255 255 255
+	PlayAlertSound 6 300
+    PlayEffect Orange Temp
+    MinimapIcon 1 Orange Diamond
+    CustomAlertSoundOptional "sounds/0103.wav" 250
+
 Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->a !currency_a
     Class == "Augment"
     BaseType == "Carved Mischief"
@@ -1654,6 +1725,18 @@ Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->c !curr
 	PlayAlertSound 2 300
 	PlayEffect White
 	MinimapIcon 1 Yellow Circle
+
+Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->a !currency_a
+    Class == "Augment"
+    BaseType == "Idol of Eeshta"
+	SetFontSize 45
+    SetTextColor 255 165 0 255
+    SetBorderColor 255 165 0 255
+    SetBackgroundColor 255 255 255 255
+	PlayAlertSound 1 300
+    PlayEffect Orange Temp
+    MinimapIcon 1 Orange Diamond
+    CustomAlertSoundOptional "sounds/0103.wav" 250
 
 Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->c !currency_c
     Class == "Augment"
@@ -1723,17 +1806,6 @@ Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->b !curr
 	MinimapIcon 1 Yellow Circle
     CustomAlertSoundOptional "sounds/0103.wav" 250
 
-Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->c !currency_c
-    Class == "Augment"
-    BaseType == "Idol of Silk"
-	SetFontSize 42
-	SetTextColor 0 0 0 255
-	SetBorderColor 0 0 0 255
-	SetBackgroundColor 245 139 87 255
-	PlayAlertSound 2 300
-	PlayEffect White
-	MinimapIcon 1 Yellow Circle
-
 Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->b !currency_b
     Class == "Augment"
     BaseType == "Idol of the Martyr"
@@ -1745,6 +1817,17 @@ Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->b !curr
 	PlayEffect Yellow
 	MinimapIcon 1 Yellow Circle
     CustomAlertSoundOptional "sounds/0103.wav" 250
+
+Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->c !currency_c
+    Class == "Augment"
+    BaseType == "Idol of the Pharisee"
+	SetFontSize 42
+	SetTextColor 0 0 0 255
+	SetBorderColor 0 0 0 255
+	SetBackgroundColor 245 139 87 255
+	PlayAlertSound 2 300
+	PlayEffect White
+	MinimapIcon 1 Yellow Circle
 
 Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->c !currency_c
     Class == "Augment"
@@ -1814,29 +1897,6 @@ Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->c !curr
 	PlayAlertSound 2 300
 	PlayEffect White
 	MinimapIcon 1 Yellow Circle
-
-Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->c !currency_c
-    Class == "Augment"
-    BaseType == "Snake Idol"
-	SetFontSize 42
-	SetTextColor 0 0 0 255
-	SetBorderColor 0 0 0 255
-	SetBackgroundColor 245 139 87 255
-	PlayAlertSound 2 300
-	PlayEffect White
-	MinimapIcon 1 Yellow Circle
-
-Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->b !currency_b
-    Class == "Augment"
-    BaseType == "Stoat Idol"
-	SetFontSize 42
-	SetTextColor 0 0 0 255
-	SetBorderColor 0 0 0 255
-	SetBackgroundColor 245 105 90 255
-	PlayAlertSound 2 300
-	PlayEffect Yellow
-	MinimapIcon 1 Yellow Circle
-    CustomAlertSoundOptional "sounds/0103.wav" 250
 
 Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->b !currency_b
     Class == "Augment"
@@ -1934,6 +1994,18 @@ Show # PT Verified unit value >= 1 Chaos; $type->gems->lineage $tier->b !uniques
 	MinimapIcon 1 Blue Star
     CustomAlertSoundOptional "sounds/0103.wav" 250
 
+Show # PT Verified unit value >= 1 Chaos; $type->gems->lineage $tier->a !uniques_a
+    Class == "Support Gems"
+    BaseType == "Bhatair's Vengeance"
+	SetFontSize 45
+    SetTextColor 255 165 0 255
+    SetBorderColor 255 165 0 255
+    SetBackgroundColor 255 255 255 255
+	PlayAlertSound 1 300
+    PlayEffect Orange Temp
+    MinimapIcon 1 Orange Diamond
+    CustomAlertSoundOptional "sounds/0103.wav" 250
+
 Show # PT Verified unit value >= 1 Chaos; $type->gems->lineage $tier->b !uniques_x
     Class == "Support Gems"
     BaseType == "Daresso's Passion"
@@ -1996,6 +2068,18 @@ Show # PT Verified unit value >= 1 Chaos; $type->gems->lineage $tier->a !uniques
 
 Show # PT Verified unit value >= 1 Chaos; $type->gems->lineage $tier->a !uniques_a
     Class == "Support Gems"
+    BaseType == "Esh's Prowess"
+	SetFontSize 45
+    SetTextColor 255 165 0 255
+    SetBorderColor 255 165 0 255
+    SetBackgroundColor 255 255 255 255
+	PlayAlertSound 1 300
+    PlayEffect Orange Temp
+    MinimapIcon 1 Orange Diamond
+    CustomAlertSoundOptional "sounds/0103.wav" 250
+
+Show # PT Verified unit value >= 1 Chaos; $type->gems->lineage $tier->a !uniques_a
+    Class == "Support Gems"
     BaseType == "Hayoxi's Fulmination"
 	SetFontSize 45
     SetTextColor 255 165 0 255
@@ -2033,18 +2117,6 @@ Show # PT Verified unit value >= 1 Chaos; $type->gems->lineage $tier->b !uniques
 Show # PT Verified unit value >= 1 Chaos; $type->gems->lineage $tier->b !uniques_x
     Class == "Support Gems"
     BaseType == "Kaom's Madness"
-	SetFontSize 42
-	SetTextColor 0 0 0 255
-	SetBorderColor 0 0 0 255
-	SetBackgroundColor 188 96 37 255
-	PlayAlertSound 3 300
-	PlayEffect Blue
-	MinimapIcon 1 Blue Star
-    CustomAlertSoundOptional "sounds/0103.wav" 250
-
-Show # PT Verified unit value >= 1 Chaos; $type->gems->lineage $tier->b !uniques_x
-    Class == "Support Gems"
-    BaseType == "Kurgal's Leash"
 	SetFontSize 42
 	SetTextColor 0 0 0 255
 	SetBorderColor 0 0 0 255
@@ -2105,18 +2177,6 @@ Show # PT Verified unit value >= 1 Chaos; $type->gems->lineage $tier->s !apex_st
 Show # PT Verified unit value >= 1 Chaos; $type->gems->lineage $tier->b !uniques_x
     Class == "Support Gems"
     BaseType == "Paquate's Pact"
-	SetFontSize 42
-	SetTextColor 0 0 0 255
-	SetBorderColor 0 0 0 255
-	SetBackgroundColor 188 96 37 255
-	PlayAlertSound 3 300
-	PlayEffect Blue
-	MinimapIcon 1 Blue Star
-    CustomAlertSoundOptional "sounds/0103.wav" 250
-
-Show # PT Verified unit value >= 1 Chaos; $type->gems->lineage $tier->b !uniques_x
-    Class == "Support Gems"
-    BaseType == "Romira's Requital"
 	SetFontSize 42
 	SetTextColor 0 0 0 255
 	SetBorderColor 0 0 0 255
@@ -2198,6 +2258,18 @@ Show # PT Verified unit value >= 1 Chaos; $type->gems->lineage $tier->a !uniques
     MinimapIcon 1 Orange Diamond
     CustomAlertSoundOptional "sounds/0103.wav" 250
 
+Show # PT Verified unit value >= 1 Chaos; $type->gems->lineage $tier->b !uniques_x
+    Class == "Support Gems"
+    BaseType == "Trickster's Shard"
+	SetFontSize 42
+	SetTextColor 0 0 0 255
+	SetBorderColor 0 0 0 255
+	SetBackgroundColor 188 96 37 255
+	PlayAlertSound 3 300
+	PlayEffect Blue
+	MinimapIcon 1 Blue Star
+    CustomAlertSoundOptional "sounds/0103.wav" 250
+
 Show # PT Verified unit value >= 1 Chaos; $type->gems->lineage $tier->a !uniques_a
     Class == "Support Gems"
     BaseType == "Uhtred's Constellation"
@@ -2256,18 +2328,6 @@ Show # PT Verified unit value >= 1 Chaos; $type->gems->lineage $tier->b !uniques
 	PlayAlertSound 3 300
 	PlayEffect Blue
 	MinimapIcon 1 Blue Star
-    CustomAlertSoundOptional "sounds/0103.wav" 250
-
-Show # PT Verified unit value >= 1 Chaos; $type->gems->lineage $tier->a !uniques_a
-    Class == "Support Gems"
-    BaseType == "Zarokh's Revolt"
-	SetFontSize 45
-    SetTextColor 255 165 0 255
-    SetBorderColor 255 165 0 255
-    SetBackgroundColor 255 255 255 255
-	PlayAlertSound 1 300
-    PlayEffect Orange Temp
-    MinimapIcon 1 Orange Diamond
     CustomAlertSoundOptional "sounds/0103.wav" 250
 
 Show # PT Verified unit value >= 1 Chaos; $type->fragments->generic $tier->a !fragments_a
@@ -2330,6 +2390,18 @@ Show # PT Verified unit value >= 1 Chaos; $type->currency->omen $tier->b !curren
 	MinimapIcon 1 Yellow Circle
     CustomAlertSoundOptional "sounds/0103.wav" 250
 
+Show # PT Verified unit value >= 1 Chaos; $type->currency->omen $tier->b !currency_b
+    Class == "Omen"
+    BaseType == "Omen of Greater Exaltation"
+	SetFontSize 42
+	SetTextColor 0 0 0 255
+	SetBorderColor 0 0 0 255
+	SetBackgroundColor 245 105 90 255
+	PlayAlertSound 2 300
+	PlayEffect Yellow
+	MinimapIcon 1 Yellow Circle
+    CustomAlertSoundOptional "sounds/0103.wav" 250
+
 Show # PT Verified unit value >= 1 Chaos; $type->currency->omen $tier->a !currency_a
     Class == "Omen"
     BaseType == "Omen of Sanctification"
@@ -2352,6 +2424,18 @@ Show # PT Verified unit value >= 1 Chaos; $type->currency->omen $tier->a !curren
 	PlayAlertSound 1 300
     PlayEffect Orange Temp
     MinimapIcon 1 Orange Diamond
+    CustomAlertSoundOptional "sounds/0103.wav" 250
+
+Show # PT Verified unit value >= 1 Chaos; $type->currency->omen $tier->b !currency_b
+    Class == "Omen"
+    BaseType == "Omen of Sinistral Exaltation"
+	SetFontSize 42
+	SetTextColor 0 0 0 255
+	SetBorderColor 0 0 0 255
+	SetBackgroundColor 245 105 90 255
+	PlayAlertSound 2 300
+	PlayEffect Yellow
+	MinimapIcon 1 Yellow Circle
     CustomAlertSoundOptional "sounds/0103.wav" 250
 
 Show # PT Verified unit value >= 1 Chaos; $type->currency->omen $tier->b !currency_b
@@ -2388,6 +2472,40 @@ Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->d !curr
 	PlayAlertSound 2 300
 	PlayEffect White
 	MinimapIcon 2 White Circle
+
+Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->d !currency_d
+    Class == "Augment"
+    BaseType == "Ancient Rune of Shattering"
+	SetFontSize 40
+	SetTextColor 0 0 0 255
+	SetBorderColor 0 0 0 255
+	SetBackgroundColor 240 180 100 255
+	PlayAlertSound 2 300
+	PlayEffect White
+	MinimapIcon 2 White Circle
+
+Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->b !currency_b
+    Class == "Augment"
+    BaseType == "Ancient Rune of Splinters"
+	SetFontSize 42
+	SetTextColor 0 0 0 255
+	SetBorderColor 0 0 0 255
+	SetBackgroundColor 245 105 90 255
+	PlayAlertSound 2 300
+	PlayEffect Yellow
+	MinimapIcon 1 Yellow Circle
+    CustomAlertSoundOptional "sounds/0103.wav" 250
+
+Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->c !currency_c
+    Class == "Augment"
+    BaseType == "Ancient Rune of Witchcraft"
+	SetFontSize 42
+	SetTextColor 0 0 0 255
+	SetBorderColor 0 0 0 255
+	SetBackgroundColor 245 139 87 255
+	PlayAlertSound 2 300
+	PlayEffect White
+	MinimapIcon 1 Yellow Circle
 
 Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->a !currency_a
     Class == "Augment"
@@ -2517,6 +2635,24 @@ Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->b !curr
 	MinimapIcon 1 Yellow Circle
     CustomAlertSoundOptional "sounds/0103.wav" 250
 
+Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->supplylow !currency_supply2
+    Class == "Augment"
+    BaseType == "Glacial Rune"
+	SetFontSize 38
+	SetTextColor 220 175 132
+	SetBorderColor 220 175 132
+
+Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->d !currency_d
+    Class == "Augment"
+    BaseType == "Greater Resolve Rune"
+	SetFontSize 40
+	SetTextColor 0 0 0 255
+	SetBorderColor 0 0 0 255
+	SetBackgroundColor 240 180 100 255
+	PlayAlertSound 2 300
+	PlayEffect White
+	MinimapIcon 2 White Circle
+
 Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->d !currency_d
     Class == "Augment"
     BaseType == "Greater Robust Rune"
@@ -2585,13 +2721,6 @@ Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->supplyl
 
 Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->supplylow !currency_supply2
     Class == "Augment"
-    BaseType == "Lesser Body Rune"
-	SetFontSize 38
-	SetTextColor 220 175 132
-	SetBorderColor 220 175 132
-
-Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->supplylow !currency_supply2
-    Class == "Augment"
     BaseType == "Lesser Robust Rune"
 	SetFontSize 38
 	SetTextColor 220 175 132
@@ -2620,13 +2749,6 @@ Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->a !curr
     PlayEffect Orange Temp
     MinimapIcon 1 Orange Diamond
     CustomAlertSoundOptional "sounds/0103.wav" 250
-
-Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->supplylow !currency_supply2
-    Class == "Augment"
-    BaseType == "Resolve Rune"
-	SetFontSize 38
-	SetTextColor 220 175 132
-	SetBorderColor 220 175 132
 
 Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->c !currency_c
     Class == "Augment"
@@ -2774,6 +2896,18 @@ Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->supplyl
 
 Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->b !currency_b
     Class == "Augment"
+    BaseType == "Thane Grannell's Rune of Mastery"
+	SetFontSize 42
+	SetTextColor 0 0 0 255
+	SetBorderColor 0 0 0 255
+	SetBackgroundColor 245 105 90 255
+	PlayAlertSound 2 300
+	PlayEffect Yellow
+	MinimapIcon 1 Yellow Circle
+    CustomAlertSoundOptional "sounds/0103.wav" 250
+
+Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->b !currency_b
+    Class == "Augment"
     BaseType == "The Greatwolf's Rune of Willpower"
 	SetFontSize 42
 	SetTextColor 0 0 0 255
@@ -2798,18 +2932,6 @@ Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->d !curr
 Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->b !currency_b
     Class == "Augment"
     BaseType == "Warding Rune of Heart"
-	SetFontSize 42
-	SetTextColor 0 0 0 255
-	SetBorderColor 0 0 0 255
-	SetBackgroundColor 245 105 90 255
-	PlayAlertSound 2 300
-	PlayEffect Yellow
-	MinimapIcon 1 Yellow Circle
-    CustomAlertSoundOptional "sounds/0103.wav" 250
-
-Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->b !currency_b
-    Class == "Augment"
-    BaseType == "Warding Rune of Nourishment"
 	SetFontSize 42
 	SetTextColor 0 0 0 255
 	SetBorderColor 0 0 0 255
@@ -2953,18 +3075,6 @@ Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->b !curr
 
 Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->a !currency_a
     Class == "Augment"
-    BaseType == "Jiquani's Soul Core of Abundance"
-	SetFontSize 45
-    SetTextColor 255 165 0 255
-    SetBorderColor 255 165 0 255
-    SetBackgroundColor 255 255 255 255
-	PlayAlertSound 1 300
-    PlayEffect Orange Temp
-    MinimapIcon 1 Orange Diamond
-    CustomAlertSoundOptional "sounds/0103.wav" 250
-
-Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->a !currency_a
-    Class == "Augment"
     BaseType == "Jiquani's Soul Core of Malediction"
 	SetFontSize 45
     SetTextColor 255 165 0 255
@@ -2978,18 +3088,6 @@ Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->a !curr
 Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->a !currency_a
     Class == "Augment"
     BaseType == "Jiquani's Soul Core of Munitions"
-	SetFontSize 45
-    SetTextColor 255 165 0 255
-    SetBorderColor 255 165 0 255
-    SetBackgroundColor 255 255 255 255
-	PlayAlertSound 1 300
-    PlayEffect Orange Temp
-    MinimapIcon 1 Orange Diamond
-    CustomAlertSoundOptional "sounds/0103.wav" 250
-
-Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->a !currency_a
-    Class == "Augment"
-    BaseType == "Jiquani's Soul Core of Rallying"
 	SetFontSize 45
     SetTextColor 255 165 0 255
     SetBorderColor 255 165 0 255
@@ -3299,18 +3397,6 @@ Show # PT Verified unit value >= 1 Chaos; $type->currency $tier->a !currency_a
     MinimapIcon 1 Orange Diamond
     CustomAlertSoundOptional "sounds/0103.wav" 250
 
-Show # PT Verified unit value >= 1 Chaos; $type->sockets->general $tier->a !currency_a
-    Class == "Augment"
-    BaseType == "Citaqualotl's Thesis"
-	SetFontSize 45
-    SetTextColor 255 165 0 255
-    SetBorderColor 255 165 0 255
-    SetBackgroundColor 255 255 255 255
-	PlayAlertSound 1 300
-    PlayEffect Orange Temp
-    MinimapIcon 1 Orange Diamond
-    CustomAlertSoundOptional "sounds/0103.wav" 250
-
 Show # PT Verified unit value >= 1 Chaos; $type->currency $tier->b !currency_b
     Class == "Stackable Currency"
     BaseType == "Core Destabiliser"
@@ -3350,18 +3436,6 @@ Show # PT Verified unit value >= 1 Chaos; $type->currency $tier->a !currency_a
 Show # PT Verified unit value >= 1 Chaos; $type->currency $tier->a !currency_a
     Class == "Stackable Currency"
     BaseType == "Kopec's Orb of Sacrifice"
-	SetFontSize 45
-    SetTextColor 255 165 0 255
-    SetBorderColor 255 165 0 255
-    SetBackgroundColor 255 255 255 255
-	PlayAlertSound 1 300
-    PlayEffect Orange Temp
-    MinimapIcon 1 Orange Diamond
-    CustomAlertSoundOptional "sounds/0103.wav" 250
-
-Show # PT Verified unit value >= 1 Chaos; $type->currency $tier->a !currency_a
-    Class == "Stackable Currency"
-    BaseType == "Orb of Extraction"
 	SetFontSize 45
     SetTextColor 255 165 0 255
     SetBorderColor 255 165 0 255
@@ -3419,16 +3493,17 @@ Show # PT Verified unit value >= 1 Chaos; $type->currency $tier->s !apex_stier
     MinimapIcon 0 Red Star
     CustomAlertSoundOptional "sounds/0103.wav" 250
 
-Show # PT Verified unit value >= 1 Chaos; $type->currency $tier->b !currency_b
-    Class == "Stackable Currency"
-    BaseType == "Yaomac's Orb of Sacrifice"
-	SetFontSize 42
-	SetTextColor 0 0 0 255
-	SetBorderColor 0 0 0 255
-	SetBackgroundColor 245 105 90 255
-	PlayAlertSound 2 300
-	PlayEffect Yellow
-	MinimapIcon 1 Yellow Circle
+Show # PT Verified unit value >= 1 Chaos; $type->currency $tier->b
+    Class == "Uncut Skill Gems"
+    BaseType "Uncut Skill Gem"
+    GemLevel == 10
+    SetFontSize 42
+    SetTextColor 0 0 0 255
+    SetBorderColor 0 0 0 255
+    SetBackgroundColor 245 105 90 255
+    PlayAlertSound 2 300
+    PlayEffect Yellow
+    MinimapIcon 1 Yellow Circle
     CustomAlertSoundOptional "sounds/0103.wav" 250
 
 Show # PT Verified unit value >= 1 Chaos; $type->currency $tier->b
@@ -3512,7 +3587,20 @@ Show # PT Verified unit value >= 1 Chaos; $type->currency $tier->b
 Show # PT Verified unit value >= 1 Chaos; $type->currency $tier->b
     Class == "Uncut Skill Gems"
     BaseType "Uncut Skill Gem"
-    GemLevel == 3
+    GemLevel == 5
+    SetFontSize 42
+    SetTextColor 0 0 0 255
+    SetBorderColor 0 0 0 255
+    SetBackgroundColor 245 105 90 255
+    PlayAlertSound 2 300
+    PlayEffect Yellow
+    MinimapIcon 1 Yellow Circle
+    CustomAlertSoundOptional "sounds/0103.wav" 250
+
+Show # PT Verified unit value >= 1 Chaos; $type->currency $tier->b
+    Class == "Uncut Skill Gems"
+    BaseType "Uncut Skill Gem"
+    GemLevel == 6
     SetFontSize 42
     SetTextColor 0 0 0 255
     SetBorderColor 0 0 0 255
@@ -3578,6 +3666,32 @@ Show # PT Verified unit value >= 1 Chaos; $type->currency $tier->b
     Class == "Uncut Spirit Gems"
     BaseType "Uncut Spirit Gem"
     GemLevel == 11
+    SetFontSize 42
+    SetTextColor 0 0 0 255
+    SetBorderColor 0 0 0 255
+    SetBackgroundColor 245 105 90 255
+    PlayAlertSound 2 300
+    PlayEffect Yellow
+    MinimapIcon 1 Yellow Circle
+    CustomAlertSoundOptional "sounds/0103.wav" 250
+
+Show # PT Verified unit value >= 1 Chaos; $type->currency $tier->b
+    Class == "Uncut Spirit Gems"
+    BaseType "Uncut Spirit Gem"
+    GemLevel == 12
+    SetFontSize 42
+    SetTextColor 0 0 0 255
+    SetBorderColor 0 0 0 255
+    SetBackgroundColor 245 105 90 255
+    PlayAlertSound 2 300
+    PlayEffect Yellow
+    MinimapIcon 1 Yellow Circle
+    CustomAlertSoundOptional "sounds/0103.wav" 250
+
+Show # PT Verified unit value >= 1 Chaos; $type->currency $tier->b
+    Class == "Uncut Spirit Gems"
+    BaseType "Uncut Spirit Gem"
+    GemLevel == 13
     SetFontSize 42
     SetTextColor 0 0 0 255
     SetBorderColor 0 0 0 255
@@ -3721,6 +3835,19 @@ Show # PT Verified unit value >= 1 Chaos; $type->currency $tier->b
     Class == "Uncut Spirit Gems"
     BaseType "Uncut Spirit Gem"
     GemLevel == 9
+    SetFontSize 42
+    SetTextColor 0 0 0 255
+    SetBorderColor 0 0 0 255
+    SetBackgroundColor 245 105 90 255
+    PlayAlertSound 2 300
+    PlayEffect Yellow
+    MinimapIcon 1 Yellow Circle
+    CustomAlertSoundOptional "sounds/0103.wav" 250
+
+Show # PT Verified unit value >= 1 Chaos; $type->currency $tier->b
+    Class == "Uncut Support Gems"
+    BaseType "Uncut Support Gem"
+    GemLevel == 2
     SetFontSize 42
     SetTextColor 0 0 0 255
     SetBorderColor 0 0 0 255
@@ -3889,7 +4016,7 @@ Hide # Lower runes and soul cores
 Show # Personal economy promotion tier 1
     AreaLevel >= 65
     Class == "Stackable Currency"
-    BaseType == "Armourer's Scrap" "Glassblower's Bauble" "Greater Exalted Orb" "Greater Regal Orb" "Vaal Orb"
+    BaseType == "Armourer's Scrap" "Glassblower's Bauble" "Greater Exalted Orb" "Greater Regal Orb"
     SetFontSize 42
     SetTextColor 0 0 0 255
     SetBorderColor 0 0 0 255
