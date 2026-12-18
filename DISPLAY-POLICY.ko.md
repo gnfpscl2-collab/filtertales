@@ -4,7 +4,7 @@
 
 기존 hell은 **tw_hell_CT**로 이어지고 **tw_hell_PT**를 추가합니다. CT는 기존 수집 조건에 기회의 오브용 베이스를 보호하며, PT는 화폐·특출난 베이스/상태·상위 고유·기회의 오브용 베이스·서판·경로석으로 표시 범위를 좁힙니다. 정확한 PT 허용 분류는 [HELL-MODES.ko.md](HELL-MODES.ko.md)에 기록합니다.
 
-**PT 가격 보호는 개당 1 Chaos 이상부터 적용합니다.** 같은 리그에서 검증된 교환 품목은 콘텐츠 선별·하위 재료·젬 숨김보다 먼저 표시하고, 개당 1 Divine 이상 S+·0161.wav가 최우선입니다. 이 하한은 스택 총액이 아닌 1개당 가치이며 normal·hard·CT의 표시 하한을 변경하지 않습니다.
+**PT의 개당 1 Chaos 가격 보호는 하위 오브·파편을 제외한 검증 교환 품목에 적용합니다.** 개당 1 Divine 이상은 S+·0161.wav를 최우선으로 적용합니다.
 
 ## 표시 우선순위
 
@@ -127,24 +127,20 @@ config.json에서 **tw_hell_CT·tw_hell_PT는 strictEndgame: true**이고 PT에�
 
 검증된 1 Divine 이상 품목의 S+ 규칙은 품목 숨김보다 먼저 적용됩니다. **일반 룬·소울코어·에센스·선정 재료의 숨김은 고정 NeverSink 등급 목록에 근거합니다.** 심연 응시·사원 Thesis·균열 촉매·환영 액체 감정 등 명시적으로 등록한 품목은 S+ 가격 검증 대상이지만, 전체 재료의 가격을 평가하는 기능은 아닙니다. 미감정 등급이나 원본 C등급만으로 실제 판매가를 확정할 수 없습니다.
 
-## hard와 두 hell의 화폐·재료 제한
+## 필터별 화폐·제작 재료 표시
 
-tw-normal에는 이 제한이 없습니다. tw-hard는 **materialTier: "greater"**, tw_hell_CT·tw_hell_PT는 **materialTier: "greater-exalted"**로 설정합니다. 정확한 이름 목록으로 제왕의 오브 파편과 하위 제작 화폐를 숨기며 중첩 수량이나 육성 표시 예외로 다시 표시하지 않습니다.
+tw-normal과 tw-hard는 제왕의 오브 파편과 하위 제작 화폐, 룬·에센스·촉매·정복자 재련 화폐를 표시합니다. tw_hell_CT와 tw_hell_PT는 상위 엑잘티드 오브 기준으로 제작 화폐를 선별합니다. 하위 오브·파편 숨김은 정확한 품목명에 적용하며 중첩 수량에 관계없이 적용됩니다.
 
-| 품목 예시 | tw-hard | tw_hell_CT·tw_hell_PT |
+| 품목 예시 | tw-normal·tw-hard | tw_hell_CT·tw_hell_PT |
 | --- | --- | --- |
-| 제왕의 오브 파편, 일반 제왕 오브, 하급 쥬얼러·기본 품질 재료 | 숨김 | 숨김 |
-| 일반 엑잘티드 오브(Exalted Orb)·연금술의 오브(Orb of Alchemy) | 숨김 | 표시 |
+| 제왕의 오브 파편, 일반 제왕 오브, 하급 쥬얼러·기본 품질 재료 | 표시 | 숨김 |
+| 일반 엑잘티드 오브(Exalted Orb)·연금술의 오브(Orb of Alchemy) | 표시 | 표시 |
 | Greater Regal Orb, Greater Jeweller's Orb, Greater Orb of Augmentation, Greater Orb of Transmutation | 표시 | 숨김 |
 | Greater Exalted Orb, Greater Chaos Orb, Chaos Orb | 표시 | 표시 |
 | Perfect Regal/Exalted/Chaos/Jeweller's Orb, Divine, Mirror, Hinekora | 표시 | 표시 |
 | Perfect Orb of Augmentation, Perfect Orb of Transmutation | 표시 | 숨김 |
 
-**hell_CT·hell_PT는 Exalted Orb와 Orb of Alchemy 두 품목을 중첩 수량·지역 레벨과 관계없이 항상 표시합니다.** 이 표시 예외 자체로 색상·음원을 새로 승격하지 않으며 기존 NeverSink 분류를 따릅니다. 검증 단가 1 Divine 이상이면 기존 S+ 강조·0161.wav가 먼저 적용됩니다. normal·hard의 기존 정책과 다른 하위 오브·파편 숨김은 유지합니다.
-
-일반 화폐는 NeverSink S/A/B와 지정 예외를 남기고 C/D/E·공급 목록을 숨깁니다. hard는 Greater 제작 오브를 예외로 남깁니다. 두 hell은 상위 엑잘티드 오브를 표시하고 Perfect 진화·확장 오브를 숨깁니다. hard와 두 hell 모두 룬·소울코어 C/D/E·저가 공급·육성 목록, 에센스 C/D, 촉매 C, 액체 감정 C/D/E를 숨깁니다. CT의 고급 재료·미등록 경고에는 원본을 적용하며 PT에는 추가 허용 분류가 적용됩니다.
-
-**아이템 종류와 고정 NeverSink 등급을 사용하는 기준이며 Greater Exalted Orb의 실제 시세 이상을 보장하지 않습니다.** 등록된 검증 매핑 중 개당 1 Divine 이상인 S+는 이 제한보다 먼저 표시하고 0161.wav를 사용합니다. 그 아래 0.1·0.01 Divine 표시 승격은 normal·hard·CT의 숨김을 우회하지 않습니다. PT는 검증된 개당 1 Chaos 이상 교환 품목을 먼저 보호합니다. 심연은 1 Divine 미만·미검증일 때 공통 심연 기본색을 적용합니다. 음원 6개의 공통 경로와 홈페이지 등록용 전체 TXT 생성은 그대로 유지합니다.
+**hell_CT·hell_PT는 지정 예외인 Exalted Orb와 Orb of Alchemy를 항상 표시합니다.** 두 hell에서는 하위 룬·소울코어·에센스·촉매·액체 감정을 기본적으로 숨깁니다. 검증된 개당 1 Divine 이상은 S+와 0161.wav로 우선 표시합니다. PT의 개당 1 Chaos 보호는 하위 오브·파편을 제외한 검증 교환 품목에 적용합니다.
 
 ## 가격과 검증 범위
 

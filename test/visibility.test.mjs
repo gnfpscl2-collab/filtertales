@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { getPrices, CHAOS, DIVINE } from '../src/economy.mjs';
-import { applyEndgameVisibility, applySelectiveLoot, materialHideRules, renderFilter, FADED_CRISIS_FRAGMENT, ABYSS_ITEMS, LEAGUE_ITEMS } from '../src/filter.mjs';
+import { applyEndgameVisibility, applySelectiveLoot, materialTierPolicy, renderFilter, FADED_CRISIS_FRAGMENT, ABYSS_ITEMS, LEAGUE_ITEMS } from '../src/filter.mjs';
 
 const root = new URL('../', import.meta.url);
 const config = JSON.parse(readFileSync(new URL('config.json', root), 'utf8'));
@@ -157,18 +157,18 @@ test('NeverSink 1.0 material promotions and demotions follow the new tier lists'
     ['Essence of the Abyss', 'Stackable Currency'], ['Perfect Essence of Haste', 'Stackable Currency'],
     ['Skittering Catalyst', 'Stackable Currency'], ['Liquid Despair', 'Stackable Currency'],
   ];
-  for (const profile of config.profiles.slice(1).filter(profile => !profile.selectiveLoot)) {
+  for (const profile of regularProfiles) {
     const filter = render(profile);
     for (const [BaseType, Class] of lower) {
       const result = firstTerminal(filter, { BaseType, Class, Rarity: 'Normal' });
-      assert.equal(result.action, 'Hide', `${profile.file}: ${BaseType} is now a low material`);
-      assert.deepEqual(result.notificationLines, []);
+      assert.equal(result.action, profile.strictEndgame ? 'Hide' : 'Show', `${profile.file}: ${BaseType} is a low material`);
+      if (profile.strictEndgame) assert.deepEqual(result.notificationLines, []);
     }
     for (const [BaseType, Class] of promoted) {
       assert.equal(firstTerminal(filter, { BaseType, Class, Rarity: 'Normal' }).action, 'Show', `${profile.file}: ${BaseType} is now an upper material`);
     }
   }
-  assert.throws(() => materialHideRules(source.replace('$type->currency->essence $tier->c ', '$type->currency->essence $tier->missing '), 'greater'),
+  assert.throws(() => materialTierPolicy(source.replace('$type->currency->essence $tier->c ', '$type->currency->essence $tier->missing '), 'greater-exalted'),
     /source|missing|changed/i, 'a missing retained material group still fails closed');
 });
 
@@ -619,9 +619,10 @@ test('low runes, essences and selected material names are hidden while higher ma
   ]) assert.equal(firstTerminal(filter, { BaseType, Class, Rarity: 'Normal' }).action, 'Show', BaseType);
 });
 
-test('hard and hell hide lower crafting currency and materials regardless of stack or campaign exceptions', () => {
-  for (const profile of config.profiles.slice(1)) {
+test('only hell hides lower crafting currency and materials across areas and stack sizes', () => {
+  for (const profile of config.profiles) {
     const filter = render(profile);
+    const action = profile.strictEndgame ? 'Hide' : 'Show';
     for (const AreaLevel of [1, 64, 82]) {
       for (const StackSize of [1, 4, 20]) {
         for (const BaseType of [
@@ -633,16 +634,24 @@ test('hard and hell hide lower crafting currency and materials regardless of sta
         ]) {
           if (profile.strictEndgame && ['Exalted Orb', 'Orb of Alchemy'].includes(BaseType)) continue;
           const result = firstTerminal(filter, { BaseType, Class: 'Stackable Currency', Rarity: 'Normal', AreaLevel, StackSize });
-          assert.equal(result.action, 'Hide', `${profile.file}: ${BaseType}, stack ${StackSize}, area ${AreaLevel}`);
-          assert.deepEqual(result.notificationLines, [], `${BaseType}: no sound, beam or icon`);
+          assert.equal(result.action, action, `${profile.file}: ${BaseType}, stack ${StackSize}, area ${AreaLevel}`);
+          if (action === 'Hide') assert.deepEqual(result.notificationLines, [], `${BaseType}: no sound, beam or icon`);
         }
       }
     }
     for (const BaseType of ['Greater Adept Rune', 'Greater Body Rune', 'Ancient Rune of Animosity']) {
-      assert.equal(firstTerminal(filter, { BaseType, Class: 'Augment', Rarity: 'Normal', AreaLevel: 1 }).action, 'Hide', BaseType);
+      assert.equal(firstTerminal(filter, { BaseType, Class: 'Augment', Rarity: 'Normal', AreaLevel: 1 }).action, action, BaseType);
     }
     for (const BaseType of ['Gnawed Collarbone', 'Gnawed Jawbone', 'Gnawed Rib']) {
-      assert.equal(firstTerminal(filter, { BaseType, Class: 'Incubators', Rarity: 'Normal' }).action, 'Hide', BaseType);
+      assert.equal(firstTerminal(filter, { BaseType, Class: 'Incubators', Rarity: 'Normal' }).action, action, BaseType);
+    }
+    if (!profile.strictEndgame) {
+      for (const [BaseType, Class] of [['Sanguar Resin', 'Stackable Currency'], ['Banded Wombgift', 'Wombgifts'],
+        ['Omen of Refreshment', 'Omen'], ['Sacred Bloom', 'Map Fragments']]) {
+        const result = firstTerminal(filter, { BaseType, Class, Rarity: 'Normal', AreaLevel: 82, StackSize: 1 });
+        assert.equal(result.action, 'Show', `${profile.file}: ${BaseType}`);
+        if (result.header.includes('Display currency and crafting materials')) assert.deepEqual(result.notificationLines, []);
+      }
     }
   }
   assert.equal(firstTerminal(render(config.profiles[0]), { BaseType: 'Regal Shard', Class: 'Stackable Currency', Rarity: 'Normal' }).action, 'Show');
@@ -659,7 +668,7 @@ test('hell keeps Exalted and Alchemy orbs with native unpriced alerts while veri
         for (const StackSize of [1, 20]) {
           const item = { BaseType, Class: 'Stackable Currency', Rarity: 'Normal', AreaLevel, StackSize };
           assert.equal(firstTerminal(filters[0], item).action, 'Show', 'normal retains its existing display');
-          assert.equal(firstTerminal(filters[1], item).action, 'Hide', 'hard retains its material cutoff');
+          assert.equal(firstTerminal(filters[1], item).action, 'Show', 'hard shows crafting orbs');
           const native = firstTerminal(source, item);
           assert.equal(native.action, 'Show');
           assert.deepEqual(firstTerminal(filters[2], item), native, 'unpriced hell uses the original C rule');
@@ -695,13 +704,17 @@ test('hard and hell preserve higher crafting orbs and major currency', () => {
 });
 
 test('material cutoff precedes lower economy promotions but verified one-Divine items keep S+ priority', () => {
-  for (const profile of config.profiles.slice(1)) {
+  const lowerOrbs = ['Vaal Orb', 'Regal Orb', 'Perfect Orb of Augmentation', 'Perfect Orb of Transmutation'];
+  const currency = JSON.parse(readFileSync(new URL('currency-map.json', root), 'utf8'));
+  const items = [...currency, ...LEAGUE_ITEMS].filter(item => lowerOrbs.includes(item.base_type));
+  assert.equal(items.length, lowerOrbs.length);
+  for (const profile of config.profiles.filter(profile => profile.strictEndgame)) {
     for (const customSounds of [false, true]) {
-      const lower = render(profile, customSounds, [{ BaseType: 'Vaal Orb', DivinePerItem: 0.2 }, { BaseType: 'Regal Orb', DivinePerItem: 0.02 }]);
-      for (const BaseType of ['Vaal Orb', 'Regal Orb']) {
-        const item = { BaseType, Class: 'Stackable Currency', Rarity: 'Normal' };
-        assert.equal(firstTerminal(lower, item).action, 'Hide', BaseType);
-        const high = firstTerminal(render(profile, customSounds, [{ BaseType, DivinePerItem: 1 }]), item);
+      const lower = render(profile, customSounds, items.map(item => exchangePrice(item, 0.2, 1)));
+      for (const item of items) {
+        const drop = exchangeDrop(item);
+        assert.equal(firstTerminal(lower, drop).action, 'Hide', item.base_type);
+        const high = firstTerminal(render(profile, customSounds, [exchangePrice(item, 1, 1)]), drop);
         assert.equal(high.action, 'Show');
         assert.match(high.header, /S\+ Verified unit value/);
         if (customSounds) assert.match(high.block, /sounds\/0161\.wav/);
@@ -716,9 +729,9 @@ test('material cutoff precedes lower economy promotions but verified one-Divine 
     }
   }
   for (const preset of ['greater', 'greater-exalted']) {
-    assert.throws(() => materialHideRules('Show\n    BaseType == "Regal Shard"\n', preset), /missing|changed|source|group|anchor/i);
+    assert.throws(() => materialTierPolicy('Show\n    BaseType == "Regal Shard"\n', preset), /missing|changed|source|group|anchor/i);
   }
-  assert.throws(() => materialHideRules(source, 'everything'), /material|preset|tier/i);
+  assert.throws(() => materialTierPolicy(source, 'everything'), /material|preset|tier/i);
 });
 
 test('CT applies its gem level cutoff while PT excludes ordinary skill, spirit and support gems', () => {
@@ -996,15 +1009,21 @@ test('PT one-Divine exchange items override its narrower baseline without repric
   }
 });
 
-test('PT protects every registered exchange identity at one Chaos, including each uncut gem level', () => {
+test('PT protects registered exchange identities at one Chaos except lower orbs and shards', () => {
   const currency = JSON.parse(readFileSync(new URL('currency-map.json', root), 'utf8'));
   const mapping = [...currency, ...ABYSS_ITEMS, ...LEAGUE_ITEMS];
   const profile = config.profiles.find(profile => profile.selectiveLoot);
+  const { lowerOrbsAndShards } = materialTierPolicy(source, profile.materialTier);
   const fixed = new Set(['Divine Orb', 'Mirror of Kalandra', "Hinekora's Lock"]);
   for (const customSounds of [false, true]) {
     const filter = render(profile, customSounds, mapping.map(item => exchangePrice(item, 0.01, 1)));
     for (const item of mapping) {
       const result = firstTerminal(filter, { ...exchangeDrop(item), AreaLevel: 1 });
+      if (lowerOrbsAndShards.has(item.base_type)) {
+        assert.equal(result.action, 'Hide', item.base_type);
+        assert.deepEqual(result.notificationLines, []);
+        continue;
+      }
       assert.equal(result.action, 'Show', item.base_type);
       if (fixed.has(item.base_type)) continue;
       assert.match(result.header, item.base_type === 'Chaos Orb' ? /Chaos category/ : /PT Verified unit value >= 1 Chaos/, item.base_type);
@@ -1026,7 +1045,7 @@ test('PT protects every registered exchange identity at one Chaos, including eac
 test('PT Chaos boundaries cover all requested content types before material, gem and final hides', () => {
   const currency = JSON.parse(readFileSync(new URL('currency-map.json', root), 'utf8'));
   const mapping = [...currency, ...ABYSS_ITEMS, ...LEAGUE_ITEMS];
-  const names = ['Breachstone', 'Gnawed Rib', 'Simulacrum', 'Lesser Essence of Abrasion', 'Regal Orb',
+  const names = ['Breachstone', 'Gnawed Rib', 'Simulacrum', 'Lesser Essence of Abrasion', 'Greater Exalted Orb',
     'Vaal Siphoner', 'Faded Crisis Fragment', 'Sacred Bloom', 'Soul Core of Zalatl', 'Ox Idol',
     'Uncut Skill Gem (Level 18)', 'Expedition Logbook', "Mórrigan's Insight"];
   const items = names.map(name => {
@@ -1051,7 +1070,7 @@ test('PT Chaos boundaries cover all requested content types before material, gem
       for (const item of items) {
         const drop = { ...exchangeDrop(item), AreaLevel: 1, StackSize: 1 };
         const result = firstTerminal(equal, drop);
-        if (['Breachstone', 'Gnawed Rib', 'Regal Orb', 'Uncut Skill Gem (Level 18)'].includes(item.base_type)) {
+        if (['Breachstone', 'Gnawed Rib', 'Uncut Skill Gem (Level 18)'].includes(item.base_type)) {
           assert.equal(firstTerminal(baseline, drop).action, 'Hide', item.base_type);
         }
         assert.equal(result.action, 'Show', item.base_type);
@@ -1065,15 +1084,15 @@ test('PT Chaos boundaries cover all requested content types before material, gem
 test('PT Chaos protection keeps native currency presentation, tablet audio and the superior Divine tier', () => {
   const profile = config.profiles.find(profile => profile.selectiveLoot);
   const currency = JSON.parse(readFileSync(new URL('currency-map.json', root), 'utf8'));
-  const regal = currency.find(item => item.base_type === 'Regal Orb');
+  const craftingOrb = currency.find(item => item.base_type === 'Greater Exalted Orb');
   const tablets = ['Breach Tablet', 'Ritual Tablet', 'Temple Tablet'].map(name => LEAGUE_ITEMS.find(item => item.base_type === name));
   const presentation = result => result.block.split(/\r?\n/).map(line => line.trim())
     .filter(line => /^(?:Set\w+|Play\w+|CustomAlertSound\w*|MinimapIcon)\b/.test(line));
   for (const customSounds of [false, true]) {
     const baseline = render(profile, customSounds);
-    const priced = render(profile, customSounds, [regal, ...tablets].map(item => exchangePrice(item, 0.01, 1)));
-    const nativeRegal = firstTerminal(render(config.profiles[0], customSounds), exchangeDrop(regal));
-    assert.deepEqual(presentation(firstTerminal(priced, exchangeDrop(regal))), presentation(nativeRegal));
+    const priced = render(profile, customSounds, [craftingOrb, ...tablets].map(item => exchangePrice(item, 0.01, 1)));
+    const nativeOrb = firstTerminal(render(config.profiles[0], customSounds), exchangeDrop(craftingOrb));
+    assert.deepEqual(presentation(firstTerminal(priced, exchangeDrop(craftingOrb))), presentation(nativeOrb));
     for (const item of tablets) {
       const ordinary = firstTerminal(priced, exchangeDrop(item));
       assert.equal(ordinary.action, 'Show');
@@ -1082,8 +1101,8 @@ test('PT Chaos protection keeps native currency presentation, tablet audio and t
       assert.deepEqual(firstTerminal(priced, { ...exchangeDrop(item), Rarity: 'Unique' }),
         firstTerminal(baseline, { ...exchangeDrop(item), Rarity: 'Unique' }));
     }
-    const high = render(profile, customSounds, [regal, ...tablets].map(item => exchangePrice(item, 1, 1)));
-    for (const item of [regal, ...tablets]) {
+    const high = render(profile, customSounds, [craftingOrb, ...tablets].map(item => exchangePrice(item, 1, 1)));
+    for (const item of [craftingOrb, ...tablets]) {
       const result = firstTerminal(high, exchangeDrop(item));
       assert.match(result.header, /S\+ Verified unit value/);
       if (customSounds) assert.match(result.block, /sounds\/0161\.wav/);
