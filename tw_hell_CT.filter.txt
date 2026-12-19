@@ -2,7 +2,7 @@
 # Upstream release: 1.0.1a | mode: tw_hell_CT.filter
 # Ordinary equipment ItemLevel: 82..0 (0 upper means unbounded); early upstream safeguards take priority.
 # Equipment required level is not a supported condition. DropLevel is not used as a substitute.
-# Economy league: Conquerors of Wraeclast | hour starts UTC unix: 1797681600,1797678000,1797674400
+# Economy league: Conquerors of Wraeclast | hour starts UTC unix: 1797699600,1797696000,1797692400
 # Estimated historical unit values. No price-based Hide. Reload manually in game.
 # Custom sounds: enabled
 # Fixed S+ personal priority (independent of price data)
@@ -45,7 +45,7 @@ Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all area
 
 Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all areas
     Class == "Stackable Currency"
-    BaseType == "Ancient Collarbone" "Ancient Jawbone" "Ancient Rib" "Auric Gold" "Concentrated Liquid Fear" "Concentrated Liquid Isolation" "Concentrated Liquid Suffering" "Eternal Gold" "Fracturing Orb" "Orb of Extraction" "Perfect Chaos Orb" "Perfect Exalted Orb" "Perfect Flux" "Potent Liquid Ferocity" "Sovereign Iron" "Undying Hide" "Vaal Catalysing Infuser" "Vaal Cultivation Orb"
+    BaseType == "Ancient Collarbone" "Ancient Jawbone" "Ancient Rib" "Auric Gold" "Concentrated Liquid Isolation" "Concentrated Liquid Suffering" "Eternal Gold" "Fracturing Orb" "Orb of Extraction" "Perfect Chaos Orb" "Perfect Exalted Orb" "Perfect Flux" "Potent Liquid Ferocity" "Sovereign Iron" "Undying Hide" "Vaal Catalysing Infuser"
     SetFontSize 45
     SetTextColor 255 0 0 255
     SetBorderColor 255 0 0 255
@@ -69,7 +69,7 @@ Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all area
 
 Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all areas
     Class == "Augment"
-    BaseType == "Aldur's Legacy" "Amanamu's Gaze" "Astrid's Creativity" "Bear Idol" "Carved Cunning" "Carved Majesty" "Carved Tenacity" "Emergent Possibility" "Emergent Protection" "Emergent Vigour" "Greater Rune of Alacrity" "Greater Rune of Leadership" "Guatelitzi's Thesis" "Idol of Ralakesh" "Idol of Sirrius" "Jiquani's Soul Core of Abundance" "Jiquani's Soul Core of Quaking" "Jiquani's Soul Core of Radiance" "Jiquani's Soul Core of Severing" "Jiquani's Thesis" "Kurgal's Gaze" "Opiloti's Soul Core of Assault" "Perfect Adept Rune" "Perfect Body Rune" "Perfect Desert Rune" "Perfect Glacial Rune" "Perfect Inspiration Rune" "Perfect Iron Rune" "Perfect Mind Rune" "Perfect Rebirth Rune" "Perfect Resolve Rune" "Perfect Robust Rune" "Perfect Stone Rune" "Perfect Storm Rune" "Perfect Ward Rune" "Quipolatl's Thesis" "Rabbit Idol" "Raven-Touched Shard" "Soul Core of Azcapa" "Tecrod's Gaze" "Tzamoto's Soul Core of Ferocity" "Ulaman's Gaze"
+    BaseType == "Aldur's Legacy" "Amanamu's Gaze" "Astrid's Creativity" "Carved Cunning" "Carved Majesty" "Emergent Possibility" "Emergent Protection" "Emergent Vigour" "Greater Rune of Alacrity" "Greater Rune of Leadership" "Guatelitzi's Thesis" "Idol of Ralakesh" "Idol of Sirrius" "Jiquani's Soul Core of Quaking" "Jiquani's Soul Core of Radiance" "Jiquani's Soul Core of Severing" "Jiquani's Thesis" "Kurgal's Gaze" "Opiloti's Soul Core of Assault" "Perfect Adept Rune" "Perfect Body Rune" "Perfect Desert Rune" "Perfect Glacial Rune" "Perfect Inspiration Rune" "Perfect Iron Rune" "Perfect Mind Rune" "Perfect Rebirth Rune" "Perfect Resolve Rune" "Perfect Robust Rune" "Perfect Stone Rune" "Perfect Storm Rune" "Perfect Ward Rune" "Quipolatl's Soul Core of Flow" "Quipolatl's Thesis" "Raven-Touched Shard" "Soul Core of Azcapa" "Tecrod's Gaze" "Tzamoto's Soul Core of Ferocity" "Ulaman's Gaze" "Warding Rune of Bodyguards"
     SetFontSize 45
     SetTextColor 255 0 0 255
     SetBorderColor 255 0 0 255
@@ -81,7 +81,7 @@ Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all area
 
 Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all areas
     Class == "Map Fragments"
-    BaseType == "An Audience with the King" "Breachlord Sac" "Head of the King" "Kulemak's Invitation" "Raven's Reflection" "Simulacrum"
+    BaseType == "Breachlord Sac" "Head of the King" "Kulemak's Invitation" "Raven's Reflection" "Simulacrum"
     SetFontSize 45
     SetTextColor 255 0 0 255
     SetBorderColor 255 0 0 255
@@ -93,7 +93,7 @@ Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all area
 
 Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all areas
     Class == "Vault Keys"
-    BaseType == "Olroth's Reliquary Key" "Ritualistic Reliquary Key" "Tangmazu's Reliquary Key" "The Arbiter's Reliquary Key" "The Trialmaster's Reliquary Key" "Xesht's Reliquary Key"
+    BaseType == "Ritualistic Reliquary Key" "Tangmazu's Reliquary Key" "The Arbiter's Reliquary Key" "The Trialmaster's Reliquary Key" "Xesht's Reliquary Key" "Zarokh's Reliquary Key: Against the Darkness"
     SetFontSize 45
     SetTextColor 255 0 0 255
     SetBorderColor 255 0 0 255
@@ -180,7 +180,7 @@ Hide # Lower runes and soul cores
 Show # Personal economy promotion tier 1
     AreaLevel >= 65
     Class == "Stackable Currency"
-    BaseType == "Arcanist's Etcher" "Armourer's Scrap" "Glassblower's Bauble" "Greater Exalted Orb" "Greater Regal Orb" "Vaal Orb"
+    BaseType == "Arcanist's Etcher" "Artificer's Orb" "Glassblower's Bauble" "Greater Exalted Orb" "Greater Regal Orb" "Vaal Orb"
     SetFontSize 42
     SetTextColor 0 0 0 255
     SetBorderColor 0 0 0 255
