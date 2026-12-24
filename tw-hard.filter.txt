@@ -2,7 +2,7 @@
 # Upstream release: 1.0.1a | mode: tw-hard.filter
 # Ordinary equipment ItemLevel: 65..0 (0 upper means unbounded); early upstream safeguards take priority.
 # Equipment required level is not a supported condition. DropLevel is not used as a substitute.
-# Economy league: Conquerors of Wraeclast | hour starts UTC unix: 1798063200,1798059600,1798056000
+# Economy league: Conquerors of Wraeclast | hour starts UTC unix: 1798088400,1798084800,1798081200
 # Estimated historical unit values. No price-based Hide. Reload manually in game.
 # Custom sounds: enabled
 # Fixed S+ personal priority (independent of price data)
@@ -69,7 +69,7 @@ Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all area
 
 Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all areas
     Class == "Augment"
-    BaseType == "Aldur's Legacy" "Amanamu's Gaze" "Astrid's Creativity" "Carved Majesty" "Carved Tenacity" "Emergent Possibility" "Emergent Protection" "Emergent Vigour" "Greater Rune of Alacrity" "Guatelitzi's Thesis" "Idol of Sirrius" "Jiquani's Soul Core of Malediction" "Jiquani's Soul Core of Quaking" "Jiquani's Soul Core of Radiance" "Jiquani's Soul Core of Severing" "Jiquani's Thesis" "Kurgal's Gaze" "Opiloti's Soul Core of Assault" "Perfect Adept Rune" "Perfect Body Rune" "Perfect Desert Rune" "Perfect Glacial Rune" "Perfect Iron Rune" "Perfect Mind Rune" "Perfect Rebirth Rune" "Perfect Resolve Rune" "Perfect Robust Rune" "Perfect Storm Rune" "Primate Idol" "Quipolatl's Thesis" "Raven-Touched Shard" "Soul Core of Azcapa" "Tecrod's Gaze" "Tzamoto's Soul Core of Ferocity" "Ulaman's Gaze"
+    BaseType == "Aldur's Legacy" "Amanamu's Gaze" "Astrid's Creativity" "Carved Cunning" "Carved Majesty" "Carved Tenacity" "Emergent Possibility" "Emergent Protection" "Emergent Vigour" "Greater Rune of Alacrity" "Guatelitzi's Thesis" "Idol of Eramir" "Idol of Ralakesh" "Idol of Sirrius" "Jiquani's Soul Core of Malediction" "Jiquani's Soul Core of Quaking" "Jiquani's Soul Core of Radiance" "Jiquani's Soul Core of Severing" "Jiquani's Thesis" "Kurgal's Gaze" "Opiloti's Soul Core of Assault" "Perfect Adept Rune" "Perfect Body Rune" "Perfect Desert Rune" "Perfect Glacial Rune" "Perfect Inspiration Rune" "Perfect Iron Rune" "Perfect Mind Rune" "Perfect Rebirth Rune" "Perfect Resolve Rune" "Perfect Robust Rune" "Perfect Stone Rune" "Perfect Storm Rune" "Quipolatl's Thesis" "Raven-Touched Shard" "Soul Core of Azcapa" "Tecrod's Gaze" "Tzamoto's Soul Core of Ferocity" "Ulaman's Gaze"
     SetFontSize 45
     SetTextColor 255 0 0 255
     SetBorderColor 255 0 0 255
@@ -92,8 +92,20 @@ Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all area
     CustomAlertSoundOptional "sounds/0161.wav" 250
 
 Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all areas
+    Class == "Breachstones"
+    BaseType == "Breachstone"
+    SetFontSize 45
+    SetTextColor 255 0 0 255
+    SetBorderColor 255 0 0 255
+    SetBackgroundColor 255 255 255 255
+    PlayEffect Red
+    MinimapIcon 0 Red Star
+    PlayAlertSound 1 250
+    CustomAlertSoundOptional "sounds/0161.wav" 250
+
+Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all areas
     Class == "Vault Keys"
-    BaseType == "The Arbiter's Reliquary Key" "The Trialmaster's Reliquary Key" "Xesht's Reliquary Key"
+    BaseType == "Olroth's Reliquary Key" "Ritualistic Reliquary Key" "Tangmazu's Reliquary Key" "The Arbiter's Reliquary Key" "The Trialmaster's Reliquary Key" "Xesht's Reliquary Key"
     SetFontSize 45
     SetTextColor 255 0 0 255
     SetBorderColor 255 0 0 255
@@ -105,7 +117,7 @@ Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all area
 
 Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all areas
     Class == "Support Gems"
-    BaseType == "Amanamu's Tithe" "Arbiter's Ignition" "Atalui's Bloodletting" "Atziri's Communion" "Breachlord's Amalgam" "Breachlord's Rift" "Dialla's Desire" "Esh's Prowess" "Esh's Radiance" "Garukhan's Resolve" "Her Declaration" "Khatal's Rejuvenation" "Medved's Felling" "Rakiata's Flow" "Rigwald's Ferocity" "Tul's Stillness" "Uhtred's Augury" "Uhtred's Exodus" "Uhtred's Omen" "Uul-Netol's Embrace" "Vorana's Siege" "Xoph's Pyre" "Zerphi's Infamy"
+    BaseType == "Amanamu's Tithe" "Atalui's Bloodletting" "Atziri's Communion" "Breachlord's Amalgam" "Breachlord's Rift" "Dialla's Desire" "Esh's Prowess" "Esh's Radiance" "Garukhan's Resolve" "Her Declaration" "Khatal's Rejuvenation" "Medved's Felling" "Mórrigan's Insight" "Rakiata's Flow" "Rigwald's Ferocity" "Seraph's Heart" "Tul's Stillness" "Uhtred's Augury" "Uhtred's Exodus" "Uhtred's Omen" "Uul-Netol's Embrace" "Vorana's Siege" "Xoph's Pyre" "Zerphi's Infamy"
     SetFontSize 45
     SetTextColor 255 0 0 255
     SetBorderColor 255 0 0 255
@@ -157,7 +169,7 @@ Show # S+ Verified unit value >= 1 Divine, regardless of upstream tier, all area
 Show # Personal economy promotion tier 1
     AreaLevel >= 65
     Class == "Stackable Currency"
-    BaseType == "Greater Exalted Orb" "Greater Regal Orb" "Vaal Orb"
+    BaseType == "Glassblower's Bauble" "Greater Exalted Orb" "Greater Regal Orb" "Vaal Orb"
     SetFontSize 42
     SetTextColor 0 0 0 255
     SetBorderColor 0 0 0 255
